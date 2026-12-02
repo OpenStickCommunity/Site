@@ -151,3 +151,9 @@ html[data-theme='dark'] .navbar-sidebar .navbar-github-link:after {
   padding-top: 2rem;
   border-top: 1px solid var(--ifm-color-emphasis-300);
 }
+
+.markdown table a { color: var(--ifm-font-color-base); text-decoration: underline; text-underline-offset: 2px; }
+
+.markdown a:not(.hash-link) { color: var(--ifm-font-color-base); text-decoration: underline; text-underline-offset: 2px; }
+
+.docs-doc-id-hotkeys .markdown table td:first-child { white-space: nowrap; }

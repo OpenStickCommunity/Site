@@ -28,6 +28,8 @@ const sidebars = {
         "usage",
         "mini-menu",
         "hotkeys",
+        "socd-cleaning",
+        "direction-modes",
         {
           type: "ref",
           label: "Web Configurator",

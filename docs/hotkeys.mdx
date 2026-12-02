@@ -4,7 +4,7 @@ title: Hotkeys
 # -
 pagination_next: null
 pagination_prev: null
-description: "Hotkey descriptions available for use with GP2040-CE"
+description: "Button combinations that change settings or press buttons your controller does not have."
 ---
 
 import InputLabelSelector, {
@@ -13,228 +13,252 @@ import InputLabelSelector, {
 
 # Hotkeys
 
-Select the button labels to be displayed in the usage guide:
+A hotkey is a button combination that does something: change a setting, like the SOCD mode, or press a button your controller does not have, like Home. GP2040-CE has 16 hotkey slots that you can set up in the Web Configurator.
+
+Select the button labels to be displayed in this guide:
 
 <InputLabelSelector />
 <br />
 
-:::note
+## Default hotkeys
 
-All of the following hotkey bindings can be changed or assigned to different button combinations in [Hotkeys Settings](./web-configurator/menu-pages/01-settings.mdx#hotkey-settings) section of the Web Configurator.
+These are the default hotkeys in GP2040-CE.
 
-:::
+Controller makers can change, remove or add to these defaults in their own builds, so yours may be different.
 
-## No Action
+| Hotkey                                    | What it does      |
+| :---------------------------------------- | :---------------- |
+| <Hotkey buttons={["S1", "S2", "Up"]}/>    | Home Button       |
+| <Hotkey buttons={["S1", "S2", "Down"]}/>  | Dpad Digital      |
+| <Hotkey buttons={["S1", "S2", "Left"]}/>  | Dpad Left Analog  |
+| <Hotkey buttons={["S1", "S2", "Right"]}/> | Dpad Right Analog |
+| <Hotkey buttons={["S2", "A1", "Up"]}/>    | SOCD Up Priority  |
+| <Hotkey buttons={["S2", "A1", "Down"]}/>  | SOCD Neutral      |
+| <Hotkey buttons={["S2", "A1", "Left"]}/>  | SOCD Last Win     |
 
-This hotkey does nothing. Use this hotkey to disable a specific hotkey combination.
+:::tip
 
-## DPad Digital
-
-This hotkey changes the DPad mode so the directions are read as digital inputs on the DPad.
-
-**Default**: <Hotkey buttons={["S1", "S2", "Down"]}/>
-
-## DPad Left Analog
-
-This hotkey changes the DPad mode so the directions are read as inputs on the Left analog joystick. The directional input is always the minimum, maximum, or zero value on that axis.
-
-**Default**: <Hotkey buttons={["S1", "S2", "Left"]}/>
-
-## DPad Right Analog
-
-This hotkey changes the DPad mode so the directions are read as inputs on the Right analog joystick. The directional input is always the minimum, maximum, or zero value on that axis.
-
-**Default**: <Hotkey buttons={["S1", "S2", "Right"]}/>
-
-## Home Button
-
-This hotkey emulates a press of the <Hotkey buttons={["A1"]}/> button as not all controllers may have this button natively on the controller.
-
-**Default**: <Hotkey buttons={["S1", "S2", "Up"]}/>
-
-## Capture Button
-
-This hotkey emulates a press of the <Hotkey buttons={["A2"]}/> button as not all controllers may have this button natively on the controller.
-
-## SOCD Up Priority
-
-This hotkey changes the SOCD cleaning method to resolve to a neutral input (no input) on the X-axis, but prioritize the `Up` input on the Y-axis when both directions are pressed simultaneously.
-
-**Default**: <Hotkey buttons={["S2", "A1", "Up"]}/>
-
-| 1st Input + 2nd Input | Result  |
-| :-------------------: | :-----: |
-|     Left + Right      | Neutral |
-|     Right + Left      | Neutral |
-|       Up + Down       |   Up    |
-|       Down + Up       |   Up    |
-
-## SOCD Neutral
-
-This hotkey changes the SOCD cleaning method to resolve to a neutral input (no input) on both the X-axis and Y-axis when both directions are pressed simultaneously.
-
-**Default**: <Hotkey buttons={["S2", "A1", "Down"]}/>
-
-| 1st Input + 2nd Input | Result  |
-| :-------------------: | :-----: |
-|     Left + Right      | Neutral |
-|     Right + Left      | Neutral |
-|       Up + Down       | Neutral |
-|       Down + Up       | Neutral |
-
-## SOCD Last Win
-
-This hotkey changes the SOCD cleaning method to prioritize the second directional input on both the X-axis and Y-axis when both directions are pressed simultaneously.
-
-**Default**: <Hotkey buttons={["S2", "A1", "Left"]}/>
-
-| 1st Input + 2nd Input | Result |
-| :-------------------: | :----: |
-|     Left + Right      | Right  |
-|     Right + Left      |  Left  |
-|       Up + Down       |  Down  |
-|       Down + Up       |   Up   |
-
-## SOCD First Win
-
-This hotkey changes the SOCD cleaning method to prioritize the first directional input on both the X-axis and Y-axis when both directions are pressed simultaneously.
-
-| 1st Input + 2nd Input | Result |
-| :-------------------: | :----: |
-|     Left + Right      |  Left  |
-|     Right + Left      | Right  |
-|       Up + Down       |   Up   |
-|       Down + Up       |  Down  |
-
-## SOCD Cleaning Off
-
-This hotkey changes the SOCD cleaning method to not resolve any directional inputs on both the X-axis and Y-axis when both directions are pressed simultaneously. The controller will send both directional inputs.
-
-:::note
-
-This cleaning mode is only available in XInput mode as PS3/DirectInput, PS4 and Nintendo Switch modes do not support setting SOCD Cleaning to Off and will default to Neutral SOCD Cleaning mode.
+If one of these actions seems to happen on its own, such as the D-pad suddenly acting like an analog stick, you are most likely pressing its hotkey by accident.
 
 :::
 
-| 1st Input + 2nd Input |     Result     |
-| :-------------------: | :------------: |
-|     Left + Right      | Left and Right |
-|     Right + Left      | Left and Right |
-|       Up + Down       |  Up and Down   |
-|       Down + Up       |  Up and Down   |
+## Restart combos
 
-## Invert X Axis
+These two button combos are not hotkeys and cannot be changed or turned off, but they are listed here because they work in a similar way. Hold only these buttons for 4 seconds while the controller is plugged in. After a restart, release the buttons and hold the combo again if you want to restart again.
 
-This hotkey will invert the X-axis of your controller (i.e. pressing the Right button will result a Left input and vice versa).
+| Hold for 4 seconds                     | What it does                                                                                                                                           |
+| :------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <Hotkey buttons={["S2", "B3", "B4"]}/> | Restarts into [Web Config mode](./usage.mdx#webconfig-mode). While in Web Config mode, hold the same combo again to restart back into controller mode. |
+| <Hotkey buttons={["S1", "B3", "B4"]}/> | Restarts into [BOOTSEL mode](./usage.mdx#bootsel-mode).                                                                                                |
 
-## Invert Y Axis
+## Setting up hotkeys
 
-This hotkey will invert the Y-axis of your controller (i.e. pressing the Up button will result in a Down input and vice versa).
+Hotkeys are set up in the Web Configurator, in [Settings > Hotkey Settings](./web-configurator/menu-pages/01-settings.mdx#hotkey-settings).
 
-## Toggle 4-Way Joystick Mode
+![GP2040-CE Configurator - Hotkey Settings](./assets/images/gpc-settings-hotkey.png)
 
-This hotkey will prevent non-cardinal directions from registering. When a second cardinal direction input is received, the gamepad direction will change to the newest cardinal direction, similar to [SOCD Last Win](#socd-last-win).
+Each row is one hotkey:
 
-## Toggle DDI 4-Way Joystick Mode
+1. Pick the buttons and directions to press together. A new box appears each time you add one (pick `None` to remove one).
+2. Pick the action from the dropdown on the right.
+3. Click `Save`.
 
-This hotkey will alter the behavior of the directional buttons mapped with the [Dual Direction Input](./add-ons/dual-direction-input.mdx) add-on to prevent non-cardinal directions from registering. When a second cardinal direction input is received, the gamepad direction will change to the newest cardinal direction, similar to [SOCD Last Win](#socd-last-win).
+Good to know:
 
-## Load Profile #1-6
+- **Fn (Function):** turn on the `Fn` switch at the start of a row and that hotkey only works while the Function button is held too. The `Fn` switch is greyed out until a button is set to `Function` on the [Pin Mapping](./web-configurator/menu-pages/02-gpio-pin-mapping.mdx) page.
+- **Enabled:** the `Enabled` switch at the bottom turns all hotkeys on or off. Turning it off is useful in tournaments, so a hotkey can't be pressed by accident.
+- Hotkeys that change a setting happen once per press, and most of them save the change. Hotkeys that press a button hold that button for as long as you hold the hotkey.
 
-This hotkey will load various input to GPIO pin mapping profiles set in [Profile Settings](./web-configurator/menu-pages/02-gpio-pin-mapping.mdx#profiles) in the Web Configurator.
+:::caution
 
-:::caution Multiple Load Profile Hotkeys
+The buttons in a hotkey are sent to your PC or console as you press them, until the full combination is held.
 
-It is recommended that multiple `Load Profile` hotkeys be configured so as to prevent you from changing profiles without any way to change the profiles back.
+Only once all buttons in the hotkey are pressed will the hotkey take over.
 
-:::
+For example, with the Home Button hotkey <Hotkey buttons={["S1", "S2", "Up"]}/>, pressing <Hotkey buttons={["S1"]}/> sends <Hotkey buttons={["S1"]}/>, adding <Hotkey buttons={["S2"]}/> sends <Hotkey buttons={["S1", "S2"]}/>, and adding <Hotkey buttons={["Up"]}/> sends Home instead of all three.
 
-## Next Profile
-
-This hotkey cycles through GPIO pin mapping profiles set in [Profile Settings](./web-configurator/menu-pages/02-gpio-pin-mapping.mdx#profiles) in the Web Configurator.
-For example, if `Profile 1` is active, pressing the hotkey will cycle to the next enabled profile, e.g. `Profile 2`. After reaching the last profile, it will cycle back to the first profile.
-
-## Previous Profile
-
-This hotkey cycles through GPIO pin mapping profiles set in [Profile Settings](./web-configurator/menu-pages/02-gpio-pin-mapping.mdx#profiles) in the Web Configurator.
-For example, if `Profile 2` is active, pressing the hotkey will cycle to the previous enabled profile, e.g. `Profile 1`. After reaching the first profile, it will cycle back to the last profile.
-
-## L3 Button
-
-This hotkey emulates a press of the <Hotkey buttons={["L3"]}/> button as not all controllers may have this button natively on the controller.
-
-## R3 Button
-
-This hotkey emulates a press of the <Hotkey buttons={["R3"]}/> button as not all controllers may have this button natively on the controller.
-
-## Touchpad Button
-
-This hotkey emulates a press of the Touchpad button as not all controllers may have this button natively on the controller.
-
-:::note
-
-The Touchpad Button is distinct from the [A1 Button](#a1-button) hotkey as this hotkey will trigger the Touchpad button regardless of whether the toggle for `Switch Touchpad and Share` is on or off.
+Keep this in mind when picking buttons for a hotkey.
 
 :::
 
-## Restart GP2040-CE
+## Hotkey actions
 
-This hotkey will restart the controller without pressing the hardware reset button on the board (if present) or requiring the controller to be unplugged from the PC or game console.
+The actions you can pick for a hotkey, grouped by what they do.
 
-## B1 Button
+### D-Pad mode
 
-This hotkey emulates a press of the <Hotkey buttons={["B1"]}/> button as not all controllers may have this button natively on the controller.
+Changes what your direction buttons are sent as. See [Direction Modes](./direction-modes.mdx#d-pad-mode).
 
-## B2 Button
+| Action              | What it does                                                                         |
+| :------------------ | :----------------------------------------------------------------------------------- |
+| `Dpad Digital`      | Directions are sent as the [D-pad](./direction-modes.mdx#digital).                   |
+| `Dpad Left Analog`  | Directions are sent as the [left analog stick](./direction-modes.mdx#left-analog).   |
+| `Dpad Right Analog` | Directions are sent as the [right analog stick](./direction-modes.mdx#right-analog). |
 
-This hotkey emulates a press of the <Hotkey buttons={["B2"]}/> button as not all controllers may have this button natively on the controller.
+### SOCD cleaning
 
-## B3 Button
+Changes the [SOCD cleaning](./socd-cleaning.mdx) mode. If the active profile has its own SOCD mode, these change that profile's mode.
 
-This hotkey emulates a press of the <Hotkey buttons={["B3"]}/> button as not all controllers may have this button natively on the controller.
+| Action              | What it does                                                             |
+| :------------------ | :----------------------------------------------------------------------- |
+| `SOCD Up Priority`  | Switches to [Up Priority](./socd-cleaning.mdx#up-priority).              |
+| `SOCD Neutral`      | Switches to [Neutral](./socd-cleaning.mdx#neutral).                      |
+| `SOCD Last Win`     | Switches to [Last Win](./socd-cleaning.mdx#last-win).                    |
+| `SOCD First Win`    | Switches to [First Win](./socd-cleaning.mdx#first-win).                  |
+| `SOCD Cleaning Off` | Switches to [Cleaning Off](./socd-cleaning.mdx#cleaning-off).            |
+| `SOCD-1`            | Switches to [custom SOCD mode 1](./socd-cleaning.mdx#custom-socd-modes). |
+| `SOCD-2`            | Switches to [custom SOCD mode 2](./socd-cleaning.mdx#custom-socd-modes). |
+| `SOCD-3`            | Switches to [custom SOCD mode 3](./socd-cleaning.mdx#custom-socd-modes). |
+| `SOCD-4`            | Switches to [custom SOCD mode 4](./socd-cleaning.mdx#custom-socd-modes). |
 
-## B4 Button
+### Direction modes
 
-This hotkey emulates a press of the <Hotkey buttons={["B4"]}/> button as not all controllers may have this button natively on the controller.
+See [Direction Modes](./direction-modes.mdx).
 
-## L1 Button
+| Action                           | What it does                                                                                            |
+| :------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| `Invert X Axis`                  | Turns [Invert X Axis](./direction-modes.mdx#invert-x-axis) on or off.                                   |
+| `Invert Y Axis`                  | Turns [Invert Y Axis](./direction-modes.mdx#invert-y-axis) on or off.                                   |
+| `Toggle 4-Way Joystick Mode`     | Turns [4-way mode](./direction-modes.mdx#4-way-joystick-mode) on or off.                                |
+| `Enable 4-Way Joystick Mode`     | Turns 4-way mode on.                                                                                    |
+| `Disable 4-Way Joystick Mode`    | Turns 4-way mode off.                                                                                   |
+| `Toggle DDI 4-Way Joystick Mode` | Turns 4-way mode on or off for the [Dual Directional Input](./add-ons/dual-direction-input.mdx) add-on. |
 
-This hotkey emulates a press of the <Hotkey buttons={["L1"]}/> button as not all controllers may have this button natively on the controller.
+### Profiles
 
-## R1 Button
+Switches between [profiles](./web-configurator/menu-pages/02-gpio-pin-mapping.mdx#profiles). If a profile is turned off, its `Load Profile` hotkey does nothing, and `Next Profile` and `Previous Profile` skip it.
 
-This hotkey emulates a press of the <Hotkey buttons={["R1"]}/> button as not all controllers may have this button natively on the controller.
+| Action             | What it does                                                                                   |
+| :----------------- | :--------------------------------------------------------------------------------------------- |
+| `Load Profile #1`  | Switches to profile 1.                                                                         |
+| `Load Profile #2`  | Switches to profile 2.                                                                         |
+| `Load Profile #3`  | Switches to profile 3.                                                                         |
+| `Load Profile #4`  | Switches to profile 4.                                                                         |
+| `Load Profile #5`  | Switches to profile 5.                                                                         |
+| `Load Profile #6`  | Switches to profile 6.                                                                         |
+| `Next Profile`     | Switches to the next profile that is turned on. After the last one, it goes back to the first. |
+| `Previous Profile` | Switches to the previous profile that is turned on. Before the first one, it goes to the last. |
 
-## L2 Button
+:::caution
 
-This hotkey emulates a press of the <Hotkey buttons={["L2"]}/> button as not all controllers may have this button natively on the controller.
+Set up a hotkey for every profile you use, or use `Next Profile`, so you can always get back to your first profile.
 
-## R2 Button
+:::
 
-This hotkey emulates a press of the <Hotkey buttons={["R2"]}/> button as not all controllers may have this button natively on the controller.
+### Press a button
 
-## S1 Button
+Presses a button for as long as the hotkey is held, for controllers that do not have it.
 
-This hotkey emulates a press of the <Hotkey buttons={["S1"]}/> button as not all controllers may have this button natively on the controller.
-
-## S2 Button
-
-This hotkey emulates a press of the <Hotkey buttons={["S2"]}/> button as not all controllers may have this button natively on the controller.
-
-## A1 Button
-
-This hotkey emulates a press of the <Hotkey buttons={["A1"]}/> button as not all controllers may have this button natively on the controller.
+| Action              | What it does                                                                                     |
+| :------------------ | :----------------------------------------------------------------------------------------------- |
+| `Home Button`       | Presses <Hotkey buttons={["A1"]}/>: Home on Switch, the PS button on PlayStation, Guide on Xbox. |
+| `Capture Button`    | Presses <Hotkey buttons={["A2"]}/>.                                                              |
+| `Touchpad Button`   | Presses <Hotkey buttons={["A2"]}/>.                                                              |
+| `B1 Button`         | Presses <Hotkey buttons={["B1"]}/>.                                                              |
+| `B2 Button`         | Presses <Hotkey buttons={["B2"]}/>.                                                              |
+| `B3 Button`         | Presses <Hotkey buttons={["B3"]}/>.                                                              |
+| `B4 Button`         | Presses <Hotkey buttons={["B4"]}/>.                                                              |
+| `L1 Button`         | Presses <Hotkey buttons={["L1"]}/>.                                                              |
+| `R1 Button`         | Presses <Hotkey buttons={["R1"]}/>.                                                              |
+| `L2 Button`         | Presses <Hotkey buttons={["L2"]}/>.                                                              |
+| `R2 Button`         | Presses <Hotkey buttons={["R2"]}/>.                                                              |
+| `L3 Button`         | Presses <Hotkey buttons={["L3"]}/>.                                                              |
+| `R3 Button`         | Presses <Hotkey buttons={["R3"]}/>.                                                              |
+| `S1 Button`         | Presses <Hotkey buttons={["S1"]}/>.                                                              |
+| `S2 Button`         | Presses <Hotkey buttons={["S2"]}/>.                                                              |
+| `A1 Button`         | Presses <Hotkey buttons={["A1"]}/>.                                                              |
+| `A2 Button`         | Presses <Hotkey buttons={["A2"]}/>.                                                              |
+| `A3 Button`         | Presses <Hotkey buttons={["A3"]}/>.                                                              |
+| `A4 Button`         | Presses <Hotkey buttons={["A4"]}/>.                                                              |
+| `Dpad Up`           | Presses D-pad Up.                                                                                |
+| `Dpad Down`         | Presses D-pad Down.                                                                              |
+| `Dpad Left`         | Presses D-pad Left.                                                                              |
+| `Dpad Right`        | Presses D-pad Right.                                                                             |
+| `Left Stick Up`     | Moves the left stick all the way up.                                                             |
+| `Left Stick Down`   | Moves the left stick all the way down.                                                           |
+| `Left Stick Left`   | Moves the left stick all the way left.                                                           |
+| `Left Stick Right`  | Moves the left stick all the way right.                                                          |
+| `Right Stick Up`    | Moves the right stick all the way up.                                                            |
+| `Right Stick Down`  | Moves the right stick all the way down.                                                          |
+| `Right Stick Left`  | Moves the right stick all the way left.                                                          |
+| `Right Stick Right` | Moves the right stick all the way right.                                                         |
 
 :::note
 
-The A1 Button hotkey is distinct from the [Touchpad Button](#touchpad-button) hotkey as this hotkey will trigger either the Touchpad button or Share button depending on whether the toggle for [`Switch Touchpad and Share`](./web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) is on or off.
+On PS4 and PS5, <Hotkey buttons={["A2"]}/> is the touchpad button, or Share if `Switch Touchpad and Share` is on in [Settings](./web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings). `Capture Button` and `Touchpad Button` both press <Hotkey buttons={["A2"]}/>, so they follow that setting too.
 
 :::
 
-## A2 Button
+### Restart and save
 
-This hotkey emulates a press of the <Hotkey buttons={["A2"]}/> button as not all controllers may have this button natively on the controller.
+| Action                                   | What it does                                                                                                                                                                                                                                      |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Reboot GP2040-CE`                       | Restarts the controller.                                                                                                                                                                                                                          |
+| `Reboot GP2040-CE into web-config mode`  | Restarts into [Web Config mode](./usage.mdx#webconfig-mode).                                                                                                                                                                                      |
+| `Reboot GP2040-CE into BOOTSEL/USB mode` | Restarts into [BOOTSEL mode](./usage.mdx#bootsel-mode).                                                                                                                                                                                           |
+| `Save Config`                            | Saves the current settings now. Use it to keep a turbo speed changed with `Turbo Count Up` or `Turbo Count Down`, or to save LED and turbo changes in PS4/PS5 mode when an auth dongle is on the USB host port, which are not saved on their own. |
 
-## Focus Mode Toggle
+### Mini Menu
 
-This hotkey toggles whether [Focus Mode](./add-ons/focus-mode.mdx) is active. Press to activate and hold for 3 seconds to deactivate.
+Controls the [Mini Menu](./mini-menu.mdx) on the OLED display.
+
+| Action        | What it does                                                                      |
+| :------------ | :-------------------------------------------------------------------------------- |
+| `Menu Up`     | Moves up.                                                                         |
+| `Menu Down`   | Moves down.                                                                       |
+| `Menu Left`   | Jumps up a page in long lists. On the save prompt, switches between Yes and No.   |
+| `Menu Right`  | Jumps down a page in long lists. On the save prompt, switches between Yes and No. |
+| `Menu Select` | Picks the highlighted item.                                                       |
+| `Menu Back`   | Goes back one level.                                                              |
+| `Menu Toggle` | Opens or closes the Mini Menu.                                                    |
+
+:::caution
+
+In v0.8.0 Beta 1, closing the Mini Menu with the `Menu Toggle` hotkey skips the save prompt, and any changes not yet saved are lost. Leave the menu with `Exit` or `Save & Exit` instead, so you are asked to save. See [Saving your changes](./mini-menu.mdx#saving-your-changes).
+
+:::
+
+### Focus Mode
+
+For the [Focus Mode](./add-ons/focus-mode.mdx) add-on.
+
+| Action              | What it does         |
+| :------------------ | :------------------- |
+| `Focus Mode Toggle` | Turns Focus Mode on. |
+
+:::tip
+
+To turn Focus Mode off, hold the `Focus Mode Toggle` hotkey for 2 seconds.
+
+:::
+
+### Turbo
+
+For the [Turbo](./add-ons/turbo.mdx) add-on.
+
+| Action             | What it does                                            |
+| :----------------- | :------------------------------------------------------ |
+| `Turbo Count Up`   | Raises the Turbo speed by 1 shot per second, up to 30.  |
+| `Turbo Count Down` | Lowers the Turbo speed by 1 shot per second, down to 2. |
+
+:::tip
+
+A turbo speed changed with these hotkeys is not saved on its own. Use the `Save Config` hotkey to keep it after a restart.
+
+:::
+
+### Absolute Analog
+
+For the Absolute Analog add-on.
+
+| Action              | What it does                                                             |
+| :------------------ | :----------------------------------------------------------------------- |
+| `Absolute Analog 1` | While held, moves a stick to the position set in Absolute Analog slot 1. |
+| `Absolute Analog 2` | While held, moves a stick to the position set in Absolute Analog slot 2. |
+| `Absolute Analog 3` | While held, moves a stick to the position set in Absolute Analog slot 3. |
+| `Absolute Analog 4` | While held, moves a stick to the position set in Absolute Analog slot 4. |
+| `Absolute Analog 5` | While held, moves a stick to the position set in Absolute Analog slot 5. |
+| `Absolute Analog 6` | While held, moves a stick to the position set in Absolute Analog slot 6. |
+| `Absolute Analog 7` | While held, moves a stick to the position set in Absolute Analog slot 7. |
+| `Absolute Analog 8` | While held, moves a stick to the position set in Absolute Analog slot 8. |
+| `Absolute Analog 9` | While held, moves a stick to the position set in Absolute Analog slot 9. |
