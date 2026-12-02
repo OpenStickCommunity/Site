@@ -1,33 +1,97 @@
 ---
-title: USB Host Port Installation
+title: Adding a USB Host Port
 # tags:
 # -
 pagination_next: null
 pagination_prev: null
-description: "Instructions on installing a USB Host port onto your GP2040-CE controllers. May require additional wiring, connectors, solder, or circuit boards."
+description: "How to add a USB port to your GP2040-CE controller for console authentication, keyboards and gamepads, with a worked example on a Raspberry Pi Pico."
 ---
 
-import InstallUSBHostPort from "../snippets/_add-usb-host-port.mdx";
+# Adding a USB Host Port
 
-# USB Host Port Installation
+A USB host port lets you plug a USB device into your controller. GP2040-CE uses it for:
 
-:::info
+- Console authentication, where a console needs a licensed device plugged in. See [Console Compatibility](../faq/faq-console-compatibility.mdx).
+- Keyboards and mice, with the [Keyboard/Mouse Host](../add-ons/keyboard-mouse-host.mdx) add-on.
+- Other gamepads, with the [Gamepad USB Host](../add-ons/gamepad-usb-host.mdx) add-on.
 
-The steps you will need to complete will be based on what RP2040 board you are using and they may differ immensely. Some boards will require you to solder additional wires and connect peripheral boards onto your board. Others will have the host port already installed and no additional hardware steps will be required.
+Some RP2040 boards made for controllers have a USB host port built in. If you are building with one of those, skip to [Turning it on](#turning-it-on).
+
+## What you need
+
+- A USB-A socket. Either a small USB-A breakout board, or the socket end of a short USB-A extension cable.
+- Wire, and a soldering iron, connectors, or some other way of attaching the wires to your board.
+- A multimeter, to check which wire is which.
+- 4 free pins on your board: 5V, ground, and two GPIO pins next to each other.
+
+## How it connects
+
+A USB port has 4 wires: power, ground, and two data wires called `D+` and `D-`.
+
+| Wire   | What it does | USB-A pin | Usual wire colour |
+| :----- | :----------- | :-------- | :---------------- |
+| `VBUS` | 5V power     | 1         | Red               |
+| `D-`   | Data         | 2         | White             |
+| `D+`   | Data         | 3         | Green             |
+| `GND`  | Ground       | 4         | Black             |
+
+:::caution
+
+Wire colours are not always standard, and some cables use other colours. Check each wire with a multimeter against the USB-A pin numbers before you connect it.
 
 :::
 
-At the minimum, the following requirements are true for all RP2040 boards.
+`D+` and `D-` must go to two GPIO pins with numbers next to each other, such as `GP0` and `GP1`, or `GP26` and `GP27`. Either one can be the lower number.
 
-- 2 GPIO pins that are sequential (i.e. `GPIO Pin X` and `GPIO Pin X+1`) and **NOT** in series/parallel with any capacitors or large, non-termination resistors
-- A 5V pin (i.e. `VBUS`, `VCC`, `+5V`, etc.)
-- A ground pin (i.e. `GND`)
+:::note
 
-You may need the following additional hardware to complete the installation. What you will need specifically will depend on your specific board configuration.
+Do not use pins that have a capacitor or a large resistor on them. Some boards add these to pins for buttons or LEDs, and they stop USB from working.
 
-- Solder and Soldering Iron
-- Wires to connect to the USB A port
-- Wire terminators to connect to your GP2040-CE Board
-- A USB Host board breakout board or an extra USB Cable
+:::
 
-  <InstallUSBHostPort />
+## Example: A Pico
+
+This example wires a USB-A breakout board to a Raspberry Pi Pico.
+
+![USB Host Wiring Diagram](../assets/images/gpc-add-ons-example-wiring-diagram-usb-host-port.png)
+
+| Breakout pin | Pico           |
+| :----------- | :------------- |
+| `VCC`        | `VBUS`, pin 40 |
+| `D-`         | `GP1`, pin 2   |
+| `D+`         | `GP0`, pin 1   |
+| `GND`        | `GND`, pin 23  |
+
+`VBUS` on the Pico is the 5V from the USB cable to your console or PC, so the port only has power while your controller is plugged in.
+
+:::note
+
+The Pico build uses `GP0` and `GP1` for a [display](./wiring.mdx#display). If you have a display too, use two other free pins next to each other for `D+` and `D-`, such as `GP26` and `GP27`.
+
+:::
+
+## Turning it on
+
+1. Open the [Web Configurator](../web-configurator/web-configurator.mdx) and go to [Peripheral Mapping](../web-configurator/menu-pages/03-peripheral-mapping.mdx).
+2. Under `USB Host`, turn on `USB0`.
+3. Set `D+` to the GPIO pin your `D+` wire is on. In the example, `0`.
+4. Set `D-` to the GPIO pin your `D-` wire is on. In the example, `1`. It can only be the pin just above or just below `D+`.
+5. Leave `Enable 5V` set to `Unset`, unless your board needs it (see below).
+6. Click `Save`, then turn on the add-on you need, such as [Keyboard/Mouse Host](../add-ons/keyboard-mouse-host.mdx).
+
+![GP2040-CE Configurator - USB Host in Peripheral Mapping](../assets/images/gpc-peripheral-mapping-usb-host.png)
+
+:::info Enable 5V
+
+Some boards with a built-in USB-A port only power the port when a GPIO pin turns it on. If your board's maker says to, set `Enable 5V` to that pin. A port you wire yourself to `VBUS`, like the example, does not need it.
+
+:::
+
+## Troubleshooting
+
+| Problem                          | Try this                                                                                                                                               |
+| :------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nothing happens when you plug in | `D+` and `D-` may be swapped. You do not need to rewire: swap the `D+` and `D-` pins in Peripheral Mapping instead.                                  |
+| Still nothing                    | Check `VBUS` and `GND` with a multimeter while the controller is plugged in. You should see about 5V between them.                                      |
+| Can't pick the pins              | The pins may already be used by a button or another add-on. Free them in [Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx) first. |
+| The device is not supported      | Not every USB device works. Check the add-on's page for what it supports.                                                                             |

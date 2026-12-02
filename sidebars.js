@@ -28,13 +28,14 @@ const sidebars = {
         "usage",
         "mini-menu",
         "hotkeys",
+        "socd-cleaning",
+        "direction-modes",
         {
           type: "ref",
           label: "Web Configurator",
           id: "web-configurator/web-configurator",
         },
         "rgb-leds",
-        "getting-help-support",
       ],
     },
     {
@@ -45,6 +46,7 @@ const sidebars = {
         "faq/faq-general",
         "faq/faq-console-compatibility",
         "faq/faq-troubleshooting",
+        "getting-help-support",
       ],
     },
     {

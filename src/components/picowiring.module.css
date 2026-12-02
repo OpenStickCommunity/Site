@@ -1,0 +1,354 @@
+.wrap {
+	border: 1px solid var(--ifm-color-emphasis-300);
+	border-radius: 8px;
+	padding: 12px;
+	margin: 1rem 0 1.5rem;
+	background: var(--ifm-background-surface-color);
+}
+
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 8px;
+	font-size: 0.85rem;
+}
+
+.controlLabel {
+	font-weight: 600;
+	margin-right: 4px;
+}
+
+.sep {
+	width: 12px;
+}
+
+.chip,
+.chipOn {
+	border-radius: 999px;
+	padding: 2px 12px;
+	font-size: 0.8rem;
+	cursor: pointer;
+	border: 1px solid var(--ifm-color-emphasis-500);
+	background: transparent;
+	color: var(--ifm-font-color-base);
+}
+
+.chipOn {
+	border-width: 2px;
+	font-weight: 700;
+	background: var(--ifm-color-emphasis-200);
+}
+
+.svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	font-family: var(--ifm-font-family-monospace);
+}
+
+.board {
+	fill: #1e6b3a;
+	stroke: #124a27;
+	stroke-width: 2;
+}
+
+.usb {
+	fill: #b8b8b8;
+	stroke: #777;
+}
+
+.usbText {
+	font-size: 10px;
+	text-anchor: middle;
+	fill: #333;
+}
+
+.chip2040 {
+	fill: #222;
+}
+
+.chipText {
+	font-size: 11px;
+	text-anchor: middle;
+	fill: #ddd;
+}
+
+.boardName {
+	font-size: 10px;
+	text-anchor: middle;
+	fill: #e8f2ea;
+}
+
+.pin {
+	fill: #d9b44a;
+	stroke: #8a6d1d;
+}
+
+.pinGnd {
+	fill: #222;
+	stroke: #d9b44a;
+	stroke-width: 1.5;
+}
+
+.pinOn {
+	fill: var(--ifm-font-color-base);
+	stroke: var(--ifm-background-surface-color);
+	stroke-width: 2;
+}
+
+.pinNum {
+	font-size: 8px;
+	fill: #e8f2ea;
+}
+
+.pinLabel,
+.pinLabelDim,
+.pinLabelOn {
+	font-size: 11px;
+	fill: var(--ifm-font-color-base);
+}
+
+.pinLabelDim {
+	opacity: 0.55;
+}
+
+.pinLabelOn {
+	font-weight: 700;
+	font-size: 13px;
+	text-decoration: underline;
+}
+
+.pinHit {
+	cursor: pointer;
+}
+
+.btnHit {
+	cursor: pointer;
+	outline: none;
+}
+
+.btn {
+	fill: var(--ifm-background-surface-color);
+	stroke: var(--ifm-font-color-base);
+	stroke-width: 2;
+}
+
+.btnOn {
+	fill: var(--ifm-font-color-base);
+	stroke: var(--ifm-font-color-base);
+	stroke-width: 4;
+}
+
+.btnHit:focus-visible .btn {
+	stroke-width: 4;
+	stroke-dasharray: 4 3;
+}
+
+.btnText,
+.btnTextSmall,
+.btnTextOn {
+	text-anchor: middle;
+	fill: var(--ifm-font-color-base);
+	font-size: 12px;
+	font-weight: 600;
+	pointer-events: none;
+}
+
+.btnTextSmall {
+	font-size: 8px;
+}
+
+.btnTextOn {
+	fill: var(--ifm-background-surface-color);
+	font-weight: 800;
+}
+
+.wire {
+	fill: none;
+	stroke: var(--ifm-font-color-base);
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.groundWire {
+	fill: none;
+	stroke: var(--ifm-font-color-base);
+	stroke-width: 2;
+	stroke-dasharray: 7 5;
+	opacity: 0.8;
+}
+
+.readout {
+	margin-top: 6px;
+	font-size: 0.95rem;
+	display: grid;
+}
+
+.btnLabel,
+.btnLabelOn {
+	text-anchor: middle;
+	fill: var(--ifm-font-color-base);
+	font-size: 10px;
+	pointer-events: none;
+}
+
+.btnLabelOn {
+	font-weight: 800;
+	text-decoration: underline;
+}
+
+
+.groundWireOne {
+	fill: none;
+	stroke: var(--ifm-font-color-base);
+	stroke-width: 3;
+	stroke-dasharray: 8 5;
+	stroke-linecap: round;
+}
+
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	align-items: center;
+	font-size: 0.8rem;
+	margin-top: 4px;
+	opacity: 0.9;
+}
+
+.legend svg {
+	vertical-align: middle;
+	margin-right: 4px;
+}
+
+
+.pinHole {
+	fill: #111;
+}
+
+.check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	font-size: 0.9rem;
+}
+
+.check input {
+	width: 16px;
+	height: 16px;
+	cursor: pointer;
+}
+
+.groundNote {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+	font-size: 0.85rem;
+	margin-top: 6px;
+}
+
+.oledBoard,
+.oledBoardOn {
+	fill: #1d3f73;
+	stroke: var(--ifm-font-color-base);
+	stroke-width: 1.5;
+}
+
+.oledBoardOn {
+	stroke-width: 4;
+}
+
+.oledScreen {
+	fill: #050505;
+	stroke: #555;
+}
+
+.oledPinText {
+	font-size: 8px;
+	text-anchor: middle;
+	fill: #e6ecf5;
+	pointer-events: none;
+}
+
+.oledText {
+	font-size: 12px;
+	text-anchor: middle;
+	fill: #e8e8e8;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+.oledTextSmall {
+	font-size: 8px;
+	text-anchor: middle;
+	fill: #bbbbbb;
+	pointer-events: none;
+}
+
+/* Wire colours: white for button signals, dark grey with a black edge for ground.
+   OLED: grey GND, red VCC, yellow SCL, blue SDA (the readout names each colour too). */
+.wire {
+	stroke: #ffffff;
+	filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+}
+
+.groundWireOne,
+.groundWire,
+.oledGND,
+.oledVCC,
+.oledSCL,
+.oledSDA {
+	fill: none;
+	stroke-width: 3.5;
+	stroke-dasharray: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 1;
+	filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+}
+
+.groundWireOne,
+.groundWire,
+.oledGND {
+	stroke: #555555;
+}
+
+.oledVCC {
+	stroke: #e53935;
+}
+
+.oledSCL {
+	stroke: #ffd400;
+}
+
+.oledSDA {
+	stroke: #1e7be5;
+}
+
+.readoutTitle {
+	font-weight: 700;
+}
+
+.readoutList {
+	margin: 2px 0 0;
+	padding-left: 1.2rem;
+}
+
+.readoutList li {
+	margin: 0;
+}
+
+/* The hidden OLED lines (the longest readout) fix the box height, so it never jumps. */
+.readoutSizer,
+.readoutLive {
+	grid-area: 1 / 1;
+}
+
+.readoutSizer {
+	visibility: hidden;
+}

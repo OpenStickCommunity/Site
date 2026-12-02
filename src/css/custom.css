@@ -137,3 +137,47 @@ html[data-theme='dark'] .navbar-sidebar .navbar-github-link:after {
 .navbar-sidebar .navbar-github-link:hover:after {
   opacity: 1;
 }
+
+.markdown a code {
+  color: var(--ifm-font-color-base);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin-top: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.markdown table a { color: var(--ifm-font-color-base); text-decoration: underline; text-underline-offset: 2px; }
+
+.markdown a:not(.hash-link) { color: var(--ifm-font-color-base); text-decoration: underline; text-underline-offset: 2px; }
+
+.docs-doc-id-hotkeys .markdown table td:first-child,
+.docs-doc-id-socd-cleaning .markdown table td:first-child,
+.docs-doc-id-direction-modes .markdown table td:first-child,
+.docs-doc-id-faq\/faq-console-compatibility .markdown table td:first-child { white-space: nowrap; }
+
+/* Mermaid arrow labels: a bordered box with the text inside, on the background behind the diagram. */
+.docusaurus-mermaid-container .edgeLabel,
+.docusaurus-mermaid-container .edgeLabel p,
+.docusaurus-mermaid-container .labelBkg { background-color: var(--ifm-background-color) !important; }
+.theme-admonition .docusaurus-mermaid-container .edgeLabel,
+.theme-admonition .docusaurus-mermaid-container .edgeLabel p,
+.theme-admonition .docusaurus-mermaid-container .labelBkg { background-color: var(--ifm-alert-background-color) !important; }
+.docusaurus-mermaid-container .edgeLabel foreignObject > div {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--ifm-font-color-base);
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 2px 4px;
+}

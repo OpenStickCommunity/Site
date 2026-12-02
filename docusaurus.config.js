@@ -4,7 +4,7 @@
 const lightCodeTheme = require("prism-react-renderer").themes.github;
 const darkCodeTheme = require("prism-react-renderer").themes.dracula;
 
-const releaseVersion = "0.7.12";
+const releaseVersion = "0.8.0";
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -163,6 +163,10 @@ const config = {
             // Redirect for console compatibility update
             to: "/faq/faq-console-compatibility",
             from: ["/faq/faq-ps4-ps5-compatibility"],
+          },
+          {
+            to: "/socd-cleaning",
+            from: ["/add-ons/socd-selection-slider"],
           },
         ],
       },

@@ -1,0 +1,24 @@
+.oled {
+	display: inline-block;
+	vertical-align: top;
+	margin: 0 1rem 0.5rem 0;
+}
+
+.screen {
+	display: block;
+	width: 256px !important;
+	height: 128px !important;
+	box-sizing: content-box;
+	image-rendering: pixelated;
+	background: #000;
+	border: 8px solid #1b1b1b;
+	border-radius: 6px;
+}
+
+.caption {
+	max-width: 272px;
+	margin-top: 0.25rem;
+	font-size: 0.85rem;
+	text-align: center;
+	color: var(--ifm-color-emphasis-700);
+}

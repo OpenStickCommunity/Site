@@ -4,7 +4,7 @@ title: General FAQ
 # -
 pagination_next: null
 pagination_prev: null
-description: "General FAQ related to the GP2040-CE project"
+description: "Common questions about GP2040-CE: input modes, consoles, latency, button labels and the Web Configurator."
 ---
 
 # General FAQ
@@ -13,71 +13,74 @@ description: "General FAQ related to the GP2040-CE project"
 
 ### Which input mode should I use?
 
-This will depend on the platform you will be playing on:
+It depends on what you are playing on:
 
-- Use `XInput Mode` as the preferred mode for compatibility with PC games and 3rd party console adapters
-- Use `Xbox One` on an Xbox One S/X or Series X/S (requires the use of an authentication device)
-- Use `PS3 Mode` on PS3, and on PS4 with games that support legacy controllers
-- Use `PS4 Mode` on PS4, and on PS4 games on PS5 systems
-- Use `PS5 Mode` on PS5 for games that support legacy controllers (requires the use of an authentication device)
-- Use `Switch Mode` on Nintendo Switch
-- Use `Keyboard Mode` for MAME cabinets, PC rhythm games, etc.
+| Playing on                          | Input mode                                                              |
+| :---------------------------------- | :---------------------------------------------------------------------- |
+| PC                                  | `XInput`, or `SInput` for games and tools that support it              |
+| PC, as a keyboard (MAME cabinets, rhythm games) | `Keyboard`                                                  |
+| Anything else that wants a plain USB gamepad | `Generic HID`                                                  |
+| Nintendo Switch                     | `Nintendo Switch` or `Nintendo Switch Pro`                             |
+| Nintendo Switch 2                   | `Nintendo Switch 2 Pro`                                                 |
+| PlayStation 3                       | `PS3`                                                                   |
+| PlayStation 4                       | `PS4` or `PS5`, see [Console Compatibility](./faq-console-compatibility.mdx) |
+| PlayStation 5                       | `PS5`, see [Console Compatibility](./faq-console-compatibility.mdx)    |
+| Original Xbox                       | `Original Xbox`                                                         |
+| Xbox 360                            | `XInput`                                                                |
+| Xbox One and Xbox Series X/S        | `Xbox One`, see [Console Compatibility](./faq-console-compatibility.mdx) |
 
-If you have a configured USB Host port, Passthrough enabled, and an appropriate authentication device, you can use a GP2040-CE controller in the following situations.
-
-- Use [`PS5 Input Mode`](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) on PS5 games on PS5 systems that support "categorized" controller (e.g. arcade stick, racing wheel, flight sim joystick, etc.)
-- Use [`Xbox One Input Mode`](../web-configurator/menu-pages/01-settings.mdx#additional-xbox-one-settings) on Xbox One, Xbox Series X, and Xbox Series S.
-
-If you are using a Classic or Mini console, there are additional USB input modes to use with these emulated consoles.
+There are also modes for mini and classic consoles:
 
 - `Sega Genesis/MegaDrive Mini`
-- `NEOGEO Mini`
+- `NEOGEO mini`
 - `PC Engine/Turbografx 16 Mini`
-- `EGRET II Mini`
+- `EGRET II mini`
 - `ASTROCITY Mini`
 - `Playstation Classic`
 
-### Does GP2040-CE natively support PS5, Xbox One, or Xbox Series consoles?
+See [Input Modes](../usage.mdx#input-modes) to change the mode.
 
-These consoles implement security measures that prevent unauthorized accessories from being used. The process of cracking or bypassing that security may not be legal everywhere. These consoles are supported in the future if a user-friendly and completely legal implementation method is found, such as the implementation of [PS4 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings).
+### Does GP2040-CE work on PS5, Xbox One and Xbox Series consoles?
 
-Currently PS5, Xbox One, and Xbox Series consoles are supported through passthrough authentication
+Yes, with an authentication device plugged into a [USB host port](../controller-build/usb-host.mdx) on your controller. These consoles only accept licensed controllers, and GP2040-CE does not break or bypass that check. The authentication device answers it instead.
 
-- PS5 is at present supported using passthrough authentication only; see [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings).
-- Xbox One, and Xbox Series consoles are supported using passthrough authentication only; see [Xbox One Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-xbox-one-settings)
+PS4 also works with uploaded key files. Xbox 360 works without anything extra.
 
-### Can I use multiple controllers with GP2040-CE on the same system?
+See [Console Compatibility](./faq-console-compatibility.mdx) for which devices work and how to set them up.
 
-Yes! Each GP2040-CE board is treated as a separate controller. Be sure to only run the embedded web configurator for each controller one at a time.
+### Can I use more than one GP2040-CE controller on the same system?
 
-If you're installing boards with GP2040-CE in an arcade cabinet, check out the [Gamepad Settings](../web-configurator/menu-pages/01-settings.mdx) to change the Advanced USB Override for unique X-Input and USB HID device settings.
+Yes. Each GP2040-CE controller is its own controller. Only open the Web Configurator on one controller at a time.
+
+If you are putting several controllers in an arcade cabinet, `Advanced USB Override` in [Gamepad Settings](../web-configurator/menu-pages/01-settings.mdx#gamepad-settings) lets you give each one its own USB details.
 
 ### Does GP2040-CE really have less than 1 ms of input latency?
 
-Yes! If your platform supports 1000 Hz USB polling, input latency will be less than 1ms. GP2040-CE is configured for 1000 Hz / 1 ms polling by default in all modes, however some systems override or ignore the polling rate the controller requests. The 1000 Hz polling rate is confirmed to work on PC and MiSTer. Even if your platform doesn't support high rate USB polling, GP2040-CE is still reading and processing your inputs as fast as the target system will allow.
+Yes, on systems that support 1000 Hz USB polling. GP2040-CE asks for 1000 Hz (1 ms) polling in every mode, but some systems ignore that and poll more slowly. 1000 Hz polling is confirmed on PC and MiSTer. Even on slower systems, GP2040-CE reads and sends your inputs as fast as the system allows.
 
-### Do the additional features like RGB LEDs, Player LEDs, and OLED displays affect performance?
+### Do RGB LEDs, player LEDs and displays slow it down?
 
-Not at all! The RP2040 processor of the Pico has two cores. GP2040-CE dedicates one of these cores strictly to reading, processing and sending player inputs. All secondary functions such as LEDs and displays are run on the secondary core. No matter how crazy the feature set becomes, GP2040-CE is unlikely to introduce any additional input latency.
+No. The RP2040 has two processor cores. GP2040-CE uses one core only for reading and sending your inputs, and runs extras such as LEDs and displays on the other core.
 
-### Why do the buttons have weird labels like B3, A1, S2, etc.?
+### Why do the buttons have labels like B3, A1 and S2?
 
-GP2040-CE uses a generic system for handling button inputs that resembles a traditional PlayStation controller layout with a few extra buttons.
+GP2040-CE uses its own button names so they work for any controller layout. They follow a PlayStation-style layout with a few extra buttons:
 
-- 4 face buttons (B1-B4)
-- 4 shoulder buttons (L1, L2, R1, R2)
-- Select and Start (S1, S2), 2 stick buttons (L3, R3)
-- 2 auxiliary buttons (A1, A2) for things like Guide, PS and Touchpad, or Home and Capture.
+- 4 face buttons: `B1`, `B2`, `B3` and `B4`
+- 4 shoulder buttons: `L1`, `L2`, `R1` and `R2`
+- Select and Start: `S1` and `S2`
+- 2 stick buttons: `L3` and `R3`
+- 2 extra buttons, `A1` and `A2`, for buttons like Home, PS, Touchpad and Capture
 
-The GP2040-CE documentation and web configurator both provide a dropdown to change the button labels to more familiar controller layouts. You can refer to the button mapping table on the [GP2040-CE Usage](../usage.mdx#buttons) page.
+The docs and the Web Configurator both have a dropdown that shows the labels for the controller you know. See [Buttons](../usage.mdx#buttons) for the full table.
 
 ## Technical Questions
 
-### What kind of voodoo is that built-in web configurator?
+### How does the built-in Web Configurator work?
 
-There's no magic here, just a few cool libraries working together:
+The Web Configurator is built into the firmware. In Web Config mode, the controller acts as a small network device over USB:
 
-- Single page application using React and Bootstrap is embedded in the GP2040-CE firmware
-- TinyUSB library provides virtual network connection via RNDIS
-- lwIP library provides an HTTP server which serves up the embedded React app and the web configuration API
-- ArduinoJson library is used for serialization and deserialization of web API requests
+- The page is a React and Bootstrap app stored in the firmware.
+- TinyUSB makes the controller show up as a network connection (RNDIS).
+- lwIP runs a small web server that serves the page and the settings API.
+- ArduinoJson reads and writes the settings the page sends.
