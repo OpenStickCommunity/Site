@@ -1,3 +1,4 @@
 .labelSelector {
     position: inherit;
+    max-width: 260px;
 }

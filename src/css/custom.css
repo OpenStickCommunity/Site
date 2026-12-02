@@ -137,3 +137,17 @@ html[data-theme='dark'] .navbar-sidebar .navbar-github-link:after {
 .navbar-sidebar .navbar-github-link:hover:after {
   opacity: 1;
 }
+
+.markdown a code {
+  color: var(--ifm-font-color-base);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin-top: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}

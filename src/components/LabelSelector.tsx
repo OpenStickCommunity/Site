@@ -235,9 +235,5 @@ export function Hotkey({ buttons }) {
 		.map((input) => labelData[selected.value][input])
 		.join(' + ');
 
-	return (
-		<a href="/usage#buttons">
-			<code>{hotKeyCombo}</code>
-		</a>
-	);
+	return <code>{hotKeyCombo}</code>;
 }
