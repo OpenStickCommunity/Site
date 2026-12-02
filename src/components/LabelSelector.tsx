@@ -14,7 +14,7 @@ const inputLabels = [
 	{ value: 'Arcade', label: 'Arcade' },
 ];
 
-const labelData = {
+export const labelData = {
 	GP2040: {
 		name: 'GP2040',
 		Up: 'Up',
@@ -185,7 +185,7 @@ const INITIAL_STATE: State = {
 	selected: inputLabels[0],
 };
 
-const useLabelSelector = create<State & Actions>()(
+export const useLabelSelector = create<State & Actions>()(
 	persist(
 		(set) => ({
 			...INITIAL_STATE,

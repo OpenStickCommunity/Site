@@ -48,7 +48,7 @@ const boards = {
 		{
 			name: 'Adafruit KB2040',
 			configName: 'KB2040',
-			pinout: '/controller-build/wiring#adafruit-kb2040',
+			pinout: null,
 			website: 'https://learn.adafruit.com/adafruit-kb2040',
 			image: '/img/boards/KB2040.jpg',
 			supported: true,
@@ -62,7 +62,7 @@ const boards = {
 		{
 			name: 'Liatris',
 			configName: 'SparkFunProMicro',
-			pinout: '/controller-build/wiring#sparkfun-pro-micro---rp2040',
+			pinout: null,
 			website:
 				'https://splitkb.com/products/liatris',
 			image: '/img/boards/Liatris.jpg',
@@ -80,7 +80,7 @@ const boards = {
 		{
 			name: 'Seeed XAIO RP2040',
 			configName: 'SeeedXIAORP2040',
-			pinout: '/controller-build/wiring#seeed-xiao-rp2040',
+			pinout: null,
 			website:
 				'https://wiki.seeedstudio.com/XIAO-RP2040/',
 			image: '/img/boards/SeeedXIAORP2040.jpg',
@@ -94,7 +94,7 @@ const boards = {
 		{
 			name: 'SparkFun Pro Micro',
 			configName: 'SparkFunProMicro',
-			pinout: '/controller-build/wiring#sparkfun-pro-micro---rp2040',
+			pinout: null,
 			website:
 				'https://learn.sparkfun.com/tutorials/pro-micro-rp2040-hookup-guide',
 			image: '/img/boards/SparkFunProMicro.jpg',
@@ -113,7 +113,7 @@ const boards = {
 		{
 			name: 'Waveshare RP2040-Zero',
 			configName: 'WaveshareZero',
-			pinout: '/controller-build/wiring#waveshare-rp2040-zero',
+			pinout: null,
 			website: 'https://www.waveshare.com/wiki/RP2040-Zero',
 			image: '/img/boards/WaveshareZero.jpg',
 			supported: true,
