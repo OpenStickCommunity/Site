@@ -156,4 +156,5 @@ html[data-theme='dark'] .navbar-sidebar .navbar-github-link:after {
 
 .markdown a:not(.hash-link) { color: var(--ifm-font-color-base); text-decoration: underline; text-underline-offset: 2px; }
 
-.docs-doc-id-hotkeys .markdown table td:first-child { white-space: nowrap; }
+.docs-doc-id-hotkeys .markdown table td:first-child,
+.docs-doc-id-socd-cleaning .markdown table td:first-child { white-space: nowrap; }

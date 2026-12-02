@@ -164,6 +164,10 @@ const config = {
             to: "/faq/faq-console-compatibility",
             from: ["/faq/faq-ps4-ps5-compatibility"],
           },
+          {
+            to: "/socd-cleaning",
+            from: ["/add-ons/socd-selection-slider"],
+          },
         ],
       },
     ],

@@ -2,70 +2,164 @@
 title: SOCD Cleaning
 pagination_next: null
 pagination_prev: null
-description: "What SOCD cleaning is and how each SOCD mode in GP2040-CE works."
+description: "What SOCD cleaning is, how each SOCD mode works, custom SOCD modes and how to change the mode."
 ---
+
+import OledScreen from "@site/src/components/OledScreen";
 
 # SOCD Cleaning
 
+SOCD stands for Simultaneous Opposite Cardinal Directions: pressing two opposite directions, like Left and Right, at the same time. A stick can't do that, but a controller with direction buttons can. SOCD cleaning decides what the controller sends instead.
+
+GP2040-CE uses `Neutral` by default. Your controller's maker may have picked a different default.
+
+Which mode is best depends on the game and on how you play. Some tournaments and games set a rule for which mode is allowed, so check before you play.
+
+## SOCD modes
+
+| Mode                          | Left + Right                | Up + Down                   |
+| :---------------------------- | :-------------------------- | :-------------------------- |
+| [Up Priority](#up-priority)   | Neutral                     | Up                          |
+| [Neutral](#neutral)           | Neutral                     | Neutral                     |
+| [Last Win](#last-win)         | The direction pressed last  | The direction pressed last  |
+| [First Win](#first-win)       | The direction pressed first | The direction pressed first |
+| [Cleaning Off](#cleaning-off) | Left and Right              | Up and Down                 |
+
+### Up Priority
+
+Up wins over Down, no matter which was pressed first. Left and Right cancel out.
+
+**In a game:** you are crouching by holding Down and want to jump. Press Up without letting go of Down and you jump straight away, saving the time it takes to release Down. If you hold Left to walk and press Right too, you stop.
+
+Many stickless controllers have worked this way for years, so players coming from them may expect it.
+
+| Inputs (in order) | Result  |
+| :---------------: | :-----: |
+|   Left + Right    | Neutral |
+|   Right + Left    | Neutral |
+|     Up + Down     |   Up    |
+|     Down + Up     |   Up    |
+
+### Neutral
+
+Opposite directions cancel out, on both axes. The controller sends no direction at all until one of them is let go.
+
+**In a game:** you are holding Left to walk or block and press Right too. Your character stops, and in a fighting game you are no longer blocking. Let go of either button and the other direction comes back.
+
+`Neutral` never sends anything a stick could not do, so it works with every game and console. It is the GP2040-CE default.
+
+| Inputs (in order) | Result  |
+| :---------------: | :-----: |
+|   Left + Right    | Neutral |
+|   Right + Left    | Neutral |
+|     Up + Down     | Neutral |
+|     Down + Up     | Neutral |
+
+### Last Win
+
+The direction pressed last wins, on both axes. Let go of it and the first direction comes back.
+
+**In a game:** in a platformer, you are running Left and need to turn around. Press Right without letting go of Left and you turn at once. Let go of Right and you are running Left again. In a fighting game, this lets you switch between walking forward and back very quickly.
+
+Keyboards in many PC games work this way, so `Last Win` feels natural to players used to a keyboard.
+
+| Inputs (in order) | Result |
+| :---------------: | :----: |
+|   Left + Right    | Right  |
+|   Right + Left    |  Left  |
+|     Up + Down     |  Down  |
+|     Down + Up     |   Up   |
+
+### First Win
+
+The direction pressed first wins, on both axes. A second, opposite direction is ignored until the first one is let go.
+
+**In a game:** you are holding Down to crouch and press Up by accident. You stay crouched. You are holding Left to block and brush Right. You keep blocking. Let go of the first direction and the second one takes over.
+
+`First Win` protects what you are already doing, at the cost of slower changes of direction.
+
+| Inputs (in order) | Result |
+| :---------------: | :----: |
+|   Left + Right    |  Left  |
+|   Right + Left    | Right  |
+|     Up + Down     |   Up   |
+|     Down + Up     |  Down  |
+
+### Cleaning Off
+
+Both directions are sent, and the game decides what to do with them.
+
+**In a game:** this is mainly useful in rhythm games, or other games that expect opposite directions to be held at the same time. For example, when a song asks you to hit Left and Right at the same time, the game only sees both if both are sent.
+
+In games that do not expect it, a character may face the wrong way, stand still, or do something a stick could never do. Only use `Cleaning Off` if you know your game needs it.
+
+| Inputs (in order) |     Result     |
+| :---------------: | :------------: |
+|   Left + Right    | Left and Right |
+|   Right + Left    | Left and Right |
+|     Up + Down     |  Up and Down   |
+|     Down + Up     |  Up and Down   |
+
 :::note
 
-This page is a placeholder for v0.8.0. The mode tables below were moved here from the Hotkeys page and will be rewritten.
+PS3, PS4, Nintendo Switch, Nintendo Switch Pro, Nintendo Switch 2 Pro and NEOGEO mini modes do not allow SOCD cleaning to be off. In those modes, `Cleaning Off` works like `Neutral`. This also applies to `Off` in a [custom SOCD mode](#custom-socd-modes).
 
 :::
 
-SOCD (Simultaneous Opposite Cardinal Directions) cleaning decides what happens when opposite directions, like Left and Right, are pressed at the same time.
-
-## Up Priority
-
-| 1st Input + 2nd Input | Result  |
-| :-------------------: | :-----: |
-|     Left + Right      | Neutral |
-|     Right + Left      | Neutral |
-|       Up + Down       |   Up    |
-|       Down + Up       |   Up    |
-
-## Neutral
-
-| 1st Input + 2nd Input | Result  |
-| :-------------------: | :-----: |
-|     Left + Right      | Neutral |
-|     Right + Left      | Neutral |
-|       Up + Down       | Neutral |
-|       Down + Up       | Neutral |
-
-## Last Win
-
-| 1st Input + 2nd Input | Result |
-| :-------------------: | :----: |
-|     Left + Right      | Right  |
-|     Right + Left      |  Left  |
-|       Up + Down       |  Down  |
-|       Down + Up       |   Up   |
-
-## First Win
-
-| 1st Input + 2nd Input | Result |
-| :-------------------: | :----: |
-|     Left + Right      |  Left  |
-|     Right + Left      | Right  |
-|       Up + Down       |   Up   |
-|       Down + Up       |  Down  |
-
-## Cleaning Off
-
-| 1st Input + 2nd Input |     Result     |
-| :-------------------: | :------------: |
-|     Left + Right      | Left and Right |
-|     Right + Left      | Left and Right |
-|       Up + Down       |  Up and Down   |
-|       Down + Up       |  Up and Down   |
-
-PS3, PS4, Nintendo Switch, Nintendo Switch Pro, Nintendo Switch 2 Pro and NEOGEO mini modes do not allow SOCD cleaning to be off. In those modes, Cleaning Off works like Neutral.
-
 ## Custom SOCD modes
 
-To be written: SOCD-1 to SOCD-4, set up in Settings, each with its own rule for Up + Down and for Left + Right.
+A custom SOCD mode sets its own rule for Up + Down and for Left + Right. For example, `Up Priority` for Up + Down with `Last Win` for Left + Right.
 
-## SOCD per profile
+Custom SOCD modes are set up in the Web Configurator, in [Settings > Gamepad Settings](./web-configurator/menu-pages/01-settings.mdx). Turn on `Advanced SOCD` to show the 4 slots, `SOCD-1` to `SOCD-4`.
 
-To be written: a profile can have its own SOCD mode.
+![GP2040-CE Configurator - Custom SOCD modes](./assets/images/gpc-settings-advanced-socd.png)
+
+Each slot has:
+
+| Setting        | What it does                                                                                                 |
+| :------------- | :----------------------------------------------------------------------------------------------------------- |
+| `Enabled`      | Turns the slot on. Only slots that are turned on can be picked.                                              |
+| `Name`         | Up to 6 characters, shown in the Web Configurator, the [Mini Menu](./mini-menu.mdx) and the OLED status bar. Without a name, the slot is called `SOCD-1` to `SOCD-4`. |
+| `Up + Down`    | `Up Priority`, `Neutral`, `Last Win`, `First Win` or `Off`.                                                  |
+| `Left + Right` | `Neutral`, `Last Win`, `First Win` or `Off`.                                                                 |
+
+A slot that is turned on can be picked like any other SOCD mode: in `SOCD Cleaning Mode`, in a profile, with a hotkey (listed as `Custom SOCD:` and its name), with a pin, or in the Mini Menu.
+
+:::note
+
+If a custom SOCD mode is in use and you turn it off, or turn off `Advanced SOCD`, the controller uses `Neutral` instead.
+
+While a custom SOCD mode is active, the [Dual Directional Input](./add-ons/dual-direction-input.mdx) add-on uses `Neutral`.
+
+:::
+
+## Changing the SOCD mode
+
+| Where                                                                                       | What it does                                                                                              |
+| :------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------- |
+| [Settings > Gamepad Settings](./web-configurator/menu-pages/01-settings.mdx)                | `SOCD Cleaning Mode` sets the mode for all profiles.                                                      |
+| [Pin Mapping (profiles)](./web-configurator/menu-pages/02-gpio-pin-mapping.mdx#profiles)    | Each profile can keep `Use global setting` or pick its own mode.                                          |
+| [Hotkeys](./hotkeys.mdx#socd-cleaning)                                                      | Switches the mode. Saved, so it stays after a restart.                                                    |
+| [Mini Menu](./mini-menu.mdx#socd-mode)                                                      | Switches the mode from the OLED display.                                                                  |
+| [Pin Mapping (buttons and switches)](./web-configurator/menu-pages/02-gpio-pin-mapping.mdx) | A button or switch set to an SOCD action, like `Last Win SOCD Cleaning`, uses that mode while it is held. |
+
+If the active profile has its own mode, hotkeys and the Mini Menu change that profile's mode. Otherwise they change the mode for all profiles.
+
+When more than one is set, a held SOCD button or switch wins, then the profile's own mode, then the mode in Settings.
+
+:::info
+
+SOCD buttons and switches replace the SOCD Selection Slider add-on, which was removed in v0.8.0. They no longer need an add-on: set the pin's action on the Pin Mapping page.
+
+:::
+
+## Status bar
+
+The OLED status bar shows the active SOCD mode at the end of the top line. A custom SOCD mode shows its name, or `SOCD-1` to `SOCD-4` if it has none.
+
+<OledScreen src={require("./assets/images/oled/oled-socd-up-priority.png").default} alt="Button screen with SOCD-U in the status bar" caption="SOCD-U: Up Priority" />
+<OledScreen src={require("./assets/images/oled/oled-socd-neutral.png").default} alt="Button screen with SOCD-N in the status bar" caption="SOCD-N: Neutral" />
+<OledScreen src={require("./assets/images/oled/oled-socd-last-win.png").default} alt="Button screen with SOCD-L in the status bar" caption="SOCD-L: Last Win" />
+<OledScreen src={require("./assets/images/oled/oled-socd-first-win.png").default} alt="Button screen with SOCD-F in the status bar" caption="SOCD-F: First Win" />
+<OledScreen src={require("./assets/images/oled/oled-socd-off.png").default} alt="Button screen with SOCD-X in the status bar" caption="SOCD-X: Cleaning Off" />
+<OledScreen src={require("./assets/images/oled/oled-socd-custom.png").default} alt="Button screen with Mixed in the status bar" caption="A custom SOCD mode named Mixed" />
