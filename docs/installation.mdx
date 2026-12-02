@@ -4,7 +4,7 @@ title: Firmware Installation
 # -
 pagination_next: null
 pagination_prev: null
-description: "How to install firmware onto devices"
+description: "How to install or update GP2040-CE, and how to wipe a board with flash nuke."
 ---
 
 import InputLabelSelector, {
@@ -13,72 +13,67 @@ import InputLabelSelector, {
 
 # Firmware Installation
 
-Select the button labels to be displayed in the usage guide:
+Installing or updating GP2040-CE takes about a minute. You put the board into BOOTSEL mode, which makes it show up as a USB drive, then copy the firmware file onto it.
+
+Select the button labels to be displayed on this page:
 
 <InputLabelSelector />
 
-## General Process
+<div style={{ height: "1.5rem" }} />
 
-> If the device has been previously used for something other than GP2040-CE, you will need to follow the [Flash Nuke Process](#flash-nuke-process) below first to clear the memory entirely in preparation for installing GP2040-CE.
+:::caution Bought a controller?
 
-1. Download the compiled firmware (.uf2 file) for your device
-2. Unplug your device.
-3. Put your device into BOOTSEL/USB mode. If successful, a new removable drive named `RPI-RP2` should appear in your file explorer.
-
-:::info How to get into BOOTSEL Mode
-
-- Holding the BOOTSEL button while plugging in
-- Holding <Hotkey buttons={["S1", "S2", "Up"]} /> while plugging in
-- Holding <Hotkey buttons={["S1", "B3", "B4"]} /> for 5 seconds.
+Use the firmware file your vendor tells you to. A file for a different board can leave your buttons, display or LEDs not working. If you are not sure which file to use, ask your vendor first.
 
 :::
 
-4. Drag and drop the compiled firmware (.uf2 file) downloaded in step 1 into the removable drive
-5. Wait for the device to automatically disconnect.
+## Getting into BOOTSEL mode
 
-Congratulations! The board is now running the GP2040-CE firmware and will appear as a controller on your computer. You can test it in a game, using the website like [Gamepad Tester](https://gamepad-tester.com/), or in another application such as the Steam Input Overlay.
+Any of these puts the board into BOOTSEL mode:
 
-If you would like to customize your device, check out the built-in [Web Configurator](./web-configurator/web-configurator.mdx).
+- Hold the `BOOTSEL` button on the board while plugging it in.
+- Hold <Hotkey buttons={["S1", "S2", "Up"]} /> while plugging it in.
+- While it is plugged in, hold <Hotkey buttons={["S1", "B3", "B4"]} /> for 4 seconds.
+- Choose `BOOTSEL` under Reboot in the [Mini Menu](./mini-menu.mdx#reboot), or click `Reboot` then `USB (BOOTSEL)` in the [Web Configurator](./web-configurator/web-configurator.mdx).
 
-### Example Process (Raspberry Pi Pico)
+A new USB drive appears on your computer. It is called `RPI-RP2` on RP2040 boards and `RP2350` on RP2350 boards.
 
-**The instructions will slightly vary based on your device. These instructions are for a Raspberry Pi Pico.**
+See [BOOTSEL Mode](./usage.mdx#bootsel-mode) for more.
 
-1. Download the latest `GP2040-CE_X.X.X_Pico.uf2` file for the Raspberry Pi Pico from the [Download](/downloads) page.
-2. Unplug your Pico.
-3. Put your device into BOOTSEL/USB mode. If successful, a new removable drive named `RPI-RP2` should appear in your file explorer.
+## Installing or updating
 
-:::info How to get into BOOTSEL Mode
+1. Download the firmware file (`.uf2`) for your board from the [Downloads](/downloads) page.
+2. Put the board into [BOOTSEL mode](#getting-into-bootsel-mode).
+3. Drag the `.uf2` file onto the `RPI-RP2` or `RP2350` drive.
+4. Wait. The drive disappears on its own when the firmware is installed, and the board restarts as a controller.
 
-- Holding the BOOTSEL button while plugging in
-- Holding <Hotkey buttons={["S1", "S2", "Up"]} /> while plugging in
-- Holding <Hotkey buttons={["S1", "B3", "B4"]} /> for 5 seconds.
+Your settings are kept when you update to a newer release.
+
+Test your controller in a game, with a site like [Gamepad Tester](https://gamepad-tester.com/), or with the Steam Input overlay.
+
+To change its settings, open the [Web Configurator](./web-configurator/web-configurator.mdx).
+
+:::tip Example: Raspberry Pi Pico
+
+Download `GP2040-CE_X.X.X_Pico.uf2`, where `X.X.X` is the version. Hold the `BOOTSEL` button on the Pico while plugging it in, then drag the file onto the `RPI-RP2` drive.
 
 :::
 
-4. Drag and drop the `GP2040-CE_X.X.X_Pico.uf2` file into the removable drive.
-5. Wait for the Pico to automatically disconnect.
+## Flash nuke process
 
-## Flash Nuke process
+Flash nuke wipes the board completely, including all your settings. Use it:
+
+- Before installing GP2040-CE on a board that has run other firmware.
+- When you are asked to by [Troubleshooting](./faq/faq-troubleshooting.mdx), a vendor or the [Getting Help](./getting-help-support.mdx) channels.
 
 :::caution
 
-_Warning_ - Flash nuking your board wipes all your custom configuration for GPIO pin mappings and add-ons.
+Flash nuke deletes all your settings, including your pin mapping, hotkeys and add-ons. It cannot be undone.
 
 :::
 
-1. Download the [flash_nuke.uf2 file](/assets/flash_nuke.uf2)
-2. Put your device into BOOTSEL/USB mode. If successful, a new removable drive named `RPI-RP2` should appear in your file explorer.
-
-:::info How to get into BOOTSEL Mode
-
-- Holding the BOOTSEL button while plugging in
-- Holding <Hotkey buttons={["S1", "S2", "Up"]} /> while plugging in
-- Holding <Hotkey buttons={["S1", "B3", "B4"]} /> for 5 seconds.
-
-:::
-
-3. Drag [flash_nuke.uf2 file](/assets/flash_nuke.uf2) onto the drive
-4. **_Wait for the drive to disconnect and reconnect without unplugging_**
-5. Drag your firmware onto the RPI drive and wait for disconnect
-6. Check that the controller connects using this [gamepad tester](https://hardwaretester.com/gamepad) and pressing a button.
+1. Download [flash_nuke.uf2](/assets/flash_nuke.uf2). It works on RP2040 and RP2350 boards.
+2. Put the board into [BOOTSEL mode](#getting-into-bootsel-mode).
+3. Drag `flash_nuke.uf2` onto the drive.
+4. **Wait for the drive to disappear and come back on its own.** Do not unplug the board.
+5. Drag your GP2040-CE firmware file onto the drive, and wait for it to disappear.
