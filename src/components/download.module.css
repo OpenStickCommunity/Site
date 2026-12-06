@@ -41,7 +41,9 @@
 	margin-top: 0 !important;
 }
 
-.downloadLinks li a {
+/* .box raises specificity above the docs ".markdown a" rule, which made these links near-white on the grey card in dark mode */
+.box .downloadLinks li a {
+	color: var(--ifm-color-primary-darkest);
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -50,7 +52,7 @@
 	font-size: 0.85rem;
 }
 
-.downloadLinks li a:hover {
+.box .downloadLinks li a:hover {
 	color: var(--theme-color);
 }
 

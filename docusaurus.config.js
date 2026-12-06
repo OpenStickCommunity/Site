@@ -78,29 +78,34 @@ const config = {
         },
         items: [
           {
-            type: "docSidebar",
+            type: "doc",
             position: "right",
-            sidebarId: "docSidebar",
-            label: "Documentation",
-            docId: "introduction",
-          },
-          {
-            type: "docSidebar",
-            position: "right",
-            sidebarId: "webConfigSidebar",
-            label: "Web Config",
-            docId: "introduction",
-          },
-          {
-            to: "/development/contribution-guide",
-            label: "Contribute",
-            position: "right",
-            // activeBaseRegex: `/development/`,
-          },
-          {
-            position: "right",
-            to: "/downloads",
+            docId: "downloads",
             label: "Downloads",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "introduction",
+            label: "Get Started",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "web-configurator/web-configurator",
+            label: "Configuration",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "faq/faq-general",
+            label: "FAQ",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "development/contribution-guide",
+            label: "Contribute",
           },
           // {
           //   type: "docsVersionDropdown",
@@ -136,26 +141,6 @@ const config = {
     }),
   plugins: [
     [
-      "docusaurus-plugin-remote-content",
-      {
-        // options here
-        name: "README", // used by CLI, must be path safe
-        sourceBaseUrl:
-          "https://raw.githubusercontent.com/OpenStickCommunity/GP2040-CE/main/", // the base url for the markdown (gets prepended to all of the documents when fetching)
-        outDir: "/docs", // the base directory to output to.
-        documents: ["README.md"], // the file names to download
-        performCleanup: true,
-        modifyContent(filename, content) {
-          if (filename.includes("README")) {
-            return content; // <-- this last part adds in the rest of the content, which would otherwise be discarded
-          }
-
-          // we don't want to modify this item, since it doesn't contain "README" in the name
-          return undefined;
-        },
-      },
-    ],
-    [
       "@docusaurus/plugin-client-redirects",
       {
         redirects: [
@@ -169,16 +154,6 @@ const config = {
             from: ["/add-ons/socd-selection-slider"],
           },
         ],
-      },
-    ],
-    [
-      "content-docs",
-      {
-        id: "development",
-        path: "development",
-        routeBasePath: "development",
-        editCurrentVersion: true,
-        sidebarPath: "./sidebarsDevelopment.json",
       },
     ],
   ],

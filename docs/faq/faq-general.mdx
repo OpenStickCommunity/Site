@@ -56,7 +56,7 @@ If you are putting several controllers in an arcade cabinet, `Advanced USB Overr
 
 ### Does GP2040-CE really have less than 1 ms of input latency?
 
-Yes, on systems that support 1000 Hz USB polling. GP2040-CE asks for 1000 Hz (1 ms) polling in every mode, but some systems ignore that and poll more slowly. 1000 Hz polling is confirmed on PC and MiSTer. Even on slower systems, GP2040-CE reads and sends your inputs as fast as the system allows.
+Yes, on systems that support 1000 Hz USB polling. GP2040-CE asks for 1000 Hz (1 ms) polling in every mode, but some systems ignore that and poll more slowly. 1000 Hz polling is confirmed on PC and MiSTer. Even on slower systems, GP2040-CE reads and sends your inputs as fast as the system allows. See [Latency Testing](./latency-testing.mdx) for how we measure it.
 
 ### Do RGB LEDs, player LEDs and displays slow it down?
 

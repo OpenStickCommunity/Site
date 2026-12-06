@@ -711,21 +711,6 @@ const boards = {
 			),
 		},
 		{
-			name: 'Stress',
-			configName: 'Stress',
-			pinout: null,
-			website: 'https://github.com/GroooveBob/Stress',
-			image: '/img/boards/Stress.jpg',
-			category: 'open',
-			desc: () => (
-				<p>
-					A small and portable PCB-as-a-controller designed by{' '}
-					<a href="https://github.com/GroooveBob">GroooveBob</a> using the
-					Waveshare RP-2040-Zero.
-				</p>
-			),
-		},
-		{
 			name: 'Zero Rhythm',
 			configName: 'ZeroRhythm',
 			pinout: null,
