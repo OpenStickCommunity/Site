@@ -31,7 +31,9 @@ values.
     alongside the controller.
   - `Always On` - The lighting report from boot. For a PC only. Do not use
     this setting on a console.
-  - `Off` - Stock XInput behaviour, with no lighting report in XInput mode.
+  - `Off` - No lighting report in XInput mode. The board keeps its stock
+    identity unless Host Lighting's or the keyboard interface's XInput setting
+    is `Always On`, or `Auto` on a PC.
 
 Keyboard, Generic HID and SInput modes present the lighting report whenever
 it is enabled. The console modes never do.
@@ -54,4 +56,6 @@ The report layout and the value names are in the firmware repository's
 `docs/host-lighting.md`, in its Lighting report section.
 
 In `Auto` XInput lighting mode the lighting report appears a few seconds after
-plugging into a PC, after a brief reconnect.
+plugging into a PC, after a brief reconnect. When a USB switch moves the
+board, or some PCs wake from sleep, the board returns to its stock identity.
+It detects the PC again and the lighting report returns a few seconds later.

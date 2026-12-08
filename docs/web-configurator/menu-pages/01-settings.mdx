@@ -59,9 +59,9 @@ For mixed keyboard and controller input. In XInput, Generic HID and SInput modes
 
 - `Keyboard Interface` - Adds the keyboard beside the controller. Disabled by default.
 - `XInput Keyboard` - Shown in XInput mode. How XInput mode presents the keyboard:
-  - `Auto` - The default. The board boots with its stock identity, the one a console expects, and adds the keyboard once it detects a PC at plug-in.
+  - `Auto` - The default. The board boots with its stock identity, the one a console expects, and adds the keyboard once it detects a PC at plug-in. When a USB switch moves the board, or some PCs wake from sleep, the board returns to its stock identity. It adds the keyboard again a few seconds later.
   - `Always On` - The keyboard from boot. For a PC only. Do not use this setting on a console.
-  - `Off` - Stock XInput behaviour, with no keyboard in XInput mode.
+  - `Off` - No keyboard in XInput mode. The board keeps its stock identity unless Host Lighting's or the Lighting Report's XInput Lighting is `Always On`, or `Auto` on a PC.
 - `Send Key` - A column in the keyboard mapping. Switch it on for each button that should send its key instead of its controller input. The other buttons stay on the controller. With `D-Pad Mode` set to `Left Analog` or `Right Analog`, the directions stay on the controller and send no key.
 
 Host Lighting apps can see which buttons send keys, so they know those buttons leave the controller input.

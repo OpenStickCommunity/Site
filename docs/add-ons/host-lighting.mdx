@@ -41,7 +41,9 @@ the keyboard interface send for each button, in the active input profile only.
     Xbox 360 driver binds the controller.
   - `Always On` - The lighting identity from boot. For a PC only. Do not use
     this setting on a console.
-  - `Off` - Stock XInput behaviour, with no lighting interface in XInput mode.
+  - `Off` - No lighting interface in XInput mode. The board keeps its stock
+    identity unless the Lighting Report's or the keyboard interface's XInput
+    setting is `Always On`, or `Auto` on a PC.
 - `Allow Host Lighting apps to change the keyboard mapping` - Lets host
   software change the codes the Keyboard input mode and the keyboard interface
   send for each button. A change applies only to the input profile active at
@@ -75,5 +77,7 @@ macOS and Linux. Its `hlp-conformance` command checks a board against the
 protocol.
 
 In `Auto` XInput lighting mode the lighting interface appears a few seconds
-after plugging into a PC, after a brief reconnect. Host software is expected
-to tolerate this delay.
+after plugging into a PC, after a brief reconnect. When a USB switch moves the
+board, or some PCs wake from sleep, the board returns to its stock identity.
+It detects the PC again and the lighting interface returns a few seconds
+later. Host software is expected to tolerate these delays.
