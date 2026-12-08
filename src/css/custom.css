@@ -161,8 +161,8 @@ html[data-theme='dark'] .navbar-sidebar .navbar-github-link:after {
 .docs-doc-id-direction-modes .markdown table td:first-child,
 .docs-doc-id-faq\/faq-console-compatibility .markdown table td:first-child { white-space: nowrap; }
 
-/* Home page Links table: no striped rows, only the header row is shaded. */
-.docs-doc-id-home .markdown table tbody tr { background-color: transparent; }
+/* All tables: no striped rows, only the header row is shaded. */
+.markdown table tbody tr { background-color: transparent; }
 /* Keep each section name on one line, so the Section column is as wide as the longest name. */
 .docs-doc-id-home .markdown table td:first-child { white-space: nowrap; }
 

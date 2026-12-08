@@ -40,6 +40,7 @@ const sidebars = {
       label: "Advanced Configuration",
       collapsed: false,
       items: [
+        "web-configurator/what-is-web-configuration",
         {
           type: "doc",
           id: "web-configurator/web-configurator",

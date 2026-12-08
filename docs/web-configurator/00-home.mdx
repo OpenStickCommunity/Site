@@ -1,37 +1,81 @@
 ---
-title: Home
+title: Web Configurator Home
 # tags:
 # -
 # pagination_next: null
 pagination_prev: null
-description: "Home page for the GP2040-CE Web Configurator"
+description: "The GP2040-CE Web Configurator home page: the menu bar, your firmware version and build, and your memory stats."
 ---
 
-# Web Configurator - Home
+# Web Configurator Home
 
-![GP2040-CE Configurator - Home](../assets/images/gpc-home.png)
+![GP2040-CE Web Configurator Home page](../assets/images/gpc-home.png)
 
-Here you can see the system stats for your device.
+This is the first page you see when you open Web Configuration. It shows the menu bar, which is on every page, and the system stats for your device.
 
-## Version
-`Device Name` - This will tell you the name of the device as well as the name of the UF2 that was placed onto the unit.<br/>
-`Current` - The current version of the firmware that is running on the device.<br/>
-`Latest` - The latest available version of the firmware in our release section.<br/>
-`Architecture` - The architecture of the current build.<br/>
-`Build Type` - This will tell you what kind of build this is.<br/>
-`Build` - This will tell you the commit that this build came from.<br/>
+## Menu bar
 
-## Memory
-This section shows various stats about your flash memory module.
+![Menu bar of the Web Configurator](../assets/images/gpc-home-menu-bar.png)
+
+| Item | What it does |
+| :--- | :----------- |
+| GP2040-CE&nbsp;logo | Will always take you back to this Home page. |
+| Settings | Opens the [Settings](./01-settings.mdx) page for input modes, D-pad and SOCD modes, hotkeys and other general settings. |
+| Configuration | Opens a menu of the other settings pages: [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx), Boot Mode Configuration, [Peripheral Mapping](./03-peripheral-mapping.mdx), [LED Configuration](./05-led-configuration.mdx), [Display Configuration](./07-display-configuration.mdx), [Add-Ons Configuration](./08-add-ons-configuration.mdx), [Macros Configuration](./09-macros.mdx), [Data Backup and Restoration](./10-data-backup-restoration.mdx) and [Reset Settings](./11-reset-settings.mdx). |
+| Links | Links to this documentation site and to the GP2040-CE GitHub page. Both open in a new tab and need an internet connection. |
+| Button&nbsp;label&nbsp;menu | Changes the button names shown in Web Configuration, for example `GP2040`, `Arcade`, `XInput` or `PS4`. This only changes the labels you see on the pages. It does not change anything on your controller. |
+| Globe&nbsp;button | Changes the language of Web Configuration. Translations are submitted by the community, so they may contain errors or not be complete. If you choose another language, anything that has not been translated is shown in English. |
+| Moon&nbsp;button | Changes the colour theme: `Light`, `Dark` or `Auto` (which follows your computer's setting). The icon changes to match the theme you pick. |
+| Reboot | Restarts your controller. Choose `USB (BOOTSEL)` to install firmware, `Web-config` to restart into Web Configuration, or `Controller` to use it as a controller again. |
 
 :::note
 
-GP2040-CE requires a device with a minimum of 2mb flash (as is standard for the Raspberry Pi Pico).
+The button labels, language and colour theme are saved in your browser, not on the controller.
 
-There have been a small number of reports of very low cost clone devices from places like AliExpress that only come with 1mb of flash.
+:::
 
-Devices with only 1mb of flash should be avoided as they may not work or may not work as intended.
+## Version
 
-If you are making your own device please ensure that you use at least a 2mb flash module.
+![Version section of the Web Configurator Home page](../assets/images/gpc-home-version.png)
+
+| Item | What it shows |
+| :--- | :------------ |
+| Device&nbsp;name | The name of your board configuration, with the name of the firmware file (`.uf2`) that is installed. |
+| Current | The version of GP2040-CE on your controller. |
+| Latest | The newest release on GitHub. This needs an internet connection. If a newer release than yours is available, a `Get Latest Version` button appears. |
+| Architecture | The chip the firmware was built for: `rp2040` for RP2040 boards, or `rp2350` (sometimes shown as `rp2350-arm-s`) for RP2350 boards. |
+| Build&nbsp;Type | How the firmware was built. Releases show `Release`. |
+| Build | The code commit the firmware was built from. |
+
+## Memory
+
+![Memory section of the Web Configurator Home page](../assets/images/gpc-home-memory.png)
+
+All memory figures are in KB.
+
+| Item | What it shows |
+| :--- | :------------ |
+| Flash | How much of the firmware's flash space the firmware itself uses out of the total it is built for. |
+| Heap | How much of the working memory (RAM) set aside for things created while the controller runs is in use out of the total available. |
+| Static&nbsp;Allocations | Working memory (RAM) that is reserved as soon as the controller starts for the firmware's fixed data and its stack. |
+| Board&nbsp;Flash | The size of the flash memory chip on your board. |
+
+The two bars under the figures show the same `Flash` and `Heap` numbers as a bar, so you can see at a glance how full each one is.
+
+:::info
+
+The `Flash` and `Heap` bars are not loading bars. They do not fill up or move while you wait. They only show how much of each is used.
+
+:::
+
+:::note
+
+GP2040-CE needs a device with at least 2 MB of flash, which is standard on the Raspberry Pi Pico.
+
+There have been a small number of reports of very low cost clone devices, from places like AliExpress, that only have 1 MB of flash. Avoid devices with only 1 MB of flash as they will not work with GP2040-CE.
+
+There is no advantage to a flash chip larger than 2 MB. GP2040-CE does not use the extra space.
+
+If you are making your own device, use a flash chip of at least 2 MB.
 
 :::

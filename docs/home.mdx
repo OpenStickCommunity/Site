@@ -22,9 +22,9 @@ description: "GP2040-CE (Community Edition) is a gamepad firmware for the Raspbe
 
 GP2040-CE is free, open source firmware for game controllers. It reads your buttons and sends them to your PC or console in the formats they expect. It runs on boards with an RP2040 or RP2350 chip, such as the Raspberry Pi Pico and Pico 2.
 
-It works with PC, Nintendo Switch and Switch 2, PlayStation 3, 4 and 5, Xbox 360, Xbox One and Xbox Series, the original Xbox, Steam Deck, MiSTer, Android, and many mini and classic consoles.
+It works with PC, Nintendo Switch and Switch 2, PlayStation 3, 4 and 5, Xbox 360, Xbox One and Xbox Series, the original Xbox, Steam Deck, MiSTer, Android and many mini and classic consoles.
 
-All of the source code is public on [GitHub](https://github.com/OpenStickCommunity/GP2040-CE), so anyone can read it, check how it works, or build it themselves or make any changes they like.
+All of the source code is public on [GitHub](https://github.com/OpenStickCommunity/GP2040-CE), so anyone can read it, check how it works or build it themselves or make any changes they like.
 
 Use it as is, or go into the built-in [Web Configurator](./web-configurator/web-configurator.mdx) and make it your own. It runs locally on the controller and opens in your browser over the USB cable, so there is nothing to install and no internet connection is needed. Your settings are stored on the controller and are not sent anywhere. If your computer does have an internet connection, the Web Configurator checks GitHub to see if a newer release is available. We do not collect any information when you use the Web Configurator.
 
@@ -35,7 +35,7 @@ Whether you have just picked up your first GP2040-CE controller or you are build
 | Section | What it covers |
 | :------ | :------------- |
 | [Downloads](./downloads.mdx) | Firmware for a wide variety of boards and devices. |
-| [Basic Use](./introduction.mdx) | Everything you need to get up and going with GP2040-CE, how to make basic changes, and what the default hotkeys are. |
+| [Basic Use](./introduction.mdx) | Everything you need to get up and going with GP2040-CE, how to make basic changes and what the default hotkeys are. |
 | [Advanced Configuration](./web-configurator/web-configurator.mdx) | The Web Configurator, every settings page and all the add-ons. |
 | [Controller Building](./controller-build/wiring.mdx) | Wiring buttons, LEDs and other parts including adding a USB host port. |
 | [FAQ](./faq/faq-general.mdx) | Common questions, console compatibility, troubleshooting and where to get additional help. |
@@ -71,7 +71,7 @@ In `XInput`, `Generic HID` and `SInput` modes, buttons can also send keyboard ke
 
 :::note USB host port
 
-Add a [USB host port](./controller-build/usb-host.mdx) to plug in a console authentication device, a [keyboard and mouse](./add-ons/keyboard-mouse-host.mdx), or [another controller](./add-ons/gamepad-usb-host.mdx).
+Add a [USB host port](./controller-build/usb-host.mdx) to plug in a console authentication device, a [keyboard and mouse](./add-ons/keyboard-mouse-host.mdx) or [another controller](./add-ons/gamepad-usb-host.mdx).
 
 :::
 
@@ -84,7 +84,7 @@ Add a [USB host port](./controller-build/usb-host.mdx) to plug in a console auth
 
 ## Extra hardware
 
-- [Analog sticks](./add-ons/analog.mdx), [Hall Effect buttons](./add-ons/hall-effect-trigger.mdx) with Rapid Trigger, and [rotary encoders](./add-ons/rotary-encoders.mdx).
+- [Analog sticks](./add-ons/analog.mdx), [Hall Effect buttons](./add-ons/hall-effect-trigger.mdx) with Rapid Trigger and [rotary encoders](./add-ons/rotary-encoders.mdx).
 - [Wii extension controllers](./add-ons/wii-extensions.mdx), [SNES controllers](./add-ons/snes-input.mdx) and [I/O expanders](./add-ons/pcf8575-io-expander.mdx).
 - [Rumble motors](./add-ons/drv8833-rumble.mdx) and a [buzzer speaker](./add-ons/buzzer-speaker.mdx).
 
@@ -107,7 +107,7 @@ We measure input latency with the method described on [inputlag.science](https:/
 | v0.7.12 | PS4     | 1 ms      | 0.55 ms | 2.33 ms | 0.90 ms | 0.32 ms | 98.19%    | 1.81%    | 0%       |
 | v0.7.12 | PS5     | 1 ms      | 0.55 ms | 2.38 ms | 0.91 ms | 0.32 ms | 98.18%    | 1.82%    | 0%       |
 
-The full v0.7.12 results are in [this spreadsheet](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.12.xlsx). See [Latency Testing](./faq/latency-testing.mdx) for how we test, how to run the same tests yourself, and the results for earlier versions.
+The full v0.7.12 results are in [this spreadsheet](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.12.xlsx). See [Latency Testing](./faq/latency-testing.mdx) for how we test, how to run the same tests yourself and the results for earlier versions.
 
 ## Getting help
 
@@ -117,7 +117,7 @@ If something is not working, start with [Troubleshooting](./faq/faq-troubleshoot
 
 GP2040-CE is built and maintained by its community, and there are lots of ways to contribute.
 
-- **Join the conversation.** Discuss ideas for new features, share your build, talk through technical details, or just come hang out and chat about video games and controllers on our [Discord server](https://discord.gg/k2pxhke7q8).
+- **Join the conversation.** Discuss ideas for new features, share your build, talk through technical details or just come hang out and chat about video games and controllers on our [Discord server](https://discord.gg/k2pxhke7q8).
 - **Contribute code or docs.** Pull requests for new features, bug fixes and documentation are welcome. See [How to Contribute](./development/contribution-guide.mdx) before you start.
 
 ## Acknowledgements
