@@ -61,7 +61,7 @@ Or chain one ground wire from button to button, so only one wire goes back to th
 
 :::tip Any button can go on any pin
 
-The pins on this page are the defaults for the Pico build. You can wire a button to any free GPIO pin, then tell GP2040-CE which button it is in [Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx).
+The pins on this page are the defaults for the Pico build. You can wire a button to any free GPIO pin, then tell GP2040-CE which button it is in [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
 
 :::
 
@@ -87,8 +87,8 @@ That leaves `GP22`, `GP26` and `GP27` free. For example, you could:
 
 - Add a `Function` button on `GP22`, to use as the Fn button in [hotkeys](../hotkeys.mdx).
 - Add a [USB host port](./usb-host.mdx) on `GP26` and `GP27`, for a keyboard or a console authentication device.
-- Add extra buttons for [macros](../web-configurator/menu-pages/09-macros.mdx).
-- Add a second copy of a button you already have, such as a second <Hotkey buttons={["Up"]} /> or a second <Hotkey buttons={["L3"]} />. This gives it its own GPIO pin instead of wiring it directly to an existing button. That way you can change what it does in the Web Configurator at any time, or set it to do something different in each [profile](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx#profiles).
+- Add extra buttons for [macros](../web-configurator/09-macros.mdx).
+- Add a second copy of a button you already have, such as a second <Hotkey buttons={["Up"]} /> or a second <Hotkey buttons={["L3"]} />. This gives it its own GPIO pin instead of wiring it directly to an existing button. That way you can change what it does in the Web Configurator at any time, or set it to do something different in each [profile](../web-configurator/02-gpio-pin-mapping.mdx#profiles).
 
 :::note
 
@@ -116,7 +116,7 @@ You can go even smaller, and use a `Function` button with [hotkeys](../hotkeys.m
 
 Then set it up in the Web Configurator:
 
-1. In [Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx), set `GP22` to `Function`.
+1. In [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx), set `GP22` to `Function`.
 2. In [Hotkey Settings](../hotkeys.mdx#setting-up-hotkeys), add a hotkey for each button you need. For example:
 
 | Hotkey                        | Action      | Presses      |
@@ -147,7 +147,7 @@ The [default hotkeys](../hotkeys.mdx#default-hotkeys) use <Hotkey buttons={["S1"
 
 ## Testing your wiring
 
-1. Open the [Web Configurator](../web-configurator/web-configurator.mdx) and go to [Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx).
+1. Open the [Web Configurator](../web-configurator/web-configurator.mdx) and go to [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
 2. Click `GPIO Pin viewer`, then press a button. The page shows `Pressed GPIO Pin` with the pin it is wired to.
 3. Check it against your plan, then click `GPIO Pin viewer` again for the next button.
 
@@ -165,10 +165,10 @@ Extras are optional, but they can add a lot to the overall experience of your co
 
 | Extra                     | Pico build pin  | Set up in                                                                                     |
 | :------------------------ | :-------------- | :-------------------------------------------------------------------------------------------- |
-| [Display](#display)       | `GP0`, `GP1`    | [Display Configuration](../web-configurator/menu-pages/07-display-configuration.mdx)          |
-| [Turbo LED](#turbo-led)   | `GP15`          | [Add-Ons Configuration](../web-configurator/menu-pages/08-add-ons-configuration.mdx), Turbo   |
-| [RGB LEDs](#rgb-leds)     | `GP28`          | [LED Configuration](../web-configurator/menu-pages/05-led-configuration.mdx)                  |
-| [Player LEDs](#player-leds) | Any free pins | [LED Configuration](../web-configurator/menu-pages/05-led-configuration.mdx)                  |
+| [Display](#display)       | `GP0`, `GP1`    | [Display Configuration](../web-configurator/07-display-configuration.mdx)          |
+| [Turbo LED](#turbo-led)   | `GP15`          | [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), Turbo   |
+| [RGB LEDs](#rgb-leds)     | `GP28`          | [LED Configuration](../web-configurator/05-led-configuration.mdx)                  |
+| [Player LEDs](#player-leds) | Any free pins | [LED Configuration](../web-configurator/05-led-configuration.mdx)                  |
 
 ### Display
 
@@ -187,7 +187,7 @@ Check the pin order printed on your display before you wire it. Some displays pu
 
 :::
 
-Then turn it on in [Display Configuration](../web-configurator/menu-pages/07-display-configuration.mdx). If the picture is upside down, change `Flip Display` there.
+Then turn it on in [Display Configuration](../web-configurator/07-display-configuration.mdx). If the picture is upside down, change `Flip Display` there.
 
 ### Turbo LED
 
@@ -198,7 +198,7 @@ The Turbo LED is wired the opposite way to [player LEDs](#player-leds). GP2040-C
 - The LED's anode goes to `GP15`, through a resistor.
 - The LED's cathode goes to any `GND`.
 
-In the Turbo add-on, in [Add-Ons Configuration](../web-configurator/menu-pages/08-add-ons-configuration.mdx), set `Turbo LED Type` to `PWM` and `Turbo LED GPIO Pin` to the pin you used. See [Turbo](../add-ons/turbo.mdx) for more.
+In the Turbo add-on, in [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), set `Turbo LED Type` to `PWM` and `Turbo LED GPIO Pin` to the pin you used. See [Turbo](../add-ons/turbo.mdx) for more.
 
 ### RGB LEDs
 
@@ -210,7 +210,7 @@ RGB LEDs light your buttons or case in any colour, with effects that react to yo
 | `5V`     | `VBUS`, pin 40  |
 | `GND`    | Any `GND`       |
 
-Each LED's `DOUT` goes to the next LED's `DIN`. Set the data pin, `LED Format` and brightness in [LED Configuration](../web-configurator/menu-pages/05-led-configuration.mdx), then lay out which LED belongs to which button. See [RGB LEDs](../rgb-leds.mdx) for the effects.
+Each LED's `DOUT` goes to the next LED's `DIN`. Set the data pin, `LED Format` and brightness in [LED Configuration](../web-configurator/05-led-configuration.mdx), then lay out which LED belongs to which button. See [RGB LEDs](../rgb-leds.mdx) for the effects.
 
 :::tip
 
@@ -227,7 +227,7 @@ Player LEDs are wired the other way round from what you might expect. GP2040-CE 
 - Each LED's anode goes to the Pico's `3V3` pin, pin 36.
 - Each LED's cathode goes to its GPIO pin, through a resistor.
 
-Set `Player LED Type` to `PWM` and pick a pin for each LED in [LED Configuration](../web-configurator/menu-pages/05-led-configuration.mdx).
+Set `Player LED Type` to `PWM` and pick a pin for each LED in [LED Configuration](../web-configurator/05-led-configuration.mdx).
 
 ![How to connect LEDs and buttons to the GPIO](../assets/wiring/LEDs_schematic.png)
 

@@ -72,7 +72,7 @@ The Pico build uses `GP0` and `GP1` for a [display](./wiring.mdx#display). If yo
 
 ## Turning it on
 
-1. Open the [Web Configurator](../web-configurator/web-configurator.mdx) and go to [Peripheral Mapping](../web-configurator/menu-pages/03-peripheral-mapping.mdx).
+1. Open the [Web Configurator](../web-configurator/web-configurator.mdx) and go to [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx).
 2. Under `USB Host`, turn on `USB0`.
 3. Set `D+` to the GPIO pin your `D+` wire is on. In the example, `0`.
 4. Set `D-` to the GPIO pin your `D-` wire is on. In the example, `1`. It can only be the pin just above or just below `D+`.
@@ -93,5 +93,5 @@ Some boards with a built-in USB-A port only power the port when a GPIO pin turns
 | :------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nothing happens when you plug in | `D+` and `D-` may be swapped. You do not need to rewire: swap the `D+` and `D-` pins in Peripheral Mapping instead.                                  |
 | Still nothing                    | Check `VBUS` and `GND` with a multimeter while the controller is plugged in. You should see about 5V between them.                                      |
-| Can't pick the pins              | The pins may already be used by a button or another add-on. Free them in [Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx) first. |
+| Can't pick the pins              | The pins may already be used by a button or another add-on. Free them in [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx) first. |
 | The device is not supported      | Not every USB device works. Check the add-on's page for what it supports.                                                                             |

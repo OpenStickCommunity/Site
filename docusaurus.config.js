@@ -153,6 +153,56 @@ const config = {
             to: "/socd-cleaning",
             from: ["/add-ons/socd-selection-slider"],
           },
+          {
+            // RGB LED wiring was merged into the wiring page in v0.8.0
+            to: "/controller-build/wiring",
+            from: ["/controller-build/rgb-led-wiring"],
+          },
+          // Web Configurator pages moved up from web-configurator/menu-pages in v0.8.0
+          {
+            to: "/web-configurator/home",
+            from: ["/web-configurator/menu-pages/home"],
+          },
+          {
+            to: "/web-configurator/settings",
+            from: ["/web-configurator/menu-pages/settings"],
+          },
+          {
+            to: "/web-configurator/gpio-pin-mapping",
+            from: ["/web-configurator/menu-pages/gpio-pin-mapping"],
+          },
+          {
+            to: "/web-configurator/peripheral-mapping",
+            from: ["/web-configurator/menu-pages/peripheral-mapping"],
+          },
+          {
+            to: "/web-configurator/led-configuration",
+            from: ["/web-configurator/menu-pages/led-configuration"],
+          },
+          {
+            to: "/web-configurator/custom-led-theme",
+            from: ["/web-configurator/menu-pages/custom-led-theme"],
+          },
+          {
+            to: "/web-configurator/display-configuration",
+            from: ["/web-configurator/menu-pages/display-configuration"],
+          },
+          {
+            to: "/web-configurator/add-ons-configuration",
+            from: ["/web-configurator/menu-pages/add-ons-configuration"],
+          },
+          {
+            to: "/web-configurator/macros",
+            from: ["/web-configurator/menu-pages/macros"],
+          },
+          {
+            to: "/web-configurator/data-backup-restoration",
+            from: ["/web-configurator/menu-pages/data-backup-restoration"],
+          },
+          {
+            to: "/web-configurator/reset-settings",
+            from: ["/web-configurator/menu-pages/reset-settings"],
+          },
         ],
       },
     ],

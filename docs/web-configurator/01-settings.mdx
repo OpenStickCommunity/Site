@@ -14,7 +14,7 @@ import TabItem from "@theme/TabItem";
 
 ## Input Mode Settings
 
-![GP2040-CE Configurator - Input Mode Settings](../../assets/images/gpc-settings-input-mode.png)
+![GP2040-CE Configurator - Input Mode Settings](../assets/images/gpc-settings-input-mode.png)
 
 - `Current Input Mode` - Choose the main input mode (XINPUT, DINPUT, Switch, PS4, HID-Keyboard, etc.) this connected device will boot into when powered on. This selection will persist through unplug and plugging back in the controller.
 - `Input Mode Controller Type` - Choose the subtype for this controller (please note this is experimental beyond `Gamepad`)
@@ -26,7 +26,7 @@ Xinput will work on a PC without any authentication. If you would like to on a X
 
 :::
 
-![GP2040-CE Configurator - USB Override](../../assets/images/gpc-settings-usboverride.png)
+![GP2040-CE Configurator - USB Override](../assets/images/gpc-settings-usboverride.png)
 
 GP2040-CE allows you to override some of the USB descriptor information.  These settings should only be changed if you know what you are doing.
 
@@ -51,11 +51,11 @@ The GP2040-CE team offers no support on issues that arise from changing these se
 
 Here you can remap the GP2040-CE buttons to different keyboard keycodes that will be sent to the PC or game console when pressed in Keyboard Mode.
 
-![GP2040-CE Configurator - Keyboard Mapping](../../assets/images/gpc-settings-keyboard-mapping.png)
+![GP2040-CE Configurator - Keyboard Mapping](../assets/images/gpc-settings-keyboard-mapping.png)
 
 ### Additional PS4 Settings
 
-![GP2040-CE Configurator - Additional PS4 Settings](../../assets/images/gpc-settings-ps4.png)
+![GP2040-CE Configurator - Additional PS4 Settings](../assets/images/gpc-settings-ps4.png)
 
 - `Input Mode Controller Type` - Choose the subtype for this controller (please note this is experimental beyond `Gamepad`)
 - `Switch Touchpad and Share` - Share will now be mapped to A2 rather than S1, Touchpad will be now mapped to S1 rather than A2
@@ -73,7 +73,7 @@ Unless something changes specifically in PS Remote Play, authorization is not re
 
 <TabItem value="upload-key-file" label="Uploaded Key File" default>
 
-![GP2040-CE Configurator - Additional PS4 Settings](../../assets/images/gpc-settings-ps4-upload-key-files.png)
+![GP2040-CE Configurator - Additional PS4 Settings](../assets/images/gpc-settings-ps4-upload-key-files.png)
 
 - `Uploaded Key File`
   - `Private Key (PEM)` - Choose your PEM file.
@@ -92,7 +92,7 @@ Do not ask via any of communication channels (e.g. social media, direct messages
 
 <TabItem value="host-usb" label="Host USB" default>
 
-![GP2040-CE Configurator - Additional PS4 Settings](../../assets/images/gpc-settings-ps4-host-usb.png)
+![GP2040-CE Configurator - Additional PS4 Settings](../assets/images/gpc-settings-ps4-host-usb.png)
 
 In order to use this setting, a USB Peripheral must be configured in [Web Configurator > Peripheral Mapping > USB Host](./03-peripheral-mapping.mdx#usb-host)
 
@@ -101,7 +101,7 @@ In order to use this setting, a USB Peripheral must be configured in [Web Config
 
 ### Additional PS5 Settings
 
-![GP2040-CE Configurator - Additional PS5 Settings](../../assets/images/gpc-settings-ps5.png)
+![GP2040-CE Configurator - Additional PS5 Settings](../assets/images/gpc-settings-ps5.png)
 
 - `Switch Touchpad and Share` - Share will now be mapped to A2 rather than S1, Touchpad will be now mapped to S1 rather than A2
 - `Identification Mode` is an option to allow for situations where a true DualShock 4 would be required. This doesn't make it a real DS4 for technical reasons, but it does make the firmware behave more like one.  
@@ -116,7 +116,7 @@ Unless something changes specifically in PS Remote Play, authorization is not re
 <Tabs groupId="authentication-settings" defaultValue="host-usb">
 <TabItem value="host-usb" label="Host USB" default>
 
-![GP2040-CE Configurator - Additional PS5 Settings](../../assets/images/gpc-settings-ps5-host-usb.png)
+![GP2040-CE Configurator - Additional PS5 Settings](../assets/images/gpc-settings-ps5-host-usb.png)
 
 In order to use this setting, a USB Peripheral must be configured in [Web Configurator > Peripheral Mapping > USB Host](./03-peripheral-mapping.mdx#usb-host)
 
@@ -125,7 +125,7 @@ In order to use this setting, a USB Peripheral must be configured in [Web Config
 
 ### Additional Xbox One Settings
 
-![GP2040-CE Configurator - Additional PS5 Settings](../../assets/images/gpc-settings-xbox-one.png)
+![GP2040-CE Configurator - Additional PS5 Settings](../assets/images/gpc-settings-xbox-one.png)
 
 In order to use this setting, a USB Peripheral must be configured in [Web Configurator > Peripheral Mapping > USB Host](./03-peripheral-mapping.mdx#usb-host)
 
@@ -163,13 +163,13 @@ Please be mindful of power draw if you are adding multiple dongles and a USB hub
 
 ## Gamepad Settings
 
-![GP2040-CE Configurator - Gamepad Settings](../../assets/images/gpc-settings-gamepad.png)
+![GP2040-CE Configurator - Gamepad Settings](../assets/images/gpc-settings-gamepad.png)
 
 - `D-Pad Mode` - Choose the default D-Pad mode (D-Pad, Left Stick or Right Stick).
 - `SOCD Cleaning Mode` - Choose the default SOCD Cleaning Mode (Neutral, Last Win, First Win, OFF). Please note that PS4, PS3 and Nintendo Switch modes do not support setting SOCD to off and will default to Neutral SOCD.
 - `Forced Setup Mode` - Allows you to lock out Input Mode, the ability to enter Web-Config or both. Enabling a web-config lockout will require you to nuke and reload the firmware if you wish to make further changes.
-- `4-Way Joystick Mode` - Enables 4-Way Joystick mode which will prevent non-cardinal directions from registering. When a second cardinal direction input is received, the gamepad direction will change to the newest cardinal direction, similar to [SOCD Last Win](../../socd-cleaning.mdx#last-win).
-- `Profile Number` - Enables different GPIO pin mappings per profile. Changeable through the Web-Config or [hotkeys](../../hotkeys.mdx#profiles).
+- `4-Way Joystick Mode` - Enables 4-Way Joystick mode which will prevent non-cardinal directions from registering. When a second cardinal direction input is received, the gamepad direction will change to the newest cardinal direction, similar to [SOCD Last Win](../socd-cleaning.mdx#last-win).
+- `Profile Number` - Enables different GPIO pin mappings per profile. Changeable through the Web-Config or [hotkeys](../hotkeys.mdx#profiles).
 - `Debounce Delay in milliseconds` - Timeframe where the firmware will ignore additional inputs to prevent switch noise from accidentally triggering unintended inputs.
 - `Use Gamepad Input for Display Mini Menu` - Allows direction inputs as well as buttons to control the `Mini Menu`.
 
@@ -183,15 +183,15 @@ As an example, pressing down to go to the next `Mini Menu` item will also send t
 
 ## Boot Input Modes
 
-![GP2040-CE Configurator - Boot Input Modes](../../assets/images/gpc-settings-boot-input-modes.png)
+![GP2040-CE Configurator - Boot Input Modes](../assets/images/gpc-settings-boot-input-modes.png)
 
 For each of the buttons listed in the menu, you can assign a different input mode to enter while holding that button during boot (e.g. when plugging in the controller or immediately after resetting the controller).
 
-For the list of input modes to select from, see [Input Modes](../../usage.mdx#input-modes).
+For the list of input modes to select from, see [Input Modes](../usage.mdx#input-modes).
 
 ## Hotkey Settings
 
-![GP2040-CE Configurator - Boot Input Modes](../../assets/images/gpc-settings-hotkey.png)
+![GP2040-CE Configurator - Boot Input Modes](../assets/images/gpc-settings-hotkey.png)
 
 Hotkeys allow for combinations of buttons to be pressed to produce other actions or inputs.
 
@@ -209,7 +209,7 @@ You will see a warning at the top of the page if no `FN` button has been assigne
 
 :::
 
-The available hotkey actions will expand over time. We may also expand the number of hotkeys available to configure in the future. For a list of the available hotkey actions, see [Hotkeys](../../hotkeys.mdx).
+The available hotkey actions will expand over time. We may also expand the number of hotkeys available to configure in the future. For a list of the available hotkey actions, see [Hotkeys](../hotkeys.mdx).
 
 At the end of each set `Hotkey` line you will see a `X` button.  Pressing this will remove the `Hotkey`.  You are free to remove the default `Hotkeys` if you do not wish to have them as well.
 

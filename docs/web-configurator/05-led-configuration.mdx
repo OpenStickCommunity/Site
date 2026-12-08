@@ -18,7 +18,7 @@ If you have a setup with per-button RGB LEDs, they can be configured here.
 
 ## RGB LED Configuration
 
-![GP2040-CE Configurator - LED Configuration](../../assets/images/gpc-rgb-led-config.png)
+![GP2040-CE Configurator - LED Configuration](../assets/images/gpc-rgb-led-config.png)
 
 - `Data Pin` - The GPIO pin that will drive the data line for your RGB LED chain. Set to `-1` to disable RGB LEDs.
 - `LED Format` - The data format used to communicate with your RGB LEDs. If unsure the default `GRB` value is usually safe.
@@ -37,7 +37,7 @@ Also, at the current time, each button can only have one instance in the LED cha
 
 :::
 
-![GP2040-CE Configurator - RGB LED Button Order](../../assets/images/gpc-rgb-led-button-order.png)
+![GP2040-CE Configurator - RGB LED Button Order](../assets/images/gpc-rgb-led-button-order.png)
 
 Rearrange the Buttons in the order of the LED Chain. This is different between devices and is determined by manufacturer of the board and LEDs.
 
@@ -49,11 +49,11 @@ Available selections for `Player LED Type` are `None`, `PWM` or `RGB`.
 
 :::note
 
-How to wire LEDs to GPIO pins is described in the [Wiring section](../../controller-build/wiring.mdx).
+How to wire LEDs to GPIO pins is described in the [Wiring section](../controller-build/wiring.mdx).
 
 :::
 
-![GP2040-CE Configurator - PWM Player LEDs](../../assets/images/gpc-pled-pwm.png)
+![GP2040-CE Configurator - PWM Player LEDs](../assets/images/gpc-pled-pwm.png)
 
 - `PLED #[1-4] Pin` - The GPIO pin the standard LED is connected to.
 
@@ -65,14 +65,14 @@ Please note that RGB Player LEDs must be located at an index after the RGB LED B
 
 :::
 
-![GP2040-CE Configurator - PWM Player LEDs](../../assets/images/gpc-pled-rgb.png)
+![GP2040-CE Configurator - PWM Player LEDs](../assets/images/gpc-pled-rgb.png)
 
 - `PLED #[1-4] Index` - The index of the LED module on the RGB strip.
 - `RGB PLED Color` - Click the box to reveal a color picker, or manually enter the color.
 
 ### Case RGB LEDs
 
-![GP2040-CE Configurator - RGB Case LEDs](../../assets/images/gpc-rgb-case-leds.png)
+![GP2040-CE Configurator - RGB Case LEDs](../assets/images/gpc-rgb-case-leds.png)
 
 Case RGB LEDs allow you to add additional RGB LEDs inside of your case or on your device for more RGB goodness.
 
@@ -97,7 +97,7 @@ When in `Ambient` case RGB LED mode you will have access to some additional shor
 
 :::
 
-![GP2040-CE Configurator - RGB Case LEDs Settings](../../assets/images/gpc-rgb-case-leds-settings.png)
+![GP2040-CE Configurator - RGB Case LEDs Settings](../assets/images/gpc-rgb-case-leds-settings.png)
 
 When choosing `Ambient` or `Linked` modes you will also need to specify where the case LEDs start in the index as well as how many LEDs are to be used for case LEDs.
 - `RGB LED Index` - The LED position in the chain to start case RGB LEDs at.

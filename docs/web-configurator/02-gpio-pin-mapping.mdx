@@ -9,21 +9,21 @@ description: "Map GPIO pins from RP2040 to gamepad inputs in GP2040-CE"
 
 # GPIO Pin Mapping
 
-![GP2040-CE Configurator - GPIO Pin Mapping](../../assets/images/gpc-pin-mapping.png)
+![GP2040-CE Configurator - GPIO Pin Mapping](../assets/images/gpc-pin-mapping.png)
 
 Here you can remap the GP2040-CE buttons to different GPIO pins on the RP2040 chip. This can be used to simply remap buttons or bypass a GPIO pin that may have issues on your device.
 
 The following options are available for assignment to each GPIO Pin.
 
-- Standard Gamepad inputs found in [Buttons](../../usage.mdx#buttons)
+- Standard Gamepad inputs found in [Buttons](../usage.mdx#buttons)
 - D-Pad Mode: Digital, Left Stick, and Right Stick
-- [Dual Direction Input](../../add-ons/dual-direction-input.mdx) Up, Down, Left and Right
-- [Up Priority SOCD Cleaning](../../socd-cleaning.mdx#up-priority)
-- [Neutral SOCD Cleaning](../../socd-cleaning.mdx#neutral)
-- [Last Win SOCD Cleaning](../../socd-cleaning.mdx#last-win)
-- [First Wins SOCD Cleaning](../../socd-cleaning.mdx#first-win)
-- [SOCD Cleaning Off](../../socd-cleaning.mdx#cleaning-off)
-- [Turbo](../../add-ons/turbo.mdx)
+- [Dual Direction Input](../add-ons/dual-direction-input.mdx) Up, Down, Left and Right
+- [Up Priority SOCD Cleaning](../socd-cleaning.mdx#up-priority)
+- [Neutral SOCD Cleaning](../socd-cleaning.mdx#neutral)
+- [Last Win SOCD Cleaning](../socd-cleaning.mdx#last-win)
+- [First Wins SOCD Cleaning](../socd-cleaning.mdx#first-win)
+- [SOCD Cleaning Off](../socd-cleaning.mdx#cleaning-off)
+- [Turbo](../add-ons/turbo.mdx)
 - [Macro](./09-macros.mdx)
 - Function
 - Extras
@@ -34,7 +34,7 @@ The following options are available for assignment to each GPIO Pin.
 - Toggle 4-Way joystick mode
 
 :::note
-- Multiple [Buttons](../../usage.mdx#buttons) can be assigned to a single GPIO pin (SOCD Cleaning, [Hotkeys](../../hotkeys.mdx), can both be activated).
+- Multiple [Buttons](../usage.mdx#buttons) can be assigned to a single GPIO pin (SOCD Cleaning, [Hotkeys](../hotkeys.mdx), can both be activated).
 - Options are not limited to a single GPIO pin assignment and can be assigned multiple times (e.g. GPIO pins 0-29 can all be assigned to Up, if desired).
 
 :::
@@ -45,11 +45,11 @@ This tool is available to see what GPIO pin is physically wired to a button. Cli
 
 ## Map Buttons With :video_game:
 
-![GP2040-CE Configurator - GPIO Pin Mapping - "Map buttons with..." ](../../assets/images/gpc-pin-mapping-map-buttons.png)
+![GP2040-CE Configurator - GPIO Pin Mapping - "Map buttons with..." ](../assets/images/gpc-pin-mapping-map-buttons.png)
 
-If you do not know what pins are mapped to which button on your device, there is a tool available to help. Click on the button shown above and follow the prompt. It will ask you to press each standard gamepad input found in [Buttons](../../usage.mdx#buttons) one at a time.
+If you do not know what pins are mapped to which button on your device, there is a tool available to help. Click on the button shown above and follow the prompt. It will ask you to press each standard gamepad input found in [Buttons](../usage.mdx#buttons) one at a time.
 
-![GP2040-CE Configurator - GPIO Pin Mapping - Prompt](../../assets/images/gpc-pin-mapping-map-buttons-prompt.png)
+![GP2040-CE Configurator - GPIO Pin Mapping - Prompt](../assets/images/gpc-pin-mapping-map-buttons-prompt.png)
 
 - If you do not wish to map a specific input, you can click `Skip Button` and proceed.
 - If you do not need to map any more inputs, click `Stop Capture`.
@@ -58,7 +58,7 @@ If you do not know what pins are mapped to which button on your device, there is
 
 You can configure profiles that will change the GPIO to GP2040-CE button mappings based on what profile number you have set. This means that you can have button layouts for different use cases and change between them without the need to enter the Web Configurator and remap GPIO pins.
 
-The profile number can be changed by either using the Web Configurator on the [Settings page](../../web-configurator/menu-pages/01-settings.mdx) or using a [hotkey shortcut](../../hotkeys.mdx#profiles). There is not a default input combination associated with these `Load Profile #1-6`, `Next Profile`, or `Previous Profile` hotkey shortcuts so you will likely need to set them up in the Settings page under [Hotkey Settings](../../web-configurator/menu-pages/01-settings.mdx#hotkey-settings). The default is profile #1 on first boot, but will remember the last set profile between boots.
+The profile number can be changed by either using the Web Configurator on the [Settings page](../web-configurator/01-settings.mdx) or using a [hotkey shortcut](../hotkeys.mdx#profiles). There is not a default input combination associated with these `Load Profile #1-6`, `Next Profile`, or `Previous Profile` hotkey shortcuts so you will likely need to set them up in the Settings page under [Hotkey Settings](../web-configurator/01-settings.mdx#hotkey-settings). The default is profile #1 on first boot, but will remember the last set profile between boots.
 
 ### Profile Name
 Profile name can be set to help identify what the profile is used for. This is especially useful if you have multiple profiles set up for different use cases.
@@ -66,7 +66,7 @@ If a profile name is not set, the profile will be displayed as `Profile #` where
 A connected display will show the profile name when the profile is changed.
 
 ### Profile Enabled/Disabled
-Profiles can be enabled or disabled. If a profile is disabled, it will not be available when using [Hotkeys](../../hotkeys.mdx "GP2040-CE | Hotkeys") to change profile.
+Profiles can be enabled or disabled. If a profile is disabled, it will not be available when using [Hotkeys](../hotkeys.mdx "GP2040-CE | Hotkeys") to change profile.
 The first profile cannot be disabled.
 
 :::info

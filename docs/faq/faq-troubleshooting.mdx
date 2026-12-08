@@ -28,7 +28,7 @@ Check these, in order:
 
 1. **Input mode.** Different input modes can put buttons in different places, for example Switch and XInput. See [Input Modes](../usage.mdx#input-modes).
 2. **Steam.** Check your controller settings in Steam, both the global settings and the settings for the game. See [Steam Support](https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_players).
-3. **Pin Mapping.** Check that each pin is set to the right button in [Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx).
+3. **Pin Mapping.** Check that each pin is set to the right button in [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
 4. **Firmware.** If you bought your controller, check that you installed the firmware for your device. See [Incorrect firmware for a supported device](#incorrect-firmware-for-a-supported-device).
 
 ### Why does a button not work when I press it?
@@ -101,19 +101,19 @@ You can start Web Config mode without any buttons. **Without nuking your device*
 ### Why does PS4 or PS5 mode not work?
 
 - **You did not press <Hotkey buttons={["A1"]} />.** After plugging in, press <Hotkey buttons={["A1"]} /> once so the console registers your controller.
-- **Authentication is not set.** In the Web Configurator, set `Uploaded Key Files` or `Host USB` for PS4 mode, or `Host USB` for PS5 mode. See [Additional PS4 Settings](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) or [Additional PS5 Settings](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings).
-- **The USB host port is not set up.** Check `USB Host` in [Peripheral Mapping](../web-configurator/menu-pages/03-peripheral-mapping.mdx). If you bought your controller, the vendor can tell you which pins to use.
+- **Authentication is not set.** In the Web Configurator, set `Uploaded Key Files` or `Host USB` for PS4 mode, or `Host USB` for PS5 mode. See [Additional PS4 Settings](../web-configurator/01-settings.mdx#additional-ps4-settings) or [Additional PS5 Settings](../web-configurator/01-settings.mdx#additional-ps5-settings).
+- **The USB host port is not set up.** Check `USB Host` in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx). If you bought your controller, the vendor can tell you which pins to use.
 - **The authentication device does not work.** Not every device works, and not every device works on PS5. See [Which devices work on PlayStation?](./faq-console-compatibility.mdx#which-devices-work-on-playstation)
 
 ## LED Issues
 
 ### Why are my RGB LEDs the wrong colour?
 
-Check `LED Format` in [LED Configuration](../web-configurator/menu-pages/05-led-configuration.mdx). Different LEDs expect red, green and blue in a different order.
+Check `LED Format` in [LED Configuration](../web-configurator/05-led-configuration.mdx). Different LEDs expect red, green and blue in a different order.
 
 ### Why are my RGB LEDs in the wrong order?
 
-The order depends on how the LEDs are chained together. Set it in [RGB LED Button Order](../web-configurator/menu-pages/05-led-configuration.mdx#rgb-led-button-order).
+The order depends on how the LEDs are chained together. Set it in [RGB LED Button Order](../web-configurator/05-led-configuration.mdx#rgb-led-button-order).
 
 ## Firmware Issues
 
@@ -133,7 +133,7 @@ If the vendor cannot help, you can work out the pins yourself:
 
 1. Install the **Pico** firmware from the [Downloads](/downloads) page, using the [Firmware Installation](../installation.mdx) steps.
 2. **Without nuking your device**, flash the [force Web Config firmware file](/assets/force_webconfig.uf2) the same way. Your controller restarts in Web Config mode.
-3. In the Web Configurator, open [Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx).
+3. In the Web Configurator, open [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
 4. Click `GPIO Pin viewer`, press a button, and note the GPIO pin it shows. Repeat for each button, then set each pin to its button.
 5. For extras such as RGB LEDs, a display or a USB host port, you need to find which GPIO pin each one uses. You can do this by following the tracks on the board from the part to the RP2040.
 
