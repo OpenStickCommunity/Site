@@ -186,3 +186,8 @@ html[data-theme='dark'] .navbar-sidebar .navbar-github-link:after {
   line-height: 1.25;
   padding: 2px 4px;
 }
+
+/* Tables set to the same width, so tables next to each other line up. */
+.table-full-width table { display: table; width: 70%; }
+.table-full-width table th:first-child,
+.table-full-width table td:first-child { width: 35%; }

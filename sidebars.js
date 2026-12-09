@@ -52,7 +52,13 @@ const sidebars = {
         "web-configurator/peripheral-mapping",
         "web-configurator/led-configuration",
         "web-configurator/custom-led-theme",
-        "web-configurator/display-configuration",
+        {
+          type: "category",
+          label: "Display Configuration",
+          link: { type: "doc", id: "web-configurator/display-configuration" },
+          collapsed: true,
+          items: ["web-configurator/custom-display-layouts"],
+        },
         {
           type: "category",
           label: "Add-Ons Configuration",

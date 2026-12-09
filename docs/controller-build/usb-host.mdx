@@ -2,8 +2,8 @@
 title: Adding a USB Host Port
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
+# pagination_next: null
+# pagination_prev: null
 description: "How to add a USB port to your GP2040-CE controller for console authentication, keyboards and gamepads, with a worked example on a Raspberry Pi Pico."
 ---
 
@@ -84,6 +84,25 @@ The Pico build uses `GP0` and `GP1` for a [display](./wiring.mdx#display). If yo
 :::info Enable 5V
 
 Some boards with a built-in USB-A port only power the port when a GPIO pin turns it on. If your board's maker says to, set `Enable 5V` to that pin. A port you wire yourself to `VBUS`, like the example, does not need it.
+
+:::
+
+## Using a USB hub
+
+GP2040-CE supports USB hubs on the USB host port. With a hub you can plug in more than one device, such as a keyboard and several authentication devices. You can then change between modes without swapping devices. There are no settings for this. Plug in the hub and your devices.
+
+For example, a hub with these plugged in lets you change between PS5, Xbox One and Xbox 360 modes and use the keyboard in all three:
+
+- A USB keyboard
+- A MagicBoots PS4 v1.1
+- A MagicBoots Xbox One
+- A MagicBoots Xbox 360
+
+:::caution
+
+- We do not guarantee that any hub or combination of devices works, and we have no plans to keep a list of hubs that work. We do not accept support requests or GitHub issues about combinations that do not work.
+- Some devices cause problems on a hub. For example, the Mayflash Magic-X may not work on a hub and may stop other devices from working.
+- A hub and several devices can draw a lot of power, especially on a controller with LEDs. If you have problems, try turning off your LEDs.
 
 :::
 

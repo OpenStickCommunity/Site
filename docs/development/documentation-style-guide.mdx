@@ -2,8 +2,8 @@
 title: Style Guide
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
+# pagination_next: null
+# pagination_prev: null
 toc_max_heading_level: 4
 description: "A style guide on how to write documentation for GP2040-CE using Docusaurus"
 ---
@@ -46,13 +46,15 @@ At the top of each docs page, you need to include these things:
 The fields above are sufficient for most documentation pages. However,additional frontmatter fields can be found in the
 Docusaurus [plugin-content-docs documentation](https://docusaurus.io/docs/2.x/api/plugins/@docusaurus/plugin-content-docs#markdown-front-matter).
 
+Leave `pagination_prev` and `pagination_next` commented out (with `#` at the start of the line) so the "Previous" and "Next" links show at the bottom of the page. They follow the order of the sidebar.
+
 Frontmatter will look like this at the beginning of a document:
 
 ```
 ---
 title: Documentation Style Guide
-pagination_next: null
-pagination_prev: null
+# pagination_next: null
+# pagination_prev: null
 description: "A style guide on how to write documentation for GP2040-CE using Docusaurus"
 ---
 ```
@@ -402,8 +404,8 @@ code block as well.
         title: TITLE
         # tags:
         # -
-        pagination_next: null
-        pagination_prev: null
+        # pagination_next: null
+        # pagination_prev: null
         description: "PAGE DESCRIPTION"
         ---
 
@@ -425,8 +427,8 @@ code block as well.
 ```md title="Example Markdown Page"
 ---
 title: TITLE
-pagination_next: null
-pagination_prev: null
+# pagination_next: null
+# pagination_prev: null
 description: "PAGE DESCRIPTION"
 ---
 

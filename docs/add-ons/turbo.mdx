@@ -2,12 +2,13 @@
 title: Turbo
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
+# pagination_next: null
+# pagination_prev: null
 description: "Add-on to allow hold a button to be held and fast series of button presses and inputs to be sent."
 ---
 
 import InputTable from "../snippets/_input-table.mdx";
+import OledScreen from "@site/src/components/OledScreen";
 
 # Turbo
 
@@ -81,3 +82,5 @@ For the Turbo LED, connect one side of the LED to the GPIO pin assigned in the W
 ## Miscellaneous Notes
 
 When using an OLED display, buttons that have Turbo enabled will have an additional, internal ring or square to indicate that when pressed, the input mapped to that button will repeatedly be sent by the controller.
+
+<OledScreen src={require("../assets/images/oled/oled-turbo-ring.png").default} alt="Button layout with an inner ring on two buttons" caption="Turbo turned on for A and Y" />

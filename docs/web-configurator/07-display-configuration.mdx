@@ -4,139 +4,549 @@ title: Display Configuration
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Configure settings for an optional OLED display on your controller"
+description: "Set up a display on your GP2040-CE controller: screen options, button layouts, the status bar, splash screens and screen savers."
 ---
+
+import OledScreen from "@site/src/components/OledScreen";
+
+export const glyphs = {
+  "up": require("../assets/images/oled/glyph/up.png").default,
+  "down": require("../assets/images/oled/glyph/down.png").default,
+  "left": require("../assets/images/oled/glyph/left.png").default,
+  "right": require("../assets/images/oled/glyph/right.png").default,
+  "up-left": require("../assets/images/oled/glyph/up-left.png").default,
+  "up-right": require("../assets/images/oled/glyph/up-right.png").default,
+  "down-left": require("../assets/images/oled/glyph/down-left.png").default,
+  "down-right": require("../assets/images/oled/glyph/down-right.png").default,
+  "cross": require("../assets/images/oled/glyph/cross.png").default,
+  "circle": require("../assets/images/oled/glyph/circle.png").default,
+  "square": require("../assets/images/oled/glyph/square.png").default,
+  "triangle": require("../assets/images/oled/glyph/triangle.png").default,
+  "switch-home": require("../assets/images/oled/glyph/switch-home.png").default,
+  "switch-capture": require("../assets/images/oled/glyph/switch-capture.png").default,
+  "xbox-view": require("../assets/images/oled/glyph/xbox-view.png").default,
+  "xbox-menu": require("../assets/images/oled/glyph/xbox-menu.png").default,
+  "xbox-guide": require("../assets/images/oled/glyph/xbox-guide.png").default,
+  "ps-share": require("../assets/images/oled/glyph/ps-share.png").default,
+  "ps-touchpad": require("../assets/images/oled/glyph/ps-touchpad.png").default,
+  "ps-home": require("../assets/images/oled/glyph/ps-home.png").default,
+};
+
+export const glyphNames = {
+  "up": "Up",
+  "down": "Down",
+  "left": "Left",
+  "right": "Right",
+  "up-left": "Up-left",
+  "up-right": "Up-right",
+  "down-left": "Down-left",
+  "down-right": "Down-right",
+  "cross": "Cross",
+  "circle": "Circle",
+  "square": "Square",
+  "triangle": "Triangle",
+  "switch-home": "Switch Home",
+  "switch-capture": "Switch Capture",
+  "xbox-view": "Xbox View",
+  "xbox-menu": "Xbox Menu",
+  "xbox-guide": "Xbox Guide",
+  "ps-share": "PlayStation Share",
+  "ps-touchpad": "PlayStation Touchpad",
+  "ps-home": "PlayStation Home",
+};
+
+export const G = ({ n }) => (
+  <img src={glyphs[n]} alt={glyphNames[n]} title={glyphNames[n]} style={{ width: "21px", height: "30px", maxWidth: "none", imageRendering: "pixelated", verticalAlign: "middle", background: "#000" }} />
+);
 
 # Display Configuration
 
-GP2040-CE supports the use of a display module such as an OLED with a SSD1306, SH1106, or SH1107 display IC.
+![GP2040-CE Web Configurator Display Configuration page](../assets/images/gpc-display-config.png)
 
-![GP2040-CE Configurator - Display Configuration](../assets/images/gpc-display-config.png)
+The Display Configuration page is where you set up a display on your controller. The display can show your button presses, a status bar with your current settings, a history of your last inputs, a splash screen when your controller starts and a screen saver.
 
-## Hardware Options
+To open it, click `Configuration` in the menu bar, then `Display Configuration`.
 
-- `Enabled` - Turns on/off the display module.
+Your display needs to be:
 
-![GP2040-CE Configurator - Display Configuration - Screen Options](../assets/images/gpc-display-config-screen-options.png)
-
-## Screen Options
-
-- `Flip Display` - Allows you to flip or mirror the display in a variety of ways.
-- `Invert Display` - Inverts the pixel colors, effectively giving you a negative image when enabled.
-- `Power Management` - Allows you to turn off the display when suspended.
-
-![GP2040-CE Configurator - Display Configuration - Layout Options](../assets/images/gpc-display-config-layout-options.png)
-
-## Layout Options
-
-:::note Button Layout Combinations
-
-Be sure to pick left and right layouts that match. Some layout combinations result in overlapping buttons on the screen.
-
-:::
-
-## Button Layout
-
-- `Button Layout (Left)` - Changes the onscreen layout for the left side of the display and stick.
-- `Button Layout (Right)` - Changes the onscreen layout for the right side of the display and stick.
-- `Button Layout Orientation` - Allows you to flip or switch the overall layout.
-
-## Status Bar Layout
-
-- `Input Mode` - Allows you to show or hide the `Input Mode` on your display.
-- `Turbo` - Allows you to show or hide the `Turbo` setting on your display.
-- `D-Pad Mode` - Allows you to show or hide the `D-Pad Mode` on your display.
-- `SOCD Mode` - Allows you to show or hide the `SOCD Mode` on your display.
-- `Macro Mode` - Allows you to show or hide the `Macro Mode` on your display.
-- `Profile` - Allows you to show or hide the `Profile` name on your display (if profiles are enabled).
-
-## Input History Layout
-
-- `Input History` - Allows you to show or hide a a running input history.
-
-Input history has the following options:
-- `History length (characters)` - The number of characters to display on the screen for `Input History` (21 by default).
-- `Column` - The column position on the screen to start `Input History` at (0 by default).
-- `Row` - The row position on the screen to start `Input History` at (7 by default).
+- A black and white (monochrome) display, 128 by 64 pixels
+- Connected by I2C, using an SSD1306, SH1106, SH1107 or another compatible display chip
+- Able to run on 3.3V
 
 :::note
 
-It is recommended to leave `History length (characters)`, `Column` and `Row` as they are unless you are working on a custom display.
+Some display modules can also run on 5V, because they have a voltage regulator (LDO) on the board. Check the data sheet for your display before connecting it to 5V.
 
 :::
+
+The display uses I2C, so I2C needs to be turned on in [Peripheral Mapping](./03-peripheral-mapping.mdx#i2c) first. If it is not, this page only shows a message with a link to Peripheral Mapping.
+
+## Settings Section Tabs
+
+![Display Configuration tabs](../assets/images/gpc-display-config-tabs.png)
+
+| Tab | What it covers |
+| :-- | :------------- |
+| [Hardware Options](#hardware-options) | Turns the display on or off. |
+| [Screen Options](#screen-options) | Flip, invert, contrast and turning the display off when your console or computer sleeps. |
+| [Layout Options](#layout-options) | The button layout, the status bar and input history. |
+| [Mode Options](#mode-options) | The splash screen and display saver. |
+
+Click `Save` to keep your changes. The settings on every tab are saved together.
+
+## Hardware Options
+
+![Hardware Options tab](../assets/images/gpc-display-config-hardware-options.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Enabled` | Turns the display on or off. |
+
+## Screen Options
+
+![Screen Options tab](../assets/images/gpc-display-config-screen-options.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Flip Display` | Turns the picture to match how your display is mounted: `None`, `Flip` (upside down), `Mirror` (left to right) or `Flip and Mirror` (rotated all the way round). |
+| `Invert Display` | Swaps black and white, so the screen is white with black lines. |
+| `Display Contrast` | How bright the display is, from 15% to 100%. |
+| `Turn Off When Suspended` | Turns the display off when your console or computer goes to sleep. |
+
+<OledScreen src={require("../assets/images/oled/oled-display-flip-none.png").default} alt="Display the right way up" caption="None" />
+<OledScreen src={require("../assets/images/oled/oled-display-flip-flip.png").default} alt="Display upside down" caption="Flip" />
+<OledScreen src={require("../assets/images/oled/oled-display-flip-mirror.png").default} alt="Display mirrored left to right" caption="Mirror" />
+<OledScreen src={require("../assets/images/oled/oled-display-flip-flip-mirror.png").default} alt="Display rotated all the way round" caption="Flip and Mirror" />
+<OledScreen src={require("../assets/images/oled/oled-display-invert.png").default} alt="Display with a white background and black lines" caption="Invert Display" />
+
+:::note
+
+`Flip` and `Mirror` can fix a display that is mounted upside down in your controller.
+
+They can also fix a display that shows a flipped or mirrored picture by default, which some displays do.
+
+:::
+
+## Layout Options
+
+![Layout Options tab](../assets/images/gpc-display-config-layout-options.png)
+
+### Button Layout
+
+![Button Layout settings](../assets/images/gpc-display-config-button-layout.png)
+
+The main section of your display shows your buttons and they fill in when you press them.
+
+You choose a layout for the left and right side of the display separately.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Button Layout (Left)` | The layout for the left side, usually your directions.<br />See [Left layouts](#left-layouts). |
+| `Button Layout (Right)` | The layout for the right side, usually your buttons.<br />See [Right layouts](#right-layouts). |
+| `Button Layout Orientation` | `Default`, `Southpaw` (the left and right layouts swap sides) or `Switched`.<br />This option is hidden when you use a custom layout. |
+
+<OledScreen src={require("../assets/images/oled/oled-display-orientation-default.png").default} alt="Stickless layout in the Default orientation" caption="Default" />
+<OledScreen src={require("../assets/images/oled/oled-display-orientation-southpaw.png").default} alt="Stickless layout in the Southpaw orientation" caption="Southpaw" />
+<OledScreen src={require("../assets/images/oled/oled-display-orientation-switched.png").default} alt="Stickless layout in the Switched orientation, with buttons overlapping" caption="Switched" />
+
+:::note
+
+We recommend picking left and right layouts that go together. Some combinations draw buttons on top of each other, as in the `Switched` example above.
+
+If you cannot find a pair that looks the way you want, you can make a [custom layout](#custom-layouts-advanced).
+
+:::
+
+Some boards come with their own layouts. By default these are named `Board Defined` and `Board Defined Alternate 0` to `Board Defined Alternate 7`. The maker of your board can also give them their own names, and if they have, that name shows in the dropdown instead. These layouts only show anything on boards that have them.
+
+<figure style={{display: "inline-block", verticalAlign: "top", margin: "0 1rem 0.5rem 0"}}>
+  <img src={require("../assets/images/gpc-display-config-board-defined.png").default} alt="Button Layout Left dropdown showing Board Defined" width={322} />
+  <figcaption style={{fontSize: "0.85rem", textAlign: "center", color: "var(--ifm-color-emphasis-700)"}}>Default name</figcaption>
+</figure>
+<figure style={{display: "inline-block", verticalAlign: "top", margin: "0 1rem 0.5rem 0"}}>
+  <img src={require("../assets/images/gpc-display-config-board-defined-named.png").default} alt="Button Layout Left dropdown showing a board layout named Example Board" width={322} />
+  <figcaption style={{fontSize: "0.85rem", textAlign: "center", color: "var(--ifm-color-emphasis-700)"}}>Named by the board maker</figcaption>
+</figure>
+
+Every built-in layout, drawn by the firmware. Each one is shown on its own, with the other side set to `Blank`.
+
+#### Left layouts
+
+![Button Layout (Left) dropdown](../assets/images/gpc-display-config-button-layout-left.png)
+
+If none of these look the way you want, choose `Custom` to draw your own left layout. See [Custom Layouts (Advanced)](#custom-layouts-advanced) and [Custom Display Layouts](./custom-display-layouts.mdx).
+
+Some of the most popular:
+
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stick.png").default} alt="Stick layout on the left side of the display" caption="Stick" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stickless.png").default} alt="Stickless layout on the left side of the display" caption="Stickless" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-keyboard-angled.png").default} alt="Keyboard Angled layout on the left side of the display" caption="Keyboard Angled" />
+
+<details>
+<summary>Show all 32 left layouts</summary>
+
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stick.png").default} alt="Stick layout on the left side of the display" caption="Stick" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stickless.png").default} alt="Stickless layout on the left side of the display" caption="Stickless" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-buttons-angled.png").default} alt="Buttons Angled layout on the left side of the display" caption="Buttons Angled" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-buttons-basic.png").default} alt="Buttons Basic layout on the left side of the display" caption="Buttons Basic" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-keyboard-angled.png").default} alt="Keyboard Angled layout on the left side of the display" caption="Keyboard Angled" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-keyboard.png").default} alt="Keyboard layout on the left side of the display" caption="Keyboard" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-dancepad.png").default} alt="Dancepad layout on the left side of the display" caption="Dancepad" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-twinstick.png").default} alt="Twinstick layout on the left side of the display" caption="Twinstick" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-blank.png").default} alt="Blank layout on the left side of the display" caption="Blank" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-vlx.png").default} alt="VLX layout on the left side of the display" caption="VLX" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-fightboard.png").default} alt="Fightboard layout on the left side of the display" caption="Fightboard" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-fightboard-mirrored.png").default} alt="Fightboard Mirrored layout on the left side of the display" caption="Fightboard Mirrored" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-open-core0-wasd.png").default} alt="Open_Core0 WASD layout on the left side of the display" caption="Open_Core0 WASD" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stickless-13.png").default} alt="Stickless 13 layout on the left side of the display" caption="Stickless 13" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stickless-16.png").default} alt="Stickless 16 layout on the left side of the display" caption="Stickless 16" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stickless-14.png").default} alt="Stickless 14 layout on the left side of the display" caption="Stickless 14" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-ddr-dancepad-left.png").default} alt="DDR Dancepad Left layout on the left side of the display" caption="DDR Dancepad Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-ddr-dancepad-solo.png").default} alt="DDR Dancepad Solo layout on the left side of the display" caption="DDR Dancepad Solo" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-piu-dancepad-left.png").default} alt="PIU Dancepad Left layout on the left side of the display" caption="PIU Dancepad Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-popn-left.png").default} alt="Popn Left layout on the left side of the display" caption="Popn Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-taiko.png").default} alt="Taiko layout on the left side of the display" caption="Taiko" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-beatmania-turntable-left.png").default} alt="Beatmania Turntable Left layout on the left side of the display" caption="Beatmania Turntable Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-beatmania-5-key-left.png").default} alt="Beatmania 5 Key Left layout on the left side of the display" caption="Beatmania 5 Key Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-beatmania-7-key-left.png").default} alt="Beatmania 7 Key Left layout on the left side of the display" caption="Beatmania 7 Key Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-gitadora-fret.png").default} alt="Gitadora Fret layout on the left side of the display" caption="Gitadora Fret" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-gitadora-strum.png").default} alt="Gitadora Strum layout on the left side of the display" caption="Gitadora Strum" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-gh-rb-fret.png").default} alt="GH/RB Fret layout on the left side of the display" caption="GH/RB Fret" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-gh-rb-strum.png").default} alt="GH/RB Strum layout on the left side of the display" caption="GH/RB Strum" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-6gawd-left.png").default} alt="6GAWD Left layout on the left side of the display" caption="6GAWD Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-6gawd-all-button-left.png").default} alt="6GAWD All Button Left layout on the left side of the display" caption="6GAWD All Button Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-6gawd-all-button-pinky-left.png").default} alt="6GAWD All Button Pinky Left layout on the left side of the display" caption="6GAWD All Button Pinky Left" />
+<OledScreen src={require("../assets/images/oled/oled-layout-left-stickless-r16.png").default} alt="Stickless R16 layout on the left side of the display" caption="Stickless R16" />
+
+</details>
+
+#### Right layouts
+
+![Button Layout (Right) dropdown](../assets/images/gpc-display-config-button-layout-right.png)
+
+If none of these look the way you want, choose `Custom` to draw your own right layout. See [Custom Layouts (Advanced)](#custom-layouts-advanced) and [Custom Display Layouts](./custom-display-layouts.mdx).
+
+Some of the most popular:
+
+<OledScreen src={require("../assets/images/oled/oled-layout-right-stickless-14.png").default} alt="Stickless 14 layout on the right side of the display" caption="Stickless 14" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-keyboard-8.png").default} alt="Keyboard 8 layout on the right side of the display" caption="Keyboard 8" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-vlx.png").default} alt="VLX layout on the right side of the display" caption="VLX" />
+
+<details>
+<summary>Show all 38 right layouts</summary>
+
+<OledScreen src={require("../assets/images/oled/oled-layout-right-arcade.png").default} alt="Arcade layout on the right side of the display" caption="Arcade" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-stickless.png").default} alt="Stickless layout on the right side of the display" caption="Stickless" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-buttons-angled.png").default} alt="Buttons Angled layout on the right side of the display" caption="Buttons Angled" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-viewlix.png").default} alt="Viewlix layout on the right side of the display" caption="Viewlix" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-viewlix-7.png").default} alt="Viewlix 7 layout on the right side of the display" caption="Viewlix 7" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-capcom.png").default} alt="Capcom layout on the right side of the display" caption="Capcom" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-capcom-6.png").default} alt="Capcom 6 layout on the right side of the display" caption="Capcom 6" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-sega-2p.png").default} alt="Sega 2P layout on the right side of the display" caption="Sega 2P" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-noir-8.png").default} alt="Noir 8 layout on the right side of the display" caption="Noir 8" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-keyboard.png").default} alt="Keyboard layout on the right side of the display" caption="Keyboard" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-dancepad.png").default} alt="Dancepad layout on the right side of the display" caption="Dancepad" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-twinstick.png").default} alt="Twinstick layout on the right side of the display" caption="Twinstick" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-blank.png").default} alt="Blank layout on the right side of the display" caption="Blank" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-vlx.png").default} alt="VLX layout on the right side of the display" caption="VLX" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-fightboard.png").default} alt="Fightboard layout on the right side of the display" caption="Fightboard" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-fightboard-mirrored.png").default} alt="Fightboard Mirrored layout on the right side of the display" caption="Fightboard Mirrored" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-keyboard-8.png").default} alt="Keyboard 8 layout on the right side of the display" caption="Keyboard 8" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-open-core0-wasd.png").default} alt="Open_Core0 WASD layout on the right side of the display" caption="Open_Core0 WASD" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-stickless-13.png").default} alt="Stickless 13 layout on the right side of the display" caption="Stickless 13" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-stickless-16.png").default} alt="Stickless 16 layout on the right side of the display" caption="Stickless 16" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-stickless-14.png").default} alt="Stickless 14 layout on the right side of the display" caption="Stickless 14" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-ddr-dancepad-right.png").default} alt="DDR Dancepad Right layout on the right side of the display" caption="DDR Dancepad Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-piu-dancepad-right.png").default} alt="PIU Dancepad Right layout on the right side of the display" caption="PIU Dancepad Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-popn-right.png").default} alt="Popn Right layout on the right side of the display" caption="Popn Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-taiko.png").default} alt="Taiko layout on the right side of the display" caption="Taiko" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-beatmania-turntable-right.png").default} alt="Beatmania Turntable Right layout on the right side of the display" caption="Beatmania Turntable Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-beatmania-5-key-right.png").default} alt="Beatmania 5 Key Right layout on the right side of the display" caption="Beatmania 5 Key Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-beatmania-7-key-right.png").default} alt="Beatmania 7 Key Right layout on the right side of the display" caption="Beatmania 7 Key Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-gitadora-fret.png").default} alt="Gitadora Fret layout on the right side of the display" caption="Gitadora Fret" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-gitadora-strum.png").default} alt="Gitadora Strum layout on the right side of the display" caption="Gitadora Strum" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-gh-rb-fret.png").default} alt="GH/RB Fret layout on the right side of the display" caption="GH/RB Fret" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-gh-rb-strum.png").default} alt="GH/RB Strum layout on the right side of the display" caption="GH/RB Strum" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-6gawd-right.png").default} alt="6GAWD Right layout on the right side of the display" caption="6GAWD Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-6gawd-all-button-right.png").default} alt="6GAWD All Button Right layout on the right side of the display" caption="6GAWD All Button Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-6gawd-all-button-pinky-right.png").default} alt="6GAWD All Button Pinky Right layout on the right side of the display" caption="6GAWD All Button Pinky Right" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-stickless-r16.png").default} alt="Stickless R16 layout on the right side of the display" caption="Stickless R16" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-vlx-6.png").default} alt="VLX 6 layout on the right side of the display" caption="VLX 6" />
+<OledScreen src={require("../assets/images/oled/oled-layout-right-sega-2p-6.png").default} alt="Sega 2P 6 layout on the right side of the display" caption="Sega 2P 6" />
+
+</details>
+
+### Custom Layouts (Advanced)
+
+![Layout Options tab with Custom chosen for both the left and right layouts](../assets/images/gpc-display-config-custom-layout.png)
+
+Choose `Custom` as the left or right layout to draw your own. A code box appears for that side, where you enter the layout as a JSON list of elements.
+
+- `Format` tidies up the code.
+- Under the box, Web Configuration tells you how many elements it understood, or that no custom layout is set.
+- While your controller is in Web Config mode, press `B1` on your controller to turn a live preview of your layout on and off on the display.
+
+To learn how to make a custom layout, with examples, see [Custom Display Layouts](./custom-display-layouts.mdx).
+
+### Status Bar Layout
+
+![Status Bar Layout settings](../assets/images/gpc-display-config-status-bar.png)
+
+The status bar is the line of text across the top of the display. Turn each item on or off to choose what it shows. The status bar fits 21 characters, so anything past that is cut off.
+
+| Item | What it shows |
+| :--- | :------------ |
+| `Input Mode` | Your input mode, such as `XINPUT`, `SWITCH` or `PS4`. In PS4, PS5, Xbox 360 and Xbox One modes it also shows whether authentication is working.<br />See [How do I know authentication is working?](../faq/faq-console-compatibility.mdx#how-do-i-know-authentication-is-working) |
+| `Turbo` | `T` and the number of turbo presses per second, such as `T10`, when [Turbo](../add-ons/turbo.mdx) is turned on.<br />Buttons with turbo turned on also get a ring inside them. See [Turbo](../add-ons/turbo.mdx#miscellaneous-notes). |
+| `D-Pad Mode` | `D` for D-pad, `L` for left stick or `R` for right stick.<br />See [D-Pad mode](../direction-modes.mdx#d-pad-mode). |
+| `SOCD Mode` | `SOCD-U` (Up Priority), `SOCD-N` (Neutral), `SOCD-L` (Last Win), `SOCD-F` (First Win), `SOCD-X` (Off) or the name of a custom SOCD mode.<br />See [SOCD Cleaning](../socd-cleaning.mdx). |
+| `Macro` | `M` when you have [macros](./09-macros.mdx) turned on. |
+| `Profile` | The name of your current profile. Off by default.<br />See [Profile name](./02-gpio-pin-mapping.mdx#profile-name). |
+
+<OledScreen src={require("../assets/images/oled/oled-display-default.png").default} alt="Status bar reading XINPUT T10 D SOCD-N" caption="Status bar with the default items" />
+<OledScreen src={require("../assets/images/oled/oled-display-status-left.png").default} alt="Status bar reading XINPUT T10 L SOCD-N" caption="D-pad in left stick mode" />
+<OledScreen src={require("../assets/images/oled/oled-display-status-right.png").default} alt="Status bar reading XINPUT T10 R SOCD-N" caption="D-pad in right stick mode" />
+<OledScreen src={require("../assets/images/oled/oled-display-status-t15.png").default} alt="Status bar reading XINPUT T15 D SOCD-N" caption="Turbo at 15 presses per second" />
+<OledScreen src={require("../assets/images/oled/oled-display-status-socd-l.png").default} alt="Status bar reading SWITCH T10 D SOCD-L" caption="Switch mode with SOCD set to Last Win" />
+<OledScreen src={require("../assets/images/oled/oled-display-status-combo.png").default} alt="Status bar reading SWITCH T15 R SOCD-L" caption="Switch mode, right stick, turbo at 15 and SOCD set to Last Win" />
+
+With some items turned off:
+
+<OledScreen src={require("../assets/images/oled/oled-display-status-no-turbo.png").default} alt="Status bar reading XINPUT D SOCD-N" caption="Turbo turned off" />
+<OledScreen src={require("../assets/images/oled/oled-display-status-input-only.png").default} alt="Status bar reading XINPUT" caption="Only Input Mode turned on" />
+<OledScreen src={require("../assets/images/oled/oled-display-status-all-off.png").default} alt="Display with an empty status bar" caption="Everything turned off" />
+
+### Input History Layout
+
+Input history shows your last button presses along the bottom of the display.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Input History` | Turns input history on or off. |
+| `History length (characters)` | How many characters of history to show, from 1 to 21. The default is 21. |
+| `Column` | The column the history starts in, from 0 to 20. The default is 0. |
+| `Row` | The row the history is shown on, from 0 to 7. The default is 7, the bottom row. |
+
+<OledScreen src={require("../assets/images/oled/oled-display-input-history.png").default} alt="Input history along the bottom of the display showing down, right, X and A" caption="Input history" />
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-full.png").default} alt="Input history filling the whole bottom row" caption="The row is full" />
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-scroll.png").default} alt="Input history after one more press, with the oldest press gone from the left" caption="The next press moves everything along by one" />
+
+With `History length (characters)` set to 5, only the last few presses are shown:
+
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-short-1.png").default} alt="Input history showing down, right and A" caption="3 presses" />
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-short-2.png").default} alt="Input history showing right, A and left" caption="1 more press" />
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-short-3.png").default} alt="Input history showing A, left and up" caption="1 more press" />
+
+:::note
+
+Leave `History length (characters)`, `Column` and `Row` as they are unless you are making a custom layout that needs the history somewhere else.
+
+:::
+
+:::warning
+
+Turning on input history makes your button layout smaller, to leave room for the history on the bottom row. Compare the buttons in the examples above with the ones in [Status Bar Layout](#status-bar-layout).
+
+:::
+
+#### What the symbols mean
+
+Input history uses short names and small icons so more presses fit on the line. Directions are shown as arrows. Buttons are shown with the names your input mode uses, so the same button can look different in XInput, Switch or PlayStation modes. Open the list below to see what each button shows in every input mode.
+
+The same presses in three input modes: down, right, `B1`, `B2`, `B3`, `B4`, `L1`, `R2`, `S1` and `A1`.
+
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-xinput.png").default} alt="Input history in XInput mode: down, right, A, B, X, Y, LB, RT, View and Guide" caption="XInput" />
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-switch.png").default} alt="Input history in Switch mode: down, right, B, A, Y, X, L, ZR, minus and Home" caption="Nintendo Switch" />
+<OledScreen src={require("../assets/images/oled/oled-display-input-history-ps5.png").default} alt="Input history in PS5 mode: down, right, Cross, Circle, Square, Triangle, L1, R2, Share and Home" caption="PS5" />
+
+<details>
+<summary>Show the symbols for every input mode</summary>
+
+Every input mode shows the directions as arrows:
+
+| Up | Down | Left | Right | Up-left | Up-right | Down-left | Down-right |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| <G n="up" /> | <G n="down" /> | <G n="left" /> | <G n="right" /> | <G n="up-left" /> | <G n="up-right" /> | <G n="down-left" /> | <G n="down-right" /> |
+
+Buttons are shown with the names your input mode uses. Buttons pressed at the same time are joined with a `+`, such as `A+B`. A – in the tables below means that button is not shown in that mode.
+
+Some buttons are shown as icons:
+
+| Icon | Button | Icon | Button |
+| :--: | :----- | :--: | :----- |
+| <G n="cross" /> | PlayStation Cross | <G n="xbox-view" /> | Xbox View |
+| <G n="circle" /> | PlayStation Circle | <G n="xbox-menu" /> | Xbox Menu |
+| <G n="square" /> | PlayStation Square | <G n="xbox-guide" /> | Xbox Guide |
+| <G n="triangle" /> | PlayStation Triangle | <G n="switch-home" /> | Switch Home |
+| <G n="ps-share" /> | PlayStation Share | <G n="switch-capture" /> | Switch Capture |
+| <G n="ps-home" /> | PlayStation Home | <G n="ps-touchpad" /> | PlayStation Touchpad |
+
+Main input modes:
+
+| Button | XInput<br />Xbox One | Nintendo Switch<br />Switch Pro | PS3 | PS4<br />PS5<br />PlayStation Classic | Keyboard<br />SInput | Generic HID |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: |
+| `B1` | `A` | `B` | <G n="cross" /> | <G n="cross" /> | `B1` | `2` |
+| `B2` | `B` | `A` | <G n="circle" /> | <G n="circle" /> | `B2` | `3` |
+| `B3` | `X` | `Y` | <G n="square" /> | <G n="square" /> | `B3` | `1` |
+| `B4` | `Y` | `X` | <G n="triangle" /> | <G n="triangle" /> | `B4` | `4` |
+| `L1` | `LB` | `L` | `L1` | `L1` | `L1` | `5` |
+| `R1` | `RB` | `R` | `R1` | `R1` | `R1` | `6` |
+| `L2` | `LT` | `ZL` | `L2` | `L2` | `L2` | `7` |
+| `R2` | `RT` | `ZR` | `R2` | `R2` | `R2` | `8` |
+| `S1` | <G n="xbox-view" /> | `-` | `SL` | <G n="ps-share" /> | `S1` | `9` |
+| `S2` | <G n="xbox-menu" /> | `+` | `ST` | `OP` | `S2` | `10` |
+| `L3` | `LS` | `LS` | `L3` | `L3` | `L3` | `11` |
+| `R3` | `RS` | `RS` | `R3` | `R3` | `R3` | `12` |
+| `A1` | <G n="xbox-guide" /> | <G n="switch-home" /> | `PS` | <G n="ps-home" /> | `A1` | `13` |
+| `A2` | `A2` | <G n="switch-capture" /> | `A2` | <G n="ps-touchpad" /> | `A2` | `14` |
+
+Nintendo Switch 2 Pro controller types:
+
+| Button | Switch 2 Pro Controller<br />GameCube Controller | Joy-Con 2 (L) | Joy-Con 2 (R) |
+| :-- | :-: | :-: | :-: |
+| `B1` | `B` | `B` | `B` |
+| `B2` | `A` | `A` | `A` |
+| `B3` | `Y` | `Y` | `Y` |
+| `B4` | `X` | `X` | `X` |
+| `L1` | `L` | `SL` | `SL` |
+| `R1` | `R` | `SR` | `SR` |
+| `L2` | `ZL` | `L` | `R` |
+| `R2` | `ZR` | `ZL` | `ZR` |
+| `S1` | `-` | `-` | – |
+| `S2` | `+` | – | `+` |
+| `L3` | `LS` | `LS` | `RS` |
+| `R3` | `RS` | – | `RS` |
+| `A1` | <G n="switch-home" /> | – | <G n="switch-home" /> |
+| `A2` | <G n="switch-capture" /> | <G n="switch-capture" /> | – |
+| `A3` | `C` | – | `C` |
+
+Nintendo Switch Pro controller types (the Pro Controller and Joy-Con (L + R) use the Nintendo Switch column above):
+
+| Button | NSO SNES<br />NSO Super Famicom | NSO N64 | NSO Genesis<br />NSO Mega Drive | Joy-Con (L) | Joy-Con (R) | NSO NES<br />NSO Famicom I and II |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: |
+| `B1` | `B` | `B` | `A` | `B` | `B` | `B` |
+| `B2` | `A` | `A` | `B` | `A` | `A` | `A` |
+| `B3` | `Y` | `CL` | `X` | `Y` | `Y` | – |
+| `B4` | `X` | `CU` | `Y` | `X` | `X` | – |
+| `L1` | `L` | `L` | – | `SL` | `SL` | `L` |
+| `R1` | `R` | `R` | `Z` | `SR` | `SR` | `R` |
+| `L2` | `ZL` | `Z` | – | `L` | `R` | – |
+| `R2` | `ZR` | `ZR` | `C` | `ZL` | `ZR` | – |
+| `S1` | `SEL` | – | `MODE` | `-` | – | `SEL` |
+| `S2` | `STA` | `STA` | `STA` | – | `+` | `STA` |
+| `L3` | – | `CD` | – | `LS` | `RS` | – |
+| `R3` | – | `CR` | – | – | `RS` | – |
+| `A1` | – | <G n="switch-home" /> | <G n="switch-home" /> | – | <G n="switch-home" /> | – |
+| `A2` | – | <G n="switch-capture" /> | <G n="switch-capture" /> | <G n="switch-capture" /> | – | – |
+
+Mini consoles and the Original Xbox:
+
+| Button | Sega Genesis/MegaDrive Mini | NEOGEO mini | PC Engine/Turbografx 16 Mini | EGRET II mini | ASTROCITY Mini | Original Xbox |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: |
+| `B1` | `A` | `B` | `I` | `A` | `A` | `A` |
+| `B2` | `B` | `D` | `II` | `B` | `B` | `B` |
+| `B3` | `X` | `A` | – | `C` | `D` | `X` |
+| `B4` | `Y` | `C` | – | `D` | `E` | `Y` |
+| `L1` | – | – | – | – | – | `BL` |
+| `R1` | `Z` | – | – | `E` | `C` | `WH` |
+| `L2` | – | – | – | – | – | `L` |
+| `R2` | `C` | – | – | `F` | `F` | `R` |
+| `S1` | `M` | `SE` | `SE` | `CRD` | `CRD` | `BK` |
+| `S2` | `S` | `ST` | `RUN` | `ST` | `ST` | `ST` |
+| `L3` | – | – | – | – | – | `LS` |
+| `R3` | – | – | – | – | – | `RS` |
+| `A1` | – | – | – | `MN` | – | – |
+
+</details>
 
 ## Mode Options
 
-![GP2040-CE Configurator - Display Configuration - Mode Options](../assets/images/gpc-display-config-mode-options.png)
+![Mode Options tab with Splash Image then Text chosen](../assets/images/gpc-display-config-mode-options.png)
 
-- `Splash Mode` - Enables or disables a splash screen displaying when the unit is turned on.
-- `Splash Duration` - Sets the amount of time the splash screen displays for on boot.
-- `Display Saver Timeout` - Will cause the display to turn off after the specified number of minutes. Pressing any input will cause the display to turn back on.
-- `Choose File` - Upload your own image to be used for the splash screen.
+### Splash Mode
 
-## Custom Splash Screen
+![Splash Mode setting](../assets/images/gpc-display-config-splash-mode.png)
 
-It is recommend that you use a two color 128x64 image (or one that is sized appropriately for your display). Uploading any other type of image will result in a conversion and sizing of the image automatically.
+The splash screen shows on the display when your controller starts.
 
-Supported Formats: BMP, GIF, JPG, JPEG, PNG, WEBP
+| Option | What it does |
+| :----- | :----------- |
+| `Enabled (Splash Image Only)` | Shows the splash image. |
+| `Enabled (Splash Text Only)` | Shows the splash text. |
+| `Enabled (Splash Image -> Text)` | Shows the splash image, then the splash text. |
+| `Enabled (Splash Text -> Image)` | Shows the splash text, then the splash image. |
+| `Disabled` | No splash screen. |
 
-:::caution
+<OledScreen src={require("../assets/images/oled/oled-display-splash-image.png").default} alt="The default GP2040-CE splash image" caption="Splash image" />
+<OledScreen src={require("../assets/images/oled/oled-display-splash-text.png").default} alt="Splash text reading GP2040-CE and Arcade Stick" caption="Splash text" />
 
-Animated GIFs are not supported at this time.
+### Splash Image {#custom-splash-screen}
+
+![Splash Image settings](../assets/images/gpc-display-config-splash-image.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Splash Duration` | How long the image shows, in seconds. `0` keeps it on. The default is 7.5. |
+| `Choose File` | Upload your own image. JPG and PNG files are supported. |
+| `Inverted` | Swaps black and white in your image. |
+
+The picture next to `Choose File` shows how your image will look on the display.
+
+:::note Most images should work
+
+You can upload most JPG or PNG images and Web Configuration converts them for the display for you:
+
+1. **Resize:** an image bigger than 128 by 64 pixels is shrunk to fit, keeping its shape, and centred. Smaller images are not enlarged.
+2. **Fill:** any space around the image is left black, and so are see-through parts of a PNG.
+3. **Black and white:** each pixel is turned into either black or white by how bright it is. Pixels brighter than about half way become white (lit) and the rest become black. There is no shading in between, so photos and soft colours can lose a lot of detail.
+4. **Inverted:** if you tick `Inverted`, black and white are swapped.
+
+For the best result, use a black and white image that is already 128 by 64 pixels.
 
 :::
 
-Check out our collection of great custom splash screens from the community [HERE](./community-splash-screens.mdx)
+:::caution
 
-## Display Elements
+Very large images, such as photos straight from a phone camera, can be slow to load or may not convert properly. Shrink them to a smaller size before uploading.
 
-![GP2040-CE Configurator - Display Example](../assets/images/gpc-display-example.png)
+:::
 
-This area contains an explanation of display elements and provide an example for how it may appear on your device.
+For ready-made images, see the [community splash screens](./community-splash-screens.mdx).
 
-### Top Row
+### Splash Text
 
-Going from left to right, the display elements are
+![Splash Text settings](../assets/images/gpc-display-config-splash-text.png)
 
-- [Input Mode](../usage.mdx#input-modes) - Displays the current input mode
-  - `XINPUT` - XInput
-  - `SWITCH` - Nintendo Switch
-  - `SWPRO` - Nintendo Switch Pro Controller
-  - `DINPUT` - PS3/DirectInput
-  - `HID-KB` - Keyboard
-  - `PS4` - Controller Mode set as `Controller`, will change to `PS4:AS` on successful authentication
-  - `PS4:AS` - [PS4 Input Mode](../web-configurator/01-settings.mdx#additional-ps4-settings) add-on successfully authenticated
-  - `PS5` - Controller Mode Set as `Arcade Stick`, will change to `PS5:AS` on successful authentication
-  - `PS5:AS` - [PS5 Input Mode](../web-configurator/01-settings.mdx#additional-ps5-settings) add-on successfully authenticated
-  - `XBONE` - Xbox One compatible with [Xbox One Input Mode](./01-settings.mdx#additional-xbox-one-settings)
-  - `OGXBOX` - Original XBox
-  - `GEN/MD` - Sega Genesis/MegaDrive Mini
-  - `NGMINI` - NEOGEO mini
-  - `PCE/TG` - PC Engine/Turbografx 16 Mini
-  - `EGRET` - EGRET II Mini
-  - `ASTRO` - ASTROCITY Mini
-  - `PSC` - Playstation Classic
-- [Turbo](../add-ons/turbo.mdx) - Will display `T##` when Turbo is enabled where ## is the number of presses per second
-- DPad Mode - Displays the current DPad Mode
-  - `D` - [DPad Digital](../direction-modes.mdx#d-pad-mode)
-  - `L` - [DPad Left Analog](../direction-modes.mdx#d-pad-mode)
-  - `R` - [DPad Right Analog](../direction-modes.mdx#d-pad-mode)
-- SOCD Cleaning Mode - Displays the current SOCD cleaning Mode
-  - `SOCD-U` - [SOCD Up Priority](../socd-cleaning.mdx#up-priority)
-  - `SOCD-N` - [SOCD Neutral](../socd-cleaning.mdx#neutral)
-  - `SOCD-L` - [SOCD Last Win](../socd-cleaning.mdx#last-win)
-  - `SOCD-F` - [SOCD First Wins](../socd-cleaning.mdx#first-win)
-  - `SOCD-X` - [SOCD Cleaning Off](../socd-cleaning.mdx#cleaning-off)
-- [Macros](./09-macros.mdx) - `M` will appear if Macros are enabled and this cannot be disabled.
+| Setting | What it does |
+| :------ | :----------- |
+| `Splash Text Duration` | How long the text shows, in seconds. `0` keeps it on. The default is 3. |
+| `Splash Text Lines` | How many lines of text to show, from 1 to 3. |
+| `Line 1`, `Line 2`, `Line 3` | The text for each line, up to 21 characters. Each line is centred on the display. |
 
-### Middle
+While your controller is in Web Config mode, press `B2` on your controller to preview the splash text on the display.
 
-The appearance of this area will depend on the particular configuration of your [Button Layouts](#layout-options) on the Left and Right sides
+<OledScreen src={require("../assets/images/oled/oled-display-splash-text-basic-1.png").default} alt="Splash text reading GP2040-CE" caption="1 line" />
+<OledScreen src={require("../assets/images/oled/oled-display-splash-text-basic-2.png").default} alt="Splash text reading GP2040-CE and Arcade Stick" caption="2 lines" />
+<OledScreen src={require("../assets/images/oled/oled-display-splash-text-basic-3.png").default} alt="Splash text reading GP2040-CE, Arcade Stick and v0.8.0" caption="3 lines" />
 
-- Turbo Rings - When using the Turbo Mode is enabled on individual buttons, the buttons will have a smaller inner ring as an indicator. When disabled, this button will disappear.
+With every line filled to 21 characters:
 
-![GP2040-CE Configurator - Display Example - Turbo Enabled](../assets/images/gpc-display-example-turbo.png)
+<OledScreen src={require("../assets/images/oled/oled-display-splash-text-max-1.png").default} alt="Splash text with one 21 character line" caption="1 line" />
+<OledScreen src={require("../assets/images/oled/oled-display-splash-text-max-2.png").default} alt="Splash text with two 21 character lines" caption="2 lines" />
+<OledScreen src={require("../assets/images/oled/oled-display-splash-text-max-3.png").default} alt="Splash text with three 21 character lines" caption="3 lines" />
 
-### Bottom
+### Display Saver
 
-- Input History - Will display input history when the [Input History](../add-ons/input-history.mdx) add-on is enabled and configured
+![Display Saver settings](../assets/images/gpc-display-config-display-saver.png)
+
+The display saver turns the display off or shows an animation when you have not pressed anything for a while. Pressing any button brings your normal screen back.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Display Saver Mode` | `Display Off`, `Snow`, `Logo Bounce`, `Pipes` or `Toast`. |
+| `Display Saver Timeout` | How many minutes without a button press before the display saver starts. `0` turns the display saver off. |
+
+<OledScreen src={require("../assets/images/oled/oled-display-saver-snow.gif").default} alt="Snow display saver" caption="Snow" />
+<OledScreen src={require("../assets/images/oled/oled-display-saver-bounce.gif").default} alt="Logo Bounce display saver" caption="Logo Bounce" />
+<OledScreen src={require("../assets/images/oled/oled-display-saver-pipes.gif").default} alt="Pipes display saver" caption="Pipes" />
+<OledScreen src={require("../assets/images/oled/oled-display-saver-toast.gif").default} alt="Toast display saver" caption="Toast" />

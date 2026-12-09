@@ -154,6 +154,11 @@ const config = {
             from: ["/add-ons/socd-selection-slider"],
           },
           {
+            // Input history moved to Display Configuration in v0.8.0
+            to: "/web-configurator/display-configuration#input-history-layout",
+            from: ["/add-ons/input-history"],
+          },
+          {
             // RGB LED wiring was merged into the wiring page in v0.8.0
             to: "/controller-build/wiring",
             from: ["/controller-build/rgb-led-wiring"],
