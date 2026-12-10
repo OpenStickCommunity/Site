@@ -24,7 +24,7 @@ To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-confi
 
 | Setting | What it does |
 | :------ | :----------- |
-| `Switch Travel Conversion (mm)` | How far your switches travel, such as `4.0`. When set, depths are shown in millimetres instead of raw readings. Check your switch's details for this number. |
+| `Switch Travel Conversion (mm)` | How far your switches travel, such as `4.0`. When set, depths are shown in millimeters instead of raw readings. Check your switch's details for this number. The millimeters are a straight-line estimate between each switch's `Idle Voltage` and `Pressed Voltage`, so they are close but not exact. |
 | `Channels Per Multiplexer` | `Direct (No Mux)` for one switch on each ADC pin, or `4-Channels`, `8-Channels` or `16-Channels` to match your multiplexer. If you use more than one multiplexer, they must all be the same size. |
 | `Enable Separate Select Pins` | Gives each multiplexer its own select pins. Leave it off if all your multiplexers share the same select pins. |
 | `Select Pin 0` to `Select Pin 3` | The pins wired to the multiplexer's select pins (`S0`, `S1` and so on). A 4-channel multiplexer uses 2 select pins, 8 channels use 3 and 16 channels use 4. |
@@ -111,7 +111,9 @@ Normally a button turns on when it passes the actuation point and off when it co
 
 ![Hall-Effect Voltage Table for one multiplexer](../assets/images/gpc-add-ons-hall-effect-trigger-voltage-table.png)
 
-Click `Show Voltage Table ⚡` to see the settings for every switch at a glance. Channels set to `None` show `(Disabled)`. Turn on `Edit Table` to change values straight in the table. Changes you have not saved are counted at the top and `Discard Unsaved Changes` puts them back.
+Click `Show Voltage Table ⚡` to see the settings for every switch at a glance. Channels set to `None` show `(Disabled)`.
+
+Turn on `Edit Table` to change values straight in the table. It is the quickest way to make manual changes to a lot of switches without opening each one. Changes you have not saved are counted at the top and `Discard Unsaved Changes` puts them back.
 
 ## What you need {#hardware}
 

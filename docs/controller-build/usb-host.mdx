@@ -20,15 +20,15 @@ Some RP2040 boards made for controllers have a USB host port built in. If you ar
 ## What you need
 
 - A USB-A socket. Either a small USB-A breakout board, or the socket end of a short USB-A extension cable.
-- Wire, and a soldering iron, connectors, or some other way of attaching the wires to your board.
+- Wire and a soldering iron, connectors or some other way of attaching the wires to your board.
 - A multimeter, to check which wire is which.
-- 4 free pins on your board: 5V, ground, and two GPIO pins next to each other.
+- 4 free pins on your board: 5V, ground and two GPIO pins next to each other.
 
 ## How it connects
 
-A USB port has 4 wires: power, ground, and two data wires called `D+` and `D-`.
+A USB port has 4 wires: power, ground and two data wires called `D+` and `D-`.
 
-| Wire   | What it does | USB-A pin | Usual wire colour |
+| Wire   | What it does | USB-A pin | Usual wire color |
 | :----- | :----------- | :-------- | :---------------- |
 | `VBUS` | 5V power     | 1         | Red               |
 | `D-`   | Data         | 2         | White             |
@@ -37,7 +37,7 @@ A USB port has 4 wires: power, ground, and two data wires called `D+` and `D-`.
 
 :::caution
 
-Wire colours are not always standard, and some cables use other colours. Check each wire with a multimeter against the USB-A pin numbers before you connect it.
+Wire colors are not always standard, and some cables use other colors. Check each wire with a multimeter against the USB-A pin numbers before you connect it.
 
 :::
 
@@ -50,6 +50,9 @@ Do not use pins that have a capacitor or a large resistor on them. Some boards a
 :::
 
 ## Example: A Pico
+
+<a id="example-wiring"></a>
+<a id="example-wiring-1"></a>
 
 This example wires a USB-A breakout board to a Raspberry Pi Pico.
 

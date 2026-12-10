@@ -36,11 +36,16 @@ Any of these puts the board into BOOTSEL mode:
 - While it is plugged in, hold <Hotkey buttons={["S1", "B3", "B4"]} /> for 4 seconds.
 - Choose `BOOTSEL` under Reboot in the [Mini Menu](./mini-menu.mdx#reboot), or click `Reboot` then `USB (BOOTSEL)` in the [Web Configurator](./web-configurator/web-configurator.mdx).
 
+If you turned on `Use GPIO Pins` in [Boot Mode Configuration](./web-configurator/boot-mode-configuration.mdx), hold the pins you set for `USB (BOOTSEL)` instead of <Hotkey buttons={["S1", "S2", "Up"]} />.
+
 A new USB drive appears on your computer. It is called `RPI-RP2` on RP2040 boards and `RP2350` on RP2350 boards.
 
 See [BOOTSEL Mode](./usage.mdx#bootsel-mode) for more.
 
 ## Installing or updating
+
+<a id="general-process"></a>
+<a id="example-process-raspberry-pi-pico"></a>
 
 1. Download the firmware file (`.uf2`) for your board from the [Downloads](/downloads) page.
 2. Put the board into [BOOTSEL mode](#getting-into-bootsel-mode).

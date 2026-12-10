@@ -80,7 +80,7 @@ export default function PicoWiring() {
 				<li><strong>SDA</strong> (blue) to <strong>GP0</strong>, pin 1</li>
 				<li><strong>SCL</strong> (yellow) to <strong>GP1</strong>, pin 2</li>
 				<li><strong>VCC</strong> (red) to <strong>3V3</strong>, pin 36</li>
-				<li><strong>GND</strong> (grey) to <strong>GND</strong>, pin 3. Any GND pin works.</li>
+				<li><strong>GND</strong> (gray) to <strong>GND</strong>, pin 3. Any GND pin works.</li>
 			</ul>
 		</>
 	);
@@ -297,9 +297,9 @@ export default function PicoWiring() {
 						<ul className={styles.readoutList}>
 							<li>Signal (white) to <strong>{btn.pin}</strong>, pin {pin.num}</li>
 							{gnd ? (
-								<li>Ground (grey) to <strong>GND</strong>, pin {gnd.num}. Any GND pin works.</li>
+								<li>Ground (gray) to <strong>GND</strong>, pin {gnd.num}. Any GND pin works.</li>
 							) : (
-								<li>Ground (grey) chained with every other button, then to <strong>GND</strong>, pin {chainGnd.num}</li>
+								<li>Ground (gray) chained with every other button, then to <strong>GND</strong>, pin {chainGnd.num}</li>
 							)}
 						</ul>
 					</>

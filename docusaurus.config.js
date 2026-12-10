@@ -139,6 +139,8 @@ const config = {
       image: "img/gp2040-ce-social-card.png",
       metadata: [{ name: "twitter:card", content: "summary" }],
     }),
+  clientModules: [require.resolve("./src/clientModules/legacyDocsifyRedirect.js")],
+
   plugins: [
     [
       "@docusaurus/plugin-client-redirects",
@@ -219,6 +221,74 @@ const config = {
           {
             to: "/web-configurator/reset-settings",
             from: ["/web-configurator/menu-pages/reset-settings"],
+          },
+          // Older pages from earlier versions of this site
+          {
+            // Danger Zone was renamed Reset Settings
+            to: "/web-configurator/reset-settings",
+            from: ["/web-configurator/menu-pages/danger-zone"],
+          },
+          {
+            to: "/web-configurator/gpio-pin-mapping",
+            from: ["/web-configurator/menu-pages/pin-mapping"],
+          },
+          {
+            // Keyboard mapping is now part of the Settings page
+            to: "/web-configurator/settings",
+            from: ["/web-configurator/menu-pages/keyboard-mapping"],
+          },
+          {
+            // PS4 mode and the passthrough add-ons are now covered on Console Compatibility
+            to: "/faq/faq-console-compatibility",
+            from: [
+              "/add-ons/ps4-mode",
+              "/add-ons/ps-passthrough",
+              "/add-ons/xbox-one-passthrough",
+            ],
+          },
+          {
+            // Extra buttons are now set on the GPIO Pin Mapping page
+            to: "/web-configurator/gpio-pin-mapping",
+            from: ["/add-ons/extra-button"],
+          },
+          {
+            // The joystick selection slider was replaced by the D-pad mode pin actions
+            to: "/direction-modes",
+            from: ["/add-ons/joystick-selection-slider"],
+          },
+          {
+            // The Player Number add-on was removed
+            to: "/add-ons",
+            from: ["/add-ons/player-number"],
+          },
+          {
+            to: "/downloads",
+            from: ["/downloads/download-page"],
+          },
+          {
+            to: "/development/build-environment",
+            from: ["/development/firmware-development"],
+          },
+          {
+            to: "/development/documentation-style-guide",
+            from: ["/development/documentation-versioning"],
+          },
+          {
+            to: "/controller-build/usb-host",
+            from: ["/add-ons/usb-host-based-add-ons"],
+          },
+          // Pages from the first Docusaurus version, when the site was in the firmware repository
+          {
+            to: "/web-configurator/macros",
+            from: ["/macros"],
+          },
+          {
+            to: "/web-configurator/display-configuration#custom-splash-screen",
+            from: ["/community-splash-screens"],
+          },
+          {
+            to: "/web-configurator/gpio-pin-mapping#profiles",
+            from: ["/web-configurator/menu-pages/profile-mapping"],
           },
         ],
       },

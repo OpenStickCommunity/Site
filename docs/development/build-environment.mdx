@@ -16,6 +16,12 @@ GP2040-CE is written in C++ and set up as a standard Pico SDK project.
 
 See [Getting Started with the Raspberry Pi Pico](https://rptl.io/pico-get-started).
 
+:::note Pico SDK version
+
+GP2040-CE needs Pico SDK 2.3.1 or later. With an older SDK the build stops with an error that says which version you have.
+
+:::
+
 ## Environment Setup
 
 Most of this will be parroting the above linked PDF from the Raspberry Pi Foundation.
@@ -23,26 +29,30 @@ Most of this will be parroting the above linked PDF from the Raspberry Pi Founda
 <Tabs groupId="operating-systems" defaultValue="Windows (Pico SDK)">
 <TabItem value="Windows (Pico SDK)" label="Windows (Pico SDK)" default>
 
-1. Download and install [NodeJS](https://nodejs.org/en/download)
-2. Download and install [Python 3.x](https://www.python.org/downloads/windows/)
-   - During install, check the box **"Add python.exe to PATH"**
-   - Run the following command to install virtualenv
+This uses the Raspberry Pi Pico extension for VS Code, which downloads the Pico SDK, the compiler and picotool for you.
+
+1. Install [Git for Windows](https://gitforwindows.org/) or [GitHub Desktop](https://desktop.github.com/download/).
+2. Install [Node.js](https://nodejs.org/en/download). The build uses it to make the Web Configurator.
+3. Install [Python 3](https://www.python.org/downloads/windows/). During the install, tick **"Add python.exe to PATH"**. The build uses Python for the settings code.
+4. Install [VS Code](https://code.visualstudio.com/Download).
+5. In VS Code, go to **Extensions**, search for **"Raspberry Pi Pico"** and install it.
+6. Clone GP2040-CE to your computer:
+
    ```console
-   pip install virtualenv
+   git clone https://github.com/OpenStickCommunity/GP2040-CE.git
    ```
-3. Download and install a git client [git for windows](https://gitforwindows.org/) or [GitHub Desktop](https://desktop.github.com/download/)
-4. Download and install [VS Code](https://code.visualstudio.com/Download)
-5. Run VS Code
-   - Go to **Extensions**, search for and install the **"Raspberry Pi Pico"** extension
-   - Go to **Settings** for the extension and up the **"Raspberry-pi-pico: Python3 Path"** setting to the direct path of the version you installed in Step 2
-6. Restart VS Code
-   - Select **Open Folder** and navigate to the gp2040-ce path where you cloned the repository
-   - Confirm when asked **"Do you want to import this project as a Raspberry Pi Pico project?"**
-   - Select Pico SDK version **"v2.1.1"**
-   - Check the box under CMake Tool **"Enable CMake-Tools extension integration"**
-7. Test building the project
-   - Go to Cmake and expand **PROJECT OUTLINE**
-   - Click **Build All Projects** and select **Pico** from the list of **Kits**
+
+7. In VS Code, click **File** then **Open Folder** and open the `GP2040-CE` folder.
+8. If VS Code asks **"Do you want to import this project as a Raspberry Pi Pico project?"**, say yes:
+   - Choose Pico SDK version **"v2.3.1"**.
+   - Tick **"Enable CMake-Tools extension integration"**.
+9. Wait while the extension downloads the Pico SDK, the compiler and picotool into `%USERPROFILE%\.pico-sdk`. This only happens the first time and can take a few minutes.
+
+:::caution Use SDK 2.3.1
+
+The top of GP2040-CE's `CMakeLists.txt` already tells the extension which SDK, compiler and picotool versions to use. If you choose a different SDK version, the extension changes those lines. Do not include that change in a pull request.
+
+:::
 
 </TabItem>
 <TabItem value="Windows (Manual)" label="Windows (Manual)" default>
@@ -217,36 +227,31 @@ There are a few SDK variables we take advantage of for our builds.
 <Tabs groupId="operating-systems" defaultValue="Windows (Pico SDK)">
 <TabItem value="Windows (Pico SDK)" label="Windows (Pico SDK)" default>
 
-After installing the Raspberry Pi Pico SDK, you should now have a shortcut to "Pico-Visual Studio Code" (search for it using Windows Search). This shortcut should already have everything configured, **allowing you to skip to step 7**. If you're experiencing compilation issues, consider following the manual steps outlined here.
+Set up VS Code first. See the Windows (Pico SDK) tab in [Environment Setup](./build-environment.mdx#environment-setup). You don't need to set `PICO_SDK_PATH`, because the Pico extension finds the SDK itself.
 
-Ensure the `PICO_SDK_PATH` environment variable is set:
+**Choose your board**
 
-1. Search for "Edit environment variables for your account" in Windows.
-2. Under "User Variables," click "New...".
-3. In the dialog that appears, enter `PICO_SDK_PATH` for the Variable Name.
-4. Click "Browse Directory" and navigate to `C:\Program Files\Raspberry Pi\Pico SDK v1.5.1\pico-sdk` for the Variable Value.
-5. Create another new variable.
-6. Enter `GP2040_BOARDCONFIG` for the Variable Name.
-7. Enter `Pico` (or the name of your edited config folder) for the Variable Value.
+GP2040-CE builds for the `Pico` board config unless you choose another one. To build for another board, set `GP2040_BOARDCONFIG` to the name of its folder in `configs`, such as `Pico2`:
 
-You can also set the variable within VSCode:
+1. Search Windows for "Edit environment variables for your account".
+2. Under "User variables", click "New...".
+3. Enter `GP2040_BOARDCONFIG` for the Variable name and the folder name for the Variable value.
+4. Close VS Code and open it again so it sees the new variable.
 
-1. Press `Ctrl + ,` to open the settings.
-2. Use the search bar to find "CMake."
-3. Scroll until you see "CMake: Configure Environment."
-4. Click "Add Item."
-5. Key: `GP2040_BOARDCONFIG`
-6. Value: `Pico` (or your working folder name).
+When you change to a different board, delete the `build` folder first so nothing is left over from the last board.
 
-When prompted, choose `GCC 10.3.1 ARM NONE EABI` for "Select a kit for GP2040-CE"
+**Build**
 
-From inside VSCode:
+1. Click **Compile** in the status bar at the bottom of VS Code, or open the Raspberry Pi Pico view on the left and click **Compile Project**.
+2. If CMake Tools asks you to select a kit, choose **[Unspecified]**. The Pico extension supplies the compiler.
+3. Wait for the build to finish. The first build takes longer, because it also builds the Web Configurator and sets up Python.
+4. Your firmware file is in the `build` folder inside `GP2040-CE`, named like `GP2040-CE_X.X.X_Pico.uf2`.
 
-1. Click the CMake icon on the left sidebar of VSCode.
-2. You'll see three icons at the top-right corner of the CMake project outline. Click the "Configure All Projects" icon (looks like a page with an arrow).
-3. Wait for the configuration process to complete. If progress isn't visible, open a new terminal in VSCode by clicking on the "Terminal" menu, then "New Terminal". A new terminal window will open at the bottom, navigate the "Output" tab.
-4. Click "Build All Projects" in the CMake project outline.
-5. The files should be in a new folder named "build" inside the GP2040-CE folder
+:::tip Faster builds
+
+If you are not changing the Web Configurator, set `SKIP_WEBBUILD` to `TRUE` the same way as `GP2040_BOARDCONFIG`. The build then skips the Web Configurator step.
+
+:::
 
 </TabItem>
 <TabItem value="Windows (Manual)" label="Windows (Manual)" default>
@@ -264,7 +269,7 @@ A new Powershell or Command Prompt session will be required after setting an env
 
    - Default value is `Pico`
 
-3. Create a build directory, configure the build, and execute the build.
+3. Create a build directory, configure the build and execute the build.
 
    ```console
    mkdir build
@@ -283,7 +288,7 @@ Start in the GP2040-CE folder
 1. Ensure you have the `PICO_SDK_PATH` environment variable set to the path to your pico-sdk folder.
 2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration.
    - Default value is `Pico`
-3. Create a build directory, configure the build, and execute the build.
+3. Create a build directory, configure the build and execute the build.
 
    ```bash
    mkdir build
@@ -313,7 +318,7 @@ Start in the GP2040-CE folder
 
    - Default value is `Pico`
 
-3. Create a build directory, configure the build, and execute the build:
+3. Create a build directory, configure the build and execute the build:
 
    ```bash
    mkdir build

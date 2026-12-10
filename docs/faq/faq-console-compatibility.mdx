@@ -32,7 +32,11 @@ See [Input Mode Settings](../web-configurator/01-settings.mdx#input-mode-setting
 
 ## Authentication devices
 
+<a id="general"></a>
+
 ### How do I plug in an authentication device?
+
+<a id="how-do-i-plug-in-my-passthrough-authentication-device-for-ps4-ps5-and-xbox-one-input-modes"></a>
 
 Plug the authentication device into the [USB host port](../controller-build/usb-host.mdx) on your controller, then plug your controller into the console. Do not plug anything else into the authentication device.
 
@@ -54,21 +58,34 @@ Controller([Controller]) -- USB Port <br> on Converter --- Converter/Adapter/Don
 
 ### Does an authentication device add latency?
 
+<a id="is-there-additional-latency-when-using-the-host-usb-authentication-for-ps4-ps5-and-xbox-one"></a>
+
 No. When it is plugged into the controller's USB host port, the device only answers the console's authentication checks. Your inputs go straight from GP2040-CE to the console.
 
 ### Can I use a USB hub on the USB host port?
+
+<a id="experimental-usb-hub-support"></a>
 
 GP2040-CE supports USB hubs, so you can plug in more than one device, such as an authentication device and a keyboard. Not every hub works, and we cannot recommend a specific hub. A hub and several devices can draw a lot of power. See [Using a USB hub](../controller-build/usb-host.mdx#using-a-usb-hub).
 
 ## PlayStation 4 and PlayStation 5
 
+<a id="playstation"></a>
+<a id="how-do-i-get-my-gp2040-ce-unit-to-work-on-a-playstation-4-or-playstation-5"></a>
+
 ### Why does my controller stop working after about 8 minutes?
+
+<a id="what-is-the-8-minute-timeout"></a>
+<a id="how-do-i-avoid-the-8-minute-timeout"></a>
+<a id="why-does-my-controller-stop-responding-after-a-while-on-ps4-or-ps5"></a>
 
 PlayStation 4 and PlayStation 5 check about every 30 seconds that a controller is licensed. If the check keeps failing, the console stops listening to the controller after about 8 minutes. The only way back is to unplug the controller and plug it in again.
 
 To stop this, use `PS4` or `PS5` mode with key files or an authentication device, as below. PS4 mode on a PC has no timeout, but `XInput` is the better mode on a PC.
 
 ### Which mode should I use?
+
+<a id="what-is-the-ps4-input-mode"></a>
 
 | Console                                         | Mode           | Authentication                                                                              |
 | :---------------------------------------------- | :------------- | :------------------------------------------------------------------------------------------ |
@@ -85,6 +102,8 @@ Set the authentication in [Additional PS4 Settings](../web-configurator/01-setti
 
 ### How does PS5 mode work?
 
+<a id="what-is-the-ps5-input-mode"></a>
+
 When your controller is plugged in, PS5 mode checks which authentication device is on the USB host port, and connects in the way that device supports:
 
 - **A PS5 authentication device**, such as the MagicBoots S5 or the P5General: your controller connects as a PS5 controller.
@@ -94,6 +113,8 @@ If you swap the device while the controller is plugged in, PS5 mode reconnects i
 
 ### Which devices work on PlayStation?
 
+<a id="what-controller-or-dongle-do-i-use-for-host-usb-with-ps4-and-ps5-input-modes"></a>
+
 These devices are known to work. Other devices may work, but we cannot recommend any others.
 
 | Device                                                                                       | Connects as                | Notes                                                                                   |
@@ -101,7 +122,7 @@ These devices are known to work. Other devices may work, but we cannot recommend
 | MagicBoots S5                                                                                | PS5&nbsp;controller             | Update the dongle to Mayflash's firmware V1.08 first.<br />Older firmware does not work.     |
 | P5General                                                                                    | PS5&nbsp;controller             |                                                                                         |
 | [MagicBoots FPS Adapter for PS4 v1.1](https://www.mayflash.com/product/MAGPS4.html)          | PS4&nbsp;arcade&nbsp;stick           | Also works in `PS4` mode.                                                               |
-| [PXN N5](https://pxn-game.com/products/n5-for-pxn-game-steering-wheel)                       | PS4&nbsp;arcade&nbsp;stick           | Also works in `PS4` mode.                                                               |
+| PXN N5                       | PS4&nbsp;arcade&nbsp;stick           | Also works in `PS4` mode.                                                               |
 | Licensed PS4 arcade sticks                                                                   | PS4&nbsp;arcade&nbsp;stick           | Also works in `PS4` mode.                                                               |
 
 :::caution Controllers that do not work
@@ -111,6 +132,8 @@ DualShock 4, DualSense, DualSense Edge and other licensed PS5 controllers do not
 :::
 
 ### How do I know authentication is working?
+
+<a id="how-do-i-know-the-ps4-or-ps5-input-mode-is-working"></a>
 
 If you have a display, the input mode on the status bar, at the top left, changes once your controller has authenticated.
 
@@ -135,12 +158,16 @@ The MagicBoots FPS Adapter for PS4 and the PXN N5 also have a light that flashes
 
 ### Can I unplug the authentication device once I am playing?
 
+<a id="can-i-remove-the-ps4ps5-authentication-device-once-i-have-plugged-in-my-controller"></a>
+
 No. PlayStation consoles keep checking while you play. If you unplug the device:
 
 - **As a PS5 controller** (`PS5MS5` or `PS5P5G`), the controller stops working within about 1 minute.
 - **As a PS4 controller or arcade stick** (`PS4:AS` or `PS5:AS`), the controller stops working after about 8 minutes.
 
 ### Where do I get key files for PS4 mode?
+
+<a id="how-do-i-get-the-necessary-keys-and-files-for-the-ps4-input-mode---uploaded-key-file"></a>
 
 The GP2040-CE project does not provide key files, or any information on how to get them.
 
@@ -162,7 +189,11 @@ After you plug in a controller in PS4 or PS5 mode, press <code>A1</code> (the PS
 
 ## Xbox 360
 
+<a id="what-is-the-xbox-360-input-mode"></a>
+
 ### How do I use my controller on an Xbox 360?
+
+<a id="how-do-i-get-my-gp2040-ce-unit-to-work-on-an-xbox-360"></a>
 
 Use `XInput` mode. It works on a retail Xbox 360 with no extra hardware, because GP2040-CE handles the Xbox 360's authentication itself. 
 
@@ -183,11 +214,18 @@ Use `Original Xbox` mode. You need an adapter from USB to the original Xbox cont
 
 ## Xbox One and Xbox Series X/S
 
+<a id="xbox-one-xbox-series-s-and-xbox-series-x"></a>
+<a id="what-is-the-xbox-one-input-mode"></a>
+
 ### How do I use my controller on an Xbox One or Xbox Series X/S?
+
+<a id="how-do-i-get-my-gp2040-ce-unit-to-work-on-a-xbox-one-xbox-series-s-or-xbox-series-x"></a>
 
 Use `Xbox One` mode, with an authentication device plugged into your [USB host port](../controller-build/usb-host.mdx). It does not work without one. See [Additional Xbox One Settings](../web-configurator/01-settings.mdx#additional-xbox-one-settings).
 
 ### Which devices work on Xbox One?
+
+<a id="what-controller-or-dongle-do-i-use-for-xbox-one-input-mode"></a>
 
 These work as authentication devices:
 
@@ -201,6 +239,8 @@ Other devices may work, but we cannot recommend any others.
 
 ### How do I know authentication is working?
 
+<a id="how-do-i-know-the-xbox-one-input-mode-add-on-is-working"></a>
+
 If you have a display, the status bar changes once your controller has authenticated.
 
 <OledScreen src={require("../assets/images/oled/oled-auth-xbone-wait.png").default} alt="Status bar showing XBON*" caption="XBON*: not authenticated yet" />
@@ -209,5 +249,7 @@ If you have a display, the status bar changes once your controller has authentic
 The MagicBoots adapter's light flashes at first, then stays on once it is ready. The Magic-X adapter's light keeps flashing, even when it is working.
 
 ### Can I unplug the authentication device once I am playing?
+
+<a id="can-i-remove-the-xbox-one-authentication-device-once-i-have-plugged-in-my-controller"></a>
 
 Yes. Xbox consoles only check once, when the controller is plugged in. We still recommend leaving it plugged in.

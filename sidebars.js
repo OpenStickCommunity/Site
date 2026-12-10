@@ -49,6 +49,7 @@ const sidebars = {
         "web-configurator/home",
         "web-configurator/settings",
         "web-configurator/gpio-pin-mapping",
+        "web-configurator/boot-mode-configuration",
         "web-configurator/peripheral-mapping",
         {
           type: "category",
@@ -65,7 +66,16 @@ const sidebars = {
           label: "Display Configuration",
           link: { type: "doc", id: "web-configurator/display-configuration" },
           collapsed: true,
-          items: ["web-configurator/custom-display-layouts"],
+          items: [
+            {
+              type: "category",
+              label: "Custom Display Layouts",
+              link: { type: "doc", id: "web-configurator/custom-display-layouts" },
+              collapsed: true,
+              items: ["web-configurator/display-layout-library"],
+            },
+            "web-configurator/community-splash-screens",
+          ],
         },
         {
           type: "category",

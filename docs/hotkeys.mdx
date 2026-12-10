@@ -65,9 +65,10 @@ Each row is one hotkey:
 
 Good to know:
 
-- **Fn (Function):** turn on the `Fn` switch at the start of a row and that hotkey only works while the Function button is held too. The `Fn` switch is greyed out until a button is set to `Function` on the [Pin Mapping](./web-configurator/02-gpio-pin-mapping.mdx) page.
+- **Fn (Function):** turn on the `Fn` switch at the start of a row and that hotkey only works while the Function button is held too. The `Fn` switch is grayed out until a button is set to `Function` on the [Pin Mapping](./web-configurator/02-gpio-pin-mapping.mdx) page.
 - **Enabled:** the `Enabled` switch at the bottom turns all hotkeys on or off. Turning it off is useful in tournaments, so a hotkey can't be pressed by accident.
 - Hotkeys that change a setting happen once per press, and most of them save the change. Hotkeys that press a button hold that button for as long as you hold the hotkey.
+- **Overlapping hotkeys:** if you hold two hotkeys that share a button, only the one higher in the list works. Hotkeys can share directions.
 
 :::caution
 
@@ -83,9 +84,15 @@ Keep this in mind when picking buttons for a hotkey.
 
 ## Hotkey actions
 
+<a id="no-action"></a>
+
 The actions you can pick for a hotkey, grouped by what they do.
 
 ### D-Pad mode
+
+<a id="dpad-digital"></a>
+<a id="dpad-left-analog"></a>
+<a id="dpad-right-analog"></a>
 
 Changes what your direction buttons are sent as. See [Direction Modes](./direction-modes.mdx#d-pad-mode).
 
@@ -96,6 +103,12 @@ Changes what your direction buttons are sent as. See [Direction Modes](./directi
 | `Dpad Right Analog` | Directions are sent as the [right analog stick](./direction-modes.mdx#d-pad-mode). |
 
 ### SOCD cleaning
+
+<a id="socd-up-priority"></a>
+<a id="socd-neutral"></a>
+<a id="socd-last-win"></a>
+<a id="socd-first-win"></a>
+<a id="socd-cleaning-off"></a>
 
 Changes the [SOCD cleaning](./socd-cleaning.mdx) mode. If the active profile has its own SOCD mode, these change that profile's mode.
 
@@ -115,6 +128,11 @@ Custom SOCD hotkeys are only listed for custom SOCD modes that are turned on, an
 
 ### Direction modes
 
+<a id="invert-x-axis"></a>
+<a id="invert-y-axis"></a>
+<a id="toggle-4-way-joystick-mode"></a>
+<a id="toggle-ddi-4-way-joystick-mode"></a>
+
 See [Direction Modes](./direction-modes.mdx).
 
 | Action                           | What it does                                                                                            |
@@ -127,6 +145,10 @@ See [Direction Modes](./direction-modes.mdx).
 | `Toggle DDI 4-Way Joystick Mode` | Turns 4-way mode on or off for the [Dual Directional Input](./add-ons/dual-direction-input.mdx) add-on. |
 
 ### Profiles
+
+<a id="load-profile-1-6"></a>
+<a id="next-profile"></a>
+<a id="previous-profile"></a>
 
 Switches between [profiles](./web-configurator/02-gpio-pin-mapping.mdx#profiles). If a profile is turned off, its `Load Profile` hotkey does nothing, and `Next Profile` and `Previous Profile` skip it.
 
@@ -148,6 +170,24 @@ Set up a hotkey for every profile you use, or use `Next Profile`, so you can alw
 :::
 
 ### Press a button
+
+<a id="b1-button"></a>
+<a id="b2-button"></a>
+<a id="b3-button"></a>
+<a id="b4-button"></a>
+<a id="l1-button"></a>
+<a id="r1-button"></a>
+<a id="l2-button"></a>
+<a id="r2-button"></a>
+<a id="s1-button"></a>
+<a id="s2-button"></a>
+<a id="l3-button"></a>
+<a id="r3-button"></a>
+<a id="a1-button"></a>
+<a id="a2-button"></a>
+<a id="home-button"></a>
+<a id="capture-button"></a>
+<a id="touchpad-button"></a>
 
 Presses a button for as long as the hotkey is held, for controllers that do not have it.
 
@@ -193,6 +233,8 @@ On PS4 and PS5, <Hotkey buttons={["A2"]}/> is the touchpad button, or Share if `
 
 ### Restart and save
 
+<a id="restart-gp2040-ce"></a>
+
 | Action                                   | What it does                                                                                                                                                                                                                                      |
 | :--------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Reboot GP2040-CE`                       | Restarts the controller.                                                                                                                                                                                                                          |
@@ -216,11 +258,13 @@ Controls the [Mini Menu](./mini-menu.mdx) on the OLED display.
 
 :::caution
 
-In v0.8.0 Beta 1, closing the Mini Menu with the `Menu Toggle` hotkey skips the save prompt, and any changes not yet saved are lost. Leave the menu with `Exit` or `Save & Exit` instead, so you are asked to save. See [Saving your changes](./mini-menu.mdx#saving-your-changes).
+In the v0.8.0 betas, closing the Mini Menu with the `Menu Toggle` hotkey skips the save prompt, and any changes not yet saved are lost. Leave the menu with `Exit` or `Save & Exit` instead, so you are asked to save. See [Saving your changes](./mini-menu.mdx#saving-your-changes).
 
 :::
 
 ### Focus Mode
+
+<a id="focus-mode-toggle"></a>
 
 For the [Focus Mode](./add-ons/focus-mode.mdx) add-on.
 

@@ -23,7 +23,7 @@ We follow the method described on [inputlag.science](https://inputlag.science/co
 | :--- | :----------- |
 | Arduino MEGA 2560 | Runs the test sketch and records the results. |
 | USB Host Shield for Arduino | Fitted on top of the Arduino. The controller plugs into its USB port. |
-| [RP2040 Advanced Breakout Board v5.4E Passthrough Edition](https://github.com/OpenStickCommunity/Hardware/tree/main/RP2040%20Advanced%20Breakout%20Board%20-%20Passthrough) | The controller being tested, running GP2040-CE. |
+| [RP2040 Advanced Breakout Board v5.4E Passthrough Edition](https://github.com/OpenStickCommunity/Hardware/tree/main/Boards/GP2040-CE%20Official%20Boards/RP2040%20Advanced%20Breakout%20Board/RP2040%20Advanced%20Breakout%20Board%20-%20Passthrough) | The controller being tested, running GP2040-CE. |
 | USB-C to USB-A cable, about 1 m (3.3 ft) | Connects the controller to the USB Host Shield. |
 | USB-C to USB-B cable, about 1 m (3 ft) | Connects the Arduino to a computer, to read the results. |
 | Female to female DuPont wire | Connects pin 7 on the USB Host Shield to pin 19 on the breakout board's 20-pin header, which is `Up` by default. |
@@ -32,7 +32,7 @@ No other wires or cables are needed. To read the results, use any serial monitor
 
 ## Test sketch
 
-We use an optimised version of the USB Lag sketch. You can [download our copy](https://raw.githubusercontent.com/OpenStickCommunity/Site/main/latency_testing/usblag_optimized.ino), or get it from [FeralAI's original repository](https://github.com/FeralAI/usblag_optimized).
+We use an optimized version of the USB Lag sketch. You can [download our copy](https://raw.githubusercontent.com/OpenStickCommunity/Site/main/latency_testing/usblag_optimized.ino), or get it from [FeralAI's original repository](https://github.com/FeralAI/usblag_optimized).
 
 Compared with the original sketch, this version:
 

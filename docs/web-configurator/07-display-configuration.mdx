@@ -108,7 +108,7 @@ Click `Save` to keep your changes. The settings on every tab are saved together.
 
 | Setting | What it does |
 | :------ | :----------- |
-| `Flip Display` | Turns the picture to match how your display is mounted: `None`, `Flip` (upside down), `Mirror` (left to right) or `Flip and Mirror` (rotated all the way round). |
+| `Flip Display` | Turns the picture to match how your display is mounted: `None`, `Flip` (upside down), `Mirror` (left to right) or `Flip and Mirror` (rotated half a turn). |
 | `Invert Display` | Swaps black and white, so the screen is white with black lines. |
 | `Display Contrast` | How bright the display is, from 15% to 100%. |
 | `Turn Off When Suspended` | Turns the display off when your console or computer goes to sleep. |
@@ -116,7 +116,7 @@ Click `Save` to keep your changes. The settings on every tab are saved together.
 <OledScreen src={require("../assets/images/oled/oled-display-flip-none.png").default} alt="Display the right way up" caption="None" />
 <OledScreen src={require("../assets/images/oled/oled-display-flip-flip.png").default} alt="Display upside down" caption="Flip" />
 <OledScreen src={require("../assets/images/oled/oled-display-flip-mirror.png").default} alt="Display mirrored left to right" caption="Mirror" />
-<OledScreen src={require("../assets/images/oled/oled-display-flip-flip-mirror.png").default} alt="Display rotated all the way round" caption="Flip and Mirror" />
+<OledScreen src={require("../assets/images/oled/oled-display-flip-flip-mirror.png").default} alt="Display rotated half a turn" caption="Flip and Mirror" />
 <OledScreen src={require("../assets/images/oled/oled-display-invert.png").default} alt="Display with a white background and black lines" caption="Invert Display" />
 
 :::note
@@ -129,9 +129,13 @@ They can also fix a display that shows a flipped or mirrored picture by default,
 
 ## Layout Options
 
+<a id="display-elements"></a>
+
 ![Layout Options tab](../assets/images/gpc-display-config-layout-options.png)
 
 ### Button Layout
+
+<a id="middle"></a>
 
 ![Button Layout settings](../assets/images/gpc-display-config-button-layout.png)
 
@@ -290,6 +294,8 @@ To learn how to make a custom layout, with examples, see [Custom Display Layouts
 
 ### Status Bar Layout
 
+<a id="top-row"></a>
+
 ![Status Bar Layout settings](../assets/images/gpc-display-config-status-bar.png)
 
 The status bar is the line of text across the top of the display. Turn each item on or off to choose what it shows. The status bar fits 21 characters, so anything past that is cut off.
@@ -317,6 +323,8 @@ With some items turned off:
 <OledScreen src={require("../assets/images/oled/oled-display-status-all-off.png").default} alt="Display with an empty status bar" caption="Everything turned off" />
 
 ### Input History Layout
+
+<a id="bottom"></a>
 
 Input history shows your last button presses along the bottom of the display.
 
@@ -496,9 +504,9 @@ The picture next to `Choose File` shows how your image will look on the display.
 
 You can upload most JPG or PNG images and Web Configuration converts them for the display for you:
 
-1. **Resize:** an image bigger than 128 by 64 pixels is shrunk to fit, keeping its shape, and centred. Smaller images are not enlarged.
+1. **Resize:** an image bigger than 128 by 64 pixels is shrunk to fit, keeping its shape, and centered. Smaller images are not enlarged.
 2. **Fill:** any space around the image is left black, and so are see-through parts of a PNG.
-3. **Black and white:** each pixel is turned into either black or white by how bright it is. Pixels brighter than about half way become white (lit) and the rest become black. There is no shading in between, so photos and soft colours can lose a lot of detail.
+3. **Black and white:** each pixel is turned into either black or white by how bright it is. Pixels brighter than about half way become white (lit) and the rest become black. There is no shading in between, so photos and soft colors can lose a lot of detail.
 4. **Inverted:** if you tick `Inverted`, black and white are swapped.
 
 For the best result, use a black and white image that is already 128 by 64 pixels.
@@ -521,7 +529,7 @@ For ready-made images, see the [community splash screens](./community-splash-scr
 | :------ | :----------- |
 | `Splash Text Duration` | How long the text shows, in seconds. `0` keeps it on. The default is 3. |
 | `Splash Text Lines` | How many lines of text to show, from 1 to 3. |
-| `Line 1`, `Line 2`, `Line 3` | The text for each line, up to 21 characters. Each line is centred on the display. |
+| `Line 1`, `Line 2`, `Line 3` | The text for each line, up to 21 characters. Each line is centered on the display. |
 
 While your controller is in Web Config mode, press `B2` on your controller to preview the splash text on the display.
 

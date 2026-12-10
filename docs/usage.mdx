@@ -17,7 +17,7 @@ import InputTableMiniClassic from "./snippets/_input-table-mini-classic.mdx";
 
 # GP2040-CE Usage
 
-The basics of using a GP2040-CE controller: what the buttons are called, how to change the input mode, and how to start it in BOOTSEL mode or Web Config mode.
+The basics of using a GP2040-CE controller: what the buttons are called, how to change the input mode and how to start it in BOOTSEL mode or Web Config mode.
 
 Select the button labels to be displayed on this page:
 
@@ -68,6 +68,12 @@ To change the input mode, hold one of these buttons while plugging in your contr
 
 These are the defaults. You can set any input mode on any of these 8 buttons in [Boot Input Modes](./web-configurator/01-settings.mdx#boot-input-modes). You can also change the input mode in the [Mini Menu](./mini-menu.mdx#input-mode) or in [Input Mode Settings](./web-configurator/01-settings.mdx#input-mode-settings).
 
+:::note Boot Mode Configuration
+
+If you turned on `Use GPIO Pins` in [Boot Mode Configuration](./web-configurator/boot-mode-configuration.mdx), the buttons on this page for picking an input mode, BOOTSEL mode and Web Config mode while plugging in are not used. Hold the pins you set there instead.
+
+:::
+
 ## BOOTSEL Mode
 
 BOOTSEL mode is how you install or update the firmware. In BOOTSEL mode, the board shows up on your computer as a USB drive instead of a controller. See [Firmware Installation](./installation.mdx).
@@ -87,7 +93,7 @@ For the 4-second combo, hold only <Hotkey buttons={["S1", "B3", "B4"]} />. If yo
 
 You can also set a hotkey to `Reboot GP2040-CE into BOOTSEL/USB mode`. See [Restart and save](./hotkeys.mdx#restart-and-save).
 
-To leave BOOTSEL mode, install a firmware file, or unplug the board.
+To leave BOOTSEL mode, install a firmware file or unplug the board.
 
 :::note No BOOTSEL button?
 
@@ -113,7 +119,7 @@ For the 4-second combo, hold only <Hotkey buttons={["S2", "B3", "B4"]} />. If yo
 
 You can also set a hotkey to `Reboot GP2040-CE into web-config mode`. See [Restart and save](./hotkeys.mdx#restart-and-save).
 
-To go back to a normal controller, hold <Hotkey buttons={["S2", "B3", "B4"]} /> for 4 seconds again, click `Reboot` then `Controller` in the Web Configurator, or unplug the controller and plug it back in.
+To go back to a normal controller, hold <Hotkey buttons={["S2", "B3", "B4"]} /> for 4 seconds again, click `Reboot` then `Controller` in the Web Configurator or unplug the controller and plug it back in.
 
 ## Hotkeys
 
@@ -123,4 +129,6 @@ If your controller starts acting strangely, you may have pressed a hotkey by acc
 
 ## Add-Ons
 
-Add-ons add extra features to GP2040-CE, such as [turbo](./add-ons/turbo.mdx), [analog sticks](./add-ons/analog.mdx) and [rotary encoders](./add-ons/rotary-encoders.mdx). They are listed under Add-Ons in the sidebar, and turned on in [Add-Ons Configuration](./web-configurator/08-add-ons-configuration.mdx).
+<a id="add-ons-and-additional-features"></a>
+
+Add-ons add extra features to GP2040-CE, such as [turbo](./add-ons/turbo.mdx), [analog sticks](./add-ons/analog.mdx) and [rotary encoders](./add-ons/rotary-encoders.mdx). See the [Add-Ons Overview](./add-ons/overview.mdx) for the full list. You turn them on in [Add-Ons Configuration](./web-configurator/08-add-ons-configuration.mdx).

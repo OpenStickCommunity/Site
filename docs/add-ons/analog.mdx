@@ -12,7 +12,7 @@ description: "Use up to two analog joysticks on your GP2040-CE controller, with 
 
 ![Analog add-on with Analog Stick 1 set up](../assets/images/gpc-add-ons-analog.png)
 
-The Analog add-on lets you use up to two analog joysticks, wired straight to your board's analog (ADC) pins. Each joystick can be the left or right stick. You can set its deadzones, smooth out a shaky stick and calibrate it so its centre reads true.
+The Analog add-on lets you use up to two analog joysticks, wired straight to your board's analog (ADC) pins. Each joystick can be the left or right stick. You can set its deadzones, smooth out a shaky stick and calibrate it so its center reads true.
 
 To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Analog` and turn on `Enabled`. Pick the pins for your stick and click `Save` at the bottom of the page.
 
@@ -33,7 +33,7 @@ To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-confi
 | `Smoothing Strength (0–10)` | How much smoothing to use. Higher numbers are smoother but respond a little more slowly. The default is 2. Only shown when `Analog Smoothing` is on. |
 | `Force Circularity` | Keeps the stick inside a circle, so the corners read the same as straight up, down, left and right. |
 | `Error Rate` | Shrinks the stick's readings by this much, from 0 to 15%, before they are kept inside the circle. Try a small value if your diagonals still overshoot. Only shown when `Force Circularity` is on. |
-| `Auto Calibration` | Reads the stick's centre each time your controller starts. Leave the stick alone while you plug in. |
+| `Auto Calibration` | Reads the stick's center each time your controller starts. Leave the stick alone while you plug in. |
 
 ## Calibrating a stick {#calibrating}
 
@@ -43,10 +43,10 @@ If your stick does not rest in the middle or does not reach its edges, calibrate
 2. Click `Calibrate Stick 1` or `Calibrate Stick 2`.
 3. Slowly roll the stick around its outer edge a few times. For a single axis, push it all the way both ways.
 4. Click `Capture resting center`.
-5. Let go of the stick and do not touch it. The centre is captured once the readings settle.
+5. Let go of the stick and do not touch it. The center is captured once the readings settle.
 6. Click `Save` and restart your controller.
 
-The centre values shown next to the button change once calibration is done.
+The center values shown next to the button change once calibration is done.
 
 ## What you need {#hardware}
 

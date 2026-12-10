@@ -21,6 +21,8 @@ Select the button labels to be displayed on this page:
 
 ## Setting up
 
+<a id="hardware-requirements"></a>
+
 If you bought your controller, your LEDs should already be set up by its maker. You can still change the colors, animations and brightness in [LED Configuration](./web-configurator/05-led-configuration.mdx).
 
 If you want to build your own LED layout from scratch, see [Set Up RGB LEDs From Scratch](./web-configurator/led-setup-from-scratch.mdx).
@@ -43,6 +45,9 @@ A button light can also follow a Hall Effect sensor instead of a GPIO pin, for H
 :::
 
 ## LED profiles
+
+<a id="rgb-led-static-themes"></a>
+<a id="rgb-led-fade-duration"></a>
 
 An LED profile is a complete look for your LEDs. There are 4 LED profiles and each one has its own:
 
@@ -70,6 +75,8 @@ LED profiles are separate from [input profiles](./hotkeys.mdx#profiles). Changin
 :::
 
 ## Animations
+
+<a id="rgb-led-animations"></a>
 
 Each LED profile can run up to three animations at the same time. The idle animation plays on your buttons, the pressed animation plays over the top whenever you press a button and the case animation plays on your case lights if you have any. By default, most buttons go straight back to the idle animation when you let go.
 
@@ -107,6 +114,11 @@ You can choose to include the case lights in pressed animations, so a burst also
 
 ## RGB LED hotkeys
 
+<a id="rgb-led-brightness"></a>
+<a id="rgb-led-parameter"></a>
+<a id="rgb-led-pressed-parameter"></a>
+<a id="case-rgb-led-hotkeys"></a>
+
 These hotkeys work whenever RGB LEDs are set up. They cannot be changed.
 
 | Hotkey                                  | What it does                                   |
@@ -123,7 +135,7 @@ These hotkeys work whenever RGB LEDs are set up. They cannot be changed.
 - **Speed** goes up one step each press, from 1 to 10, then back to 1. It changes the speed for the current LED profile only.
 - If you have a display, it shows what changed, such as `LED Profile #2` or `LED Idle Rate: 5/10`.
 
-Changes made with these hotkeys are saved on their own about 1 second after you stop pressing them.
+Changes made with these hotkeys are saved on their own about 1 second after each change.
 
 :::note PS4 and PS5 mode
 

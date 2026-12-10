@@ -5,16 +5,16 @@ title: Lighting Report
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Let lighting software set the colour of each RGB LED on your GP2040-CE controller through standard HID values."
+description: "Let lighting software set the color of each RGB LED on your GP2040-CE controller through standard HID values."
 ---
 
 # Lighting Report
 
 ![Lighting Report Configuration add-on](../assets/images/gpc-add-ons-lighting-report.png)
 
-The Lighting Report add-on lets lighting software on your PC set the colour of each of your controller's [RGB LEDs](../rgb-leds.mdx). It uses standard HID values, with a red, green and blue value for each light, so it works with software that can drive lights this way.
+The Lighting Report add-on lets lighting software on your PC set the color of each of your controller's [RGB LEDs](../rgb-leds.mdx). It uses standard HID values, with a red, green and blue value for each light, so it works with software that can drive lights this way.
 
-Each value is named after its light and colour, such as `B1 R` for the red of the light on `B1`. Lights that are not on a button are named `Turbo`, `Player 1`, `Case 1` and so on.
+Each value is named after its light and color, such as `B1 R` for the red of the light on `B1`. Lights that are not on a button are named `Turbo`, `Player 1`, `Case 1` and so on.
 
 To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Lighting Report Configuration` and turn on `Enabled`. Click `Save` at the bottom of the page.
 
@@ -34,7 +34,7 @@ To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-confi
 
 ## How the lights behave
 
-- Your animation shows until the software sends its first colours. From then on your controller shows the software's colours until USB sleeps, is unplugged or resets.
+- Your animation shows until the software sends its first colors. From then on your controller shows the software's colors until USB sleeps, is unplugged or resets.
 - Lights the software does not set are off.
 - Your controller's brightness setting still applies.
 - If a [Host Lighting](./host-lighting/host-lighting.mdx) app takes over, its lighting shows on top.

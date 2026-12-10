@@ -22,10 +22,15 @@ If your controller came ready-made, its buttons may use different pins from the 
 
 ## What you need
 
+<a id="adafruit-kb2040"></a>
+<a id="seeed-xiao-rp2040"></a>
+<a id="sparkfun-pro-micro---rp2040"></a>
+<a id="waveshare-rp2040-zero"></a>
+
 - A Raspberry Pi Pico with GP2040-CE installed. See [Firmware Installation](../installation.mdx).
-- Buttons, switches, or anything else that can act as a gate between a GPIO pin and ground, such as arcade buttons or keyboard switches.
+- Buttons, switches or anything else that can act as a gate between a GPIO pin and ground, such as arcade buttons or keyboard switches.
 - Wire, connectors, hot-swap sockets, or anything else that connects your buttons to the Pico.
-- A soldering iron, connectors, or some other way of attaching the wires to the Pico.
+- A soldering iron, connectors or some other way of attaching the wires to the Pico.
 
 ## Raspberry Pi Pico
 
@@ -47,7 +52,7 @@ The Pico pinout also works for clone boards with the same shape and pins, such a
 
 ## How a button is wired
 
-Every button, switch, or anything else acting as a gate connects to a GPIO pin and any `GND` (ground) pin on the Pico.
+Every button, switch or anything else acting as a gate connects to a GPIO pin and any `GND` (ground) pin on the Pico.
 
 When you press the button, it connects the GPIO pin to ground, and GP2040-CE sees the press. GP2040-CE turns on a pull-up inside the Pico for every button pin, so you do not need any resistors.
 
@@ -202,7 +207,7 @@ In the Turbo add-on, in [Add-Ons Configuration](../web-configurator/08-add-ons-c
 
 ### RGB LEDs
 
-RGB LEDs light your buttons or case in any colour, with effects that react to your presses. GP2040-CE uses addressable RGB LEDs (WS2812 and compatible), chained one after another, so the whole chain needs only one data pin. The Pico build uses `GP28`, pin 34.
+RGB LEDs light your buttons or case in any color, with effects that react to your presses. GP2040-CE uses addressable RGB LEDs (WS2812 and compatible), chained one after another, so the whole chain needs only one data pin. The Pico build uses `GP28`, pin 34.
 
 | LED wire | Pico            |
 | :------- | :-------------- |
@@ -233,6 +238,6 @@ Set `Player LED Type` to `PWM` and pick a pin for each LED in [LED Configuration
 
 :::caution Always use a resistor
 
-Every single-colour LED, Turbo or player, needs a resistor in line to protect the Pico. Check the datasheet for the LED you are using, and use an LED resistor calculator to work out the correct resistor for it.
+Every single-color LED, Turbo or player, needs a resistor in line to protect the Pico. Check the datasheet for the LED you are using, and use an LED resistor calculator to work out the correct resistor for it.
 
 :::

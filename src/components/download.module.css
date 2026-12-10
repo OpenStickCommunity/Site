@@ -41,7 +41,7 @@
 	margin-top: 0 !important;
 }
 
-/* .box raises specificity above the docs ".markdown a" rule, which made these links near-white on the grey card in dark mode */
+/* .box raises specificity above the docs ".markdown a" rule, which made these links near-white on the gray card in dark mode */
 .box .downloadLinks li a {
 	color: var(--ifm-color-primary-darkest);
 	display: flex;

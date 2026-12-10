@@ -42,6 +42,9 @@ See [Input Modes](../usage.mdx#input-modes) to change the mode.
 
 ### Does GP2040-CE work on PS5, Xbox One and Xbox Series consoles?
 
+<a id="does-gp2040-ce-natively-support-ps5-xbox-one-or-xbox-series-consoles"></a>
+<a id="will-gp2040-ce-natively-support-ps5-xbox-one-or-xbox-series-consoles"></a>
+
 Yes, with an authentication device plugged into a [USB host port](../controller-build/usb-host.mdx) on your controller. These consoles only accept licensed controllers, and GP2040-CE does not break or bypass that check. The authentication device answers it instead.
 
 PS4 also works with uploaded key files. Xbox 360 works without anything extra.
@@ -49,6 +52,8 @@ PS4 also works with uploaded key files. Xbox 360 works without anything extra.
 See [Console Compatibility](./faq-console-compatibility.mdx) for which devices work and how to set them up.
 
 ### Can I use more than one GP2040-CE controller on the same system?
+
+<a id="can-i-use-multiple-controllers-with-gp2040-ce-on-the-same-system"></a>
 
 Yes. Each GP2040-CE controller is its own controller. Only open the Web Configurator on one controller at a time.
 
@@ -60,9 +65,13 @@ Yes, on systems that support 1000 Hz USB polling. GP2040-CE asks for 1000 Hz (1 
 
 ### Do RGB LEDs, player LEDs and displays slow it down?
 
+<a id="do-the-additional-features-like-rgb-leds-player-leds-and-oled-displays-affect-performance"></a>
+
 No. The RP2040 has two processor cores. GP2040-CE uses one core only for reading and sending your inputs, and runs extras such as LEDs and displays on the other core.
 
 ### Why do the buttons have labels like B3, A1 and S2?
+
+<a id="why-do-the-buttons-have-weird-labels-like-b3-a1-s2-etc"></a>
 
 GP2040-CE uses its own button names so they work for any controller layout. They follow a PlayStation-style layout with a few extra buttons:
 
@@ -77,6 +86,8 @@ The docs and the Web Configurator both have a dropdown that shows the labels for
 ## Technical Questions
 
 ### How does the built-in Web Configurator work?
+
+<a id="what-kind-of-voodoo-is-that-built-in-web-configurator"></a>
 
 The Web Configurator is built into the firmware. In Web Config mode, the controller acts as a small network device over USB:
 

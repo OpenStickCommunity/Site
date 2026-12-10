@@ -1,0 +1,111 @@
+---
+title: Boot Mode Configuration
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Choose which GPIO pins to hold while plugging in to start an input mode, Web Config mode or BOOTSEL mode, and which profile each input mode starts with."
+---
+
+# Boot Mode Configuration
+
+The Boot Mode Configuration page is a different way to pick your input mode at startup. The normal [Boot Input Modes](./01-settings.mdx#boot-input-modes) follow your button mapping, so they can move when you change profile. This page assigns input modes to GPIO pins directly, so you can change profiles and each mode stays on the same physical button when you plug in. You can also choose a profile to load with each input mode. A great example is a simple profile tied to Nintendo Switch mode that swaps A and B.
+
+To open it, click `Configuration` in the menu bar, then `Boot Mode Configuration`.
+
+Most people don't need this page. The [Boot Input Modes](./01-settings.mdx#boot-input-modes) tab on the Settings page already lets you pick an input mode for each of 8 buttons. Use this page if:
+
+- **You use more than one profile.** Each mode stays on the same physical button in every profile.
+- **You want a profile to load with an input mode.** For example, PS5 mode with your Profile 2 layout.
+- **You want to use more than one button for a mode.** For example, hold two buttons together to start in PS5 mode.
+
+![GP2040-CE Web Configurator Boot Mode Configuration page](../assets/images/gpc-boot-mode.png)
+
+## Turning it on
+
+![Use GPIO Pins turned off](../assets/images/gpc-boot-mode-off.png)
+
+Turn on `Use GPIO Pins` to show the table. Click the ⓘ next to it for a short explanation.
+
+When `Use GPIO Pins` is on:
+
+- The [Boot Input Modes](./01-settings.mdx#boot-input-modes) on the Settings page are not used. That tab only shows a link to this page.
+- The usual buttons for Web Config mode and BOOTSEL mode at startup are not used either. Only the pins you set here work.
+
+When it is off, this page does nothing and your controller uses Boot Input Modes as normal.
+
+:::caution Pick the right pins
+
+If you set a pin that is not wired to a button, you may not be able to start Web Config mode or BOOTSEL mode by holding buttons. Use the 🎮 button to pick pins by pressing them, as the warning at the top of the page says.
+
+If you get locked out, you can still start Web Config mode from the [Mini Menu](../mini-menu.mdx#reboot), with the [Web Config hotkey](../usage.mdx#webconfig-mode) or with the [force Web Config file](/assets/force_webconfig.uf2). Then fix the pins or go to [Reset Settings](./11-reset-settings.mdx).
+
+:::
+
+## The table
+
+![The boot mode table with Web Config, BOOTSEL and three input modes](../assets/images/gpc-boot-mode-table.png)
+
+Each row is one thing your controller can start in. The first two rows are always there and the rest are input modes you add.
+
+| Column | What it does |
+| :----- | :----------- |
+| `MODE` | What the controller starts in. `Web-config` and `USB (BOOTSEL)` can't be changed. For other rows, pick an input mode. |
+| `GPIO PINS` | The pins to hold while you plug in. Pick one or more from the list or click 🎮 and press the buttons on your controller. |
+| `PROFILE` | The profile to load with this input mode. `Last Used` keeps whatever profile you used last. Not used by `Web-config` and `USB (BOOTSEL)`. |
+| `✕` | Removes the row. The `Web-config` and `USB (BOOTSEL)` rows can't be removed. |
+
+Click `+ Add Mode` to add a row. You can have up to 8 input mode rows.
+
+| Row | What it does |
+| :-- | :----------- |
+| `Web-config` | Starts [Web Config mode](../usage.mdx#webconfig-mode). |
+| `USB (BOOTSEL)` | Starts [BOOTSEL mode](../usage.mdx#bootsel-mode), for installing firmware. |
+| Your input modes | Starts in that input mode, with the profile you chose. |
+
+:::note Every row needs pins
+
+Before you can save, every row needs at least one pin, including `Web-config` and `USB (BOOTSEL)`. Each input mode row also needs an input mode. If something is missing, you see `Required fields are missing`.
+
+:::
+
+### Input modes
+
+![The input mode list](../assets/images/gpc-boot-mode-input-modes.png)
+
+The list is split into groups: Primary, Sony, Nintendo, Microsoft and Mini. You can pick any input mode, such as `XInput`, `PS5` or `Nintendo Switch Pro`. For what each mode is for, see [Input Modes](../usage.mdx#input-modes).
+
+`Xbox One` needs the [USB peripheral](./03-peripheral-mapping.mdx) turned on. Until it is, the list shows it as `Xbox One (USB peripheral not enabled)` and you can't pick it.
+
+### GPIO pins
+
+You can pick more than one pin for a row. You then need to hold all of them together while you plug in.
+
+- **Pins must match exactly.** Hold the buttons for one row and no other buttons from the table. Buttons that are not in the table don't matter.
+- **No two rows can have the same pins.** If they do, the boxes turn red and you see `Mapped GPIO pins cannot contain duplicates`.
+- **Rows can share a pin.** For example, one row can use GP7 and another GP7 and GP11. Holding only GP7 starts the first and holding both starts the second.
+- Pins marked `(Reserved)` or `(Assigned to Add-on)` can't be picked.
+
+### Profile
+
+![The profile list](../assets/images/gpc-boot-mode-profile.png)
+
+Pick which [profile](./02-gpio-pin-mapping.mdx#profiles) to load with the input mode. Profiles show their name, or `Profile 1`, `Profile 2` and so on if they have none. Profiles that are turned off show `(Disabled)` and can't be picked. Click the `×` in the box to go back to `Last Used`.
+
+## Using it
+
+1. Unplug your controller.
+2. Hold the button that is connected to the GPIO pin you assigned. If you assigned more than one GPIO pin, hold all of them.
+3. Plug in your controller and keep holding for a moment.
+
+The input mode and profile you start in are saved. Next time you plug in without holding anything, your controller starts in the same mode with the same profile.
+
+## Saving
+
+Click `Save` at the bottom of the table. Restart your controller for the changes to take effect.
+
+## Related settings
+
+- [Boot Input Modes](./01-settings.mdx#boot-input-modes) on the Settings page is the simpler way to pick an input mode at startup.
+- [Profiles](./02-gpio-pin-mapping.mdx#profiles) are set up on the GPIO Pin Mapping page.
+- [Input Modes](../usage.mdx#input-modes) explains each input mode.

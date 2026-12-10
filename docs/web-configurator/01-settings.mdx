@@ -74,6 +74,8 @@ The keyboard interface lets your controller act as a controller and a keyboard a
 
 When you turn it on, a keyboard mapping table appears with a `Send Key` switch for each button. Turn on `Send Key` for each button that should send its keyboard key instead of its controller input. The other buttons stay on the controller. If `D-Pad Mode` is set to `Left Analog` or `Right Analog`, the directions stay on the controller and do not send keys.
 
+If you have more than one [profile](./02-gpio-pin-mapping.mdx#profiles), pick the profile at the top of the table first. Each profile has its own keys and `Send Key` switches.
+
 In XInput mode, `XInput Keyboard` sets when the keyboard is added:
 
 | Option | What it does |
@@ -228,7 +230,7 @@ SInput mode has one setting, the [Keyboard Interface](#keyboard-interface).
 | Setting | What it does |
 | :------ | :----------- |
 | Controller&nbsp;Type | What the Switch sees your controller as. See the list below. |
-| Controller&nbsp;Display&nbsp;Colors | The colours the Switch shows for your controller.<br />Choose a preset or `Custom` to pick each colour yourself. |
+| Controller&nbsp;Display&nbsp;Colors | The colors the Switch shows for your controller.<br />Choose a preset or `Custom` to pick each color yourself. |
 
 **Controller types**
 
@@ -266,17 +268,17 @@ The Joy-Con controller types can also be used to get past the first setup screen
 
 :::
 
-#### Controller display colours
+#### Controller display colors
 
-The Switch shows your controller's colours in its menus, such as on the `Controllers` screen. Colours are only available for the `Pro Controller` and Joy-Con controller types. The Nintendo Switch Online controller types have none.
+The Switch shows your controller's colors in its menus, such as on the `Controllers` screen. Colors are only available for the `Pro Controller` and Joy-Con controller types. The Nintendo Switch Online controller types have none.
 
-To change them, choose a preset from the dropdown. The drawing under it shows how your controller will look. To pick your own colours, click one of the colour boxes under the drawing and choose a colour. Hover over a colour box to see which part of the drawing it changes. If you change a colour while a preset is chosen, the dropdown changes to `Custom` and keeps the other colours from that preset.
+To change them, choose a preset from the dropdown. The drawing under it shows how your controller will look. To pick your own colors, click one of the color boxes under the drawing and choose a color. Hover over a color box to see which part of the drawing it changes. If you change a color while a preset is chosen, the dropdown changes to `Custom` and keeps the other colors from that preset.
 
 **Pro Controller**
 
-![Pro Controller colours with the GP2040-CE preset](../assets/images/gpc-settings-switch-pro-colors.png)
+![Pro Controller colors with the GP2040-CE preset](../assets/images/gpc-settings-switch-pro-colors.png)
 
-The Pro Controller has 4 colours you can change:
+The Pro Controller has 4 colors you can change:
 
 - `Body`: the main front of the controller.
 - `Buttons`: the face buttons, D-pad and other buttons.
@@ -286,10 +288,10 @@ The Pro Controller has 4 colours you can change:
 The Pro Controller presets are:
 
 - `Stock`
-- `GP2040-CE`
 - `Splat`
 - `XBlade`
 - `Legendary Tears`
+- `GP2040-CE`
 - `Custom`
 
 :::note
@@ -298,15 +300,15 @@ Some presets have been named this way on purpose, so they do not use the names o
 
 :::
 
-To make your own colours, choose `Custom`, then click each colour box under the drawing and pick a colour. Your browser opens its colour picker, where you can choose a colour. Depending on your browser, you can also type in a hex code such as `#EC008C`. The drawing changes as you go, so you can see how it will look. You can also start from a preset: change any colour and the dropdown switches to `Custom`, keeping the rest of that preset's colours. Click `Save` to keep your colours.
+To make your own colors, choose `Custom`, then click each color box under the drawing and pick a color. Your browser opens its color picker, where you can choose a color. Depending on your browser, you can also type in a hex code such as `#EC008C`. The drawing changes as you go, so you can see how it will look. You can also start from a preset: change any color and the dropdown switches to `Custom`, keeping the rest of that preset's colors. Click `Save` to keep your colors.
 
-![The colour picker open for the Left Grip in Chrome](../assets/images/gpc-settings-switch-pro-color-picker.png)
+![The color picker open for the Left Grip in Chrome](../assets/images/gpc-settings-switch-pro-color-picker.png)
 
-This is the colour picker in Chrome, open for the `Left Grip`. Your browser's colour picker may look different.
+This is the color picker in Chrome, open for the `Left Grip`. Your browser's color picker may look different.
 
 **Joy-Con**
 
-Each Joy-Con has 2 colours: `Body` and `Buttons`. `Joy-Con (L + R)` has both for each side: `Left Body`, `Left Buttons`, `Right Body` and `Right Buttons`. The Switch only shows the body and button colours of a Joy-Con.
+Each Joy-Con has 2 colors: `Body` and `Buttons`. `Joy-Con (L + R)` has both for each side: `Left Body`, `Left Buttons`, `Right Body` and `Right Buttons`. The Switch only shows the body and button colors of a Joy-Con.
 
 The Joy-Con presets are:
 
@@ -332,7 +334,7 @@ The Joy-Con presets are:
 - `GP2040-CE`
 - `Custom`
 
-Presets with two names, such as `Neon Green / Neon Pink`, use the first colour for the left Joy-Con and the second for the right.
+Presets with two names, such as `Neon Green / Neon Pink`, use the first color for the left Joy-Con and the second for the right.
 
 :::note
 
@@ -340,11 +342,11 @@ Some presets have been named this way on purpose, so they do not use the names o
 
 :::
 
-Custom colours work the same way as for the Pro Controller. Choose `Custom`, or change any colour from a preset, then click a colour box and pick a colour in your browser's colour picker. Click `Save` to keep your colours.
+Custom colors work the same way as for the Pro Controller. Choose `Custom`, or change any color from a preset, then click a color box and pick a color in your browser's color picker. Click `Save` to keep your colors.
 
-![The colour picker open for the Left Body of Joy-Con (L + R) in Chrome](../assets/images/gpc-settings-switch-pro-joycon-color-picker.png)
+![The color picker open for the Left Body of Joy-Con (L + R) in Chrome](../assets/images/gpc-settings-switch-pro-joycon-color-picker.png)
 
-This is the colour picker in Chrome, open for the `Left Body` of `Joy-Con (L + R)`. Your browser's colour picker may look different.
+This is the color picker in Chrome, open for the `Left Body` of `Joy-Con (L + R)`. Your browser's color picker may look different.
 
 ### Nintendo Switch 2 Pro
 
@@ -353,7 +355,7 @@ This is the colour picker in Chrome, open for the `Left Body` of `Joy-Con (L + R
 | Setting | What it does |
 | :------ | :----------- |
 | Controller&nbsp;Type | What the Switch 2 sees your controller as. See the list below. |
-| Controller&nbsp;Display&nbsp;Colors | The colours the Switch 2 shows for your controller.<br />Choose a preset or `Custom` to pick each colour yourself. |
+| Controller&nbsp;Display&nbsp;Colors | The colors the Switch 2 shows for your controller.<br />Choose a preset or `Custom` to pick each color yourself. |
 
 **Controller types**
 
@@ -372,21 +374,21 @@ If you connect it from the main screen, it connects upright and the buttons may 
 
 :::
 
-#### Controller display colours {#switch-2-controller-display-colours}
+#### Controller display colors {#switch-2-controller-display-colors}
 
-Colours work the same way as in [Nintendo Switch Pro](#controller-display-colours) mode. Choose a preset, or choose `Custom` (or change any colour from a preset), then click a colour box and pick a colour in your browser's colour picker. Click `Save` to keep your colours.
+Colors work the same way as in [Nintendo Switch Pro](#controller-display-colors) mode. Choose a preset, or choose `Custom` (or change any color from a preset), then click a color box and pick a color in your browser's color picker. Click `Save` to keep your colors.
 
 **Switch 2 Pro Controller**
 
-![The colour picker open for the Main Body of the Switch 2 Pro Controller in Chrome](../assets/images/gpc-settings-switch2-pro-color-picker.png)
+![The color picker open for the Main Body of the Switch 2 Pro Controller in Chrome](../assets/images/gpc-settings-switch2-pro-color-picker.png)
 
-This is the colour picker in Chrome, open for the `Main Body`. Your browser's colour picker may look different.
+This is the color picker in Chrome, open for the `Main Body`. Your browser's color picker may look different.
 
-The Switch 2 Pro Controller has 9 colours you can change:
+The Switch 2 Pro Controller has 9 colors you can change:
 
 - `Face Plate`: the front panel around the buttons and sticks.
 - `Buttons`: the face buttons, D-pad and other buttons.
-- `Highlight`: an accent colour on the front of the controller.
+- `Highlight`: an accent color on the front of the controller.
 - `Analog Sticks`: the two sticks.
 - `Left Shoulder`: the left shoulder buttons.
 - `Right Shoulder`: the right shoulder buttons.
@@ -409,15 +411,15 @@ Some presets have been named this way on purpose, so they do not use the names o
 
 **Joy-Con 2**
 
-![The colour picker open for the Accent of Joy-Con 2 (L) in Chrome](../assets/images/gpc-settings-switch2-pro-joycon2-color-picker.png)
+![The color picker open for the Accent of Joy-Con 2 (L) in Chrome](../assets/images/gpc-settings-switch2-pro-joycon2-color-picker.png)
 
-This is the colour picker in Chrome, open for the `Accent` of `Joy-Con 2 (L)`. Your browser's colour picker may look different.
+This is the color picker in Chrome, open for the `Accent` of `Joy-Con 2 (L)`. Your browser's color picker may look different.
 
-Each Joy-Con 2 has 4 colours you can change:
+Each Joy-Con 2 has 4 colors you can change:
 
 - `Body`: the main part of the Joy-Con 2.
 - `Buttons`: the buttons.
-- `Accent`: the coloured accent on the Joy-Con 2.
+- `Accent`: the colored accent on the Joy-Con 2.
 - `Stick`: the stick.
 
 The Joy-Con 2 presets are:
@@ -429,7 +431,7 @@ The Joy-Con 2 presets are:
 - `GP2040-CE`
 - `Custom`
 
-Presets with two names, such as `Purple / Green`, use the first colour for the accent on `Joy-Con 2 (L)` and the second for the accent on `Joy-Con 2 (R)`.
+Presets with two names, such as `Purple / Green`, use the first color for the accent on `Joy-Con 2 (L)` and the second for the accent on `Joy-Con 2 (R)`.
 
 :::note
 
@@ -502,7 +504,7 @@ Choose an input mode for each of `B1`, `B2`, `B3`, `B4`, `L1`, `L2`, `R1` and `R
 | R1 | No default mode |
 | R2 | Keyboard |
 
-These buttons follow your current [profile](./02-gpio-pin-mapping.mdx#profiles). If you use more than one profile or want to pick a profile at the same time, use the Boot Mode Configuration page instead. It works with GPIO pins rather than buttons. When it is turned on, this tab only shows a link to it.
+These buttons follow your current [profile](./02-gpio-pin-mapping.mdx#profiles). If you use more than one profile or want to pick a profile at the same time, use the [Boot Mode Configuration](./boot-mode-configuration.mdx) page instead. It works with GPIO pins rather than buttons. When it is turned on, this tab only shows a link to it.
 
 See [Which input mode should I use?](../faq/faq-general.mdx#which-input-mode-should-i-use) for every input mode and what to use it on.
 

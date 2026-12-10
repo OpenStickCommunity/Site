@@ -64,7 +64,7 @@ interface next to the regular controller interface. Hosts exchange fixed
 - **Whole-frame** takeover replaces all lighting. **Overlay** takeover replaces
   only the pixels the host has staged, and the running animations show on the
   rest.
-- `HELLO` and the capability pages report the LED map, colour order, board
+- `HELLO` and the capability pages report the LED map, color order, board
   identity and current state from the board's live configuration, user remaps
   included. A host can subscribe to be told when they change.
 
@@ -200,9 +200,9 @@ session and what a USB bus reset leaves for the next host.
 The simplest host, alone on a board, takes three steps.
 
 1. Discover the board and send `HELLO`.
-2. `STAGE` colours by action, a control's `GpioAction`, with `COMMIT_AFTER`.
+2. `STAGE` colors by action, a control's `GpioAction`, with `COMMIT_AFTER`.
 3. Repeat that `STAGE` at least twice per keepalive timeout (2 s by default)
-   while the colours should stay.
+   while the colors should stay.
 
 When it stops, the board's animations return.
 
@@ -559,7 +559,7 @@ The claim generation is a number from 1 to 7. After 7 it steps to 1. The
 - The holder must send the generation it was shown in bits 4-6 of every
   request's flags.
 - An application that holds no claim must send 0. This includes one that
-  never claims, one that gave its claim up, and one that was refused and
+  never claims, one that gave its claim up and one that was refused and
   found another holder.
 - A request other than `CLAIM` with a generation that is neither 0 nor the
   current one is refused with status 4. This applies to every command, reads
@@ -775,14 +775,14 @@ before it reboots. A host must confirm success by the device re-enumerating.
 | | **Board (0-7)** | | |
 | 0 | Identity | The board and its firmware: label, board config, platform, version and build | For display and diagnostics. It changes only with the firmware |
 | 1 | State | What is happening now: input mode, profile, player, animation, brightness, takeover and its `CONFIGURE` settings, the D-pad mode, the application holding `CLAIM` and the claim generation | To poll, or as the `STATE_CHANGED` payload. It changes at any time |
-| 2 | Input modes | Every input mode but the config mode: value, name, whether `SET_INPUT_MODE` accepts it, its lighting interface, and what it needs and supports: USB host peripheral, authentication, device types | Before `SET_INPUT_MODE`, or to show what each mode offers. It changes only with the firmware and its settings |
-| 3 | Names | The names of the GP2040-CE enum values the pages carry: actions, light kinds, authentication methods, device types, D-pad modes, button layouts and their orientation, and animation effects, as GP2040-CE's `proto/enums.proto` gives them | To name those values. It changes only with the firmware |
+| 2 | Input modes | Every input mode but the config mode: value, name, whether `SET_INPUT_MODE` accepts it, its lighting interface and what it needs and supports: USB host peripheral, authentication, device types | Before `SET_INPUT_MODE`, or to show what each mode offers. It changes only with the firmware and its settings |
+| 3 | Names | The names of the GP2040-CE enum values the pages carry: actions, light kinds, authentication methods, device types, D-pad modes, button layouts and their orientation and animation effects, as GP2040-CE's `proto/enums.proto` gives them | To name those values. It changes only with the firmware |
 | 4 | Boot holds | The buttons or pins held at plug-in that boot an input mode, the web configurator or the UF2 bootloader | With page 2, to show how to reach a mode without a host, above all one without the lighting interface. It changes only with the firmware and its settings |
 | 5-7 | - | Free for board pages | - |
 | | **Configuration (8-15)** | | |
-| 8 | Summary | The sizes a host needs: LED extent and limit, render rate, colour format and white channel, brightness, grid size, the record counts of pages 9, 10, 12 and 13, the animation speed steps and the display's button layouts and orientation. Also a change counter for each configuration page | First, after `HELLO`, and after each change of the state token |
+| 8 | Summary | The sizes a host needs: LED extent and limit, render rate, color format and white channel, brightness, grid size, the record counts of pages 9, 10, 12 and 13, the animation speed steps and the display's button layouts and orientation. Also a change counter for each configuration page | First, after `HELLO` and after each change of the state token |
 | 9 | Profiles | The input profiles: number, enabled, label | To show or switch profiles (`SET_PROFILE`) |
-| 10 | Controls | Every control in the active profile, lit or not. A control is a GPIO pin or add-on input with an action. Each record gives which instance of its action it is, where it sits, and its lights | To configure host inputs, or to show where each control sits |
+| 10 | Controls | Every control in the active profile, lit or not. A control is a GPIO pin or add-on input with an action. Each record gives which instance of its action it is, where it sits and its lights | To configure host inputs, or to show where each control sits |
 | 11 | Keyboard mapping | The code the Keyboard input mode and the keyboard interface send for each button, from the active profile, and which buttons the keyboard interface sends as keys | To find the code each control sends (with page 10 and page 1's D-pad mode), which buttons leave the controller's input, or set the codes (`SET_KEYBOARD_MAPPING`, when `HELLO` lists it) |
 | 12 | Lights | Every light: its LEDs, kind, owning pin and action, grid position, palette slot | For per-light effects and geometry |
 | 13 | Animations | The on-board animations: enabled, idle, pressed and case effects, and their speeds | To show or pick the idle animation (`SET_ANIMATION`) or set its speeds (`SET_ANIMATION_SPEED`) |
@@ -916,7 +916,7 @@ it until it ends (Session state). Bit 1 is set while the step shown differs
 from the saved step, from an unsaved `SET_BRIGHTNESS` until the step ends.
 Bit 2 is set while the animations' idle timeout
 (`AnimationOptions.autoDisableTime`) has the on-board animations off. A press
-of a lit control (page 10 flag bit 1), an animation hotkey, or `SET_ANIMATION`
+of a lit control (page 10 flag bit 1), an animation hotkey or `SET_ANIMATION`
 changing the animation to one other than off, wakes them and restarts the
 timeout. Frames, takeovers and other commands do not.
 While the animations are off, an overlay's unstaged pixels show only the
@@ -1071,7 +1071,7 @@ Summary:
 | +0..1 | LED extent: the highest LED index below the limit in use, plus one |
 | +2..3 | Addressable LED limit: `STAGE`, `UNSTAGE` and `FILL` write below it |
 | +4..5 | Render rate in Hz; 0 not stated |
-| +6 | Colour format (the firmware's `LEDFormat`): 0 GRB, 1 RGB, 2 GRBW, 3 RGBW |
+| +6 | Color format (the firmware's `LEDFormat`): 0 GRB, 1 RGB, 2 GRBW, 3 RGBW |
 | +7 | Flags: bit 0 white channel, set when the chain has a white emitter, as GRBW and RGBW chains do; bit 1 USB host: the board's USB host peripheral is enabled; rest zero |
 | +8 | Brightness maximum, 0-255; at least the step count |
 | +9 | Brightness steps: the highest State brightness step |
@@ -1316,7 +1316,7 @@ All groups make a 16-byte record, three per reply. Positions alone (bit 4) give
 | Owner action | The owner's action as page 10 gives it, verbatim: from the active profile for a GPIO pin, from its add-on for a Hall-effect trigger; 0x8000 none |
 | Owner instance, instances | The owning control's instance and instances (Controls group 1); 0 when there is no owner pin or it is not a control |
 | Grid X, Y | The light's cell (Grid, under page 8) |
-| Palette slot | The light's slot in the animation profile's non-button colour palette (case and player lights); opaque, not unique; 0xFF none |
+| Palette slot | The light's slot in the animation profile's non-button color palette (case and player lights); opaque, not unique; 0xFF none |
 
 An owner pin that is not on the Controls page carries no action (`NONE`,
 `RESERVED` or `ASSIGNED_TO_ADDON`). The owner action says which. Where a
@@ -1383,21 +1383,21 @@ effect is an `AnimationPressedEffects` value.
 
 | Idle or case effect | Animation |
 |---|---|
-| 0 | Static colour |
+| 0 | Static color |
 | 1-2 | Rainbow: synced, rotating |
 | 3-4 | Chase: by index, sequential |
 | 5-6 | Chase: circle clockwise, anticlockwise |
 | 7-10 | Chase: left to right, right to left, top to bottom, bottom to top |
 | 11-15 | Chase, back and forth: by index, sequential, circle, horizontal, vertical |
 | 16 | Chase: random |
-| 17-18 | Jiggle: one colour, two colours |
+| 17-18 | Jiggle: one color, two colors |
 | 19 | Rain |
 
 | Pressed effect | Animation |
 |---|---|
-| 0 | Static colour |
+| 0 | Static color |
 | 1 | Random |
-| 2-3 | Jiggle: one colour, two colours |
+| 2-3 | Jiggle: one color, two colors |
 | 4-5 | Burst, small burst |
 
 The tables list the values today, and page 3 names every one. All are
@@ -1409,7 +1409,7 @@ light. Page 3 names an action or effect it does not know.
 An action is not unique. A board can wire two buttons to one action, a second
 Up for example, and both lights carry it. Flag bit 0 on the Controls and Lights
 records marks such controls and their lights, and the Controls page numbers
-them. `STAGE` by action stages every light carrying it. To colour one light of
+them. `STAGE` by action stages every light carrying it. To color one light of
 several, stage it by pin or by ordinal.
 
 A turbo light is tied to a pin as a button light is, normally the turbo
@@ -1447,9 +1447,9 @@ Pixel formats:
 | 1 RGBW | 4 | `R, G, B, W` |
 | 2 RGB565 | 2 | 16-bit value: red bits 11-15, green bits 5-10, blue bits 0-4; each widened to 8 bits by repeating its high bits |
 
-Pixels are always sent in the order shown. A pixel format is how a colour
+Pixels are always sent in the order shown. A pixel format is how a color
 travels and is not an LED type. Every format works on every chain, and the
-board converts each pixel to its chain's colour format (Summary `+6`). The
+board converts each pixel to its chain's color format (Summary `+6`). The
 board applies no gamma correction. Pixel values drive the LEDs as its own
 animations' values do. `FILL` takes the same pixel formats.
 
@@ -1461,11 +1461,11 @@ RGBW pixels may be sent to any chain. The W byte renders only on a chain with a
 white emitter, as the Summary's flag bit 0 shows.
 
 - On such a chain an RGBW pixel renders as sent, whatever its W, with R, G and
-  B on the colour emitters and W on the white one. With the subtractive
-  conversion (W = min(R,G,B), RGB reduced by W), each colour lands on the
+  B on the color emitters and W on the white one. With the subtractive
+  conversion (W = min(R,G,B), RGB reduced by W), each color lands on the
   emitters that produce it.
 - A pixel with no W is any RGB or RGB565 pixel. The board maps its achromatic
-  colours (R=G=B) to the white emitter, as it does for the on-board animations.
+  colors (R=G=B) to the white emitter, as it does for the on-board animations.
   Few RGB565 greys widen to R=G=B, so a host sends RGBW to choose the emitters.
 
 `UNSTAGE` takes the same addressing with no pixels, `[3]` bits 4-7 zero:
@@ -1737,7 +1737,7 @@ yet seen the change, and its next frame is refused:
   them.
 - Values carried from GP2040-CE are those of the running firmware: actions,
   keyboard codes, kinds, `InputMode`, authentication methods, device types,
-  `DpadMode`, colour format, effect IDs, button layouts and their orientation,
+  `DpadMode`, color format, effect IDs, button layouts and their orientation,
   and reboot targets.
 - A host must send unused and reserved bytes and bits as zero. The board
   ignores unknown flag bits, mask bits, bits and bytes a layout marks zero, and
