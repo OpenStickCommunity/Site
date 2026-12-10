@@ -1,37 +1,54 @@
 ---
+sidebar_position: 11
 title: Buzzer Speaker
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to add a buzzer to your controller"
+description: "Add a buzzer to your GP2040-CE controller to play a tune when it starts."
 ---
 
 # Buzzer Speaker
 
-Purpose: This add-on is intended to allow you to add a buzzer to your GP2040-CE device and play sounds.
+![Buzzer Speaker add-on](../assets/images/gpc-add-ons-buzzer.png)
 
-![GP2040-CE Configurator - Add-Ons Buzzer](../assets/images/gpc-add-ons-buzzer.png)
+The Buzzer Speaker add-on plays a short tune through a small buzzer when your controller starts. It plays a different tune when it starts in [Web Config mode](../web-configurator/what-is-web-configuration.mdx), so you can tell the two apart without looking. You can also write your own start-up tune.
 
-## Web Configurator Options
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Buzzer Speaker` and turn on `Enabled`. Click `Save` at the bottom of the page.
 
-- `Use buzzer` - Turns on/off the buzzer module.
-- `Buzzer Pin` - The GPIO pin used for the buzzer.
-- `Buzzer Volume` - Audio volume of buzzer. Ranges from 0-100.
+## Settings {#web-configurator-options}
 
-## Hardware
+| Setting | What it does |
+| :------ | :----------- |
+| `Buzzer GPIO Pin` | The pin the buzzer is connected to. The add-on does nothing until this is set. |
+| `Buzzer Enable GPIO Pin` | An optional pin that turns on an amplifier, for boards with a speaker amplifier that has an enable or shutdown pin. The pin is turned on when the controller starts. Leave it at `-1` if you do not need it. |
+| `Buzzer Volume` | How loud the buzzer is, from 0 to 100. |
+| `Song Pattern (RTTTL format)` | Your own start-up tune, written as an RTTTL ringtone. Leave it blank to use the built-in tune. |
 
-### Requirements
+## Your own start-up tune
 
-- 3-3.3V Piezo speaker
+`Song Pattern (RTTTL format)` takes a ringtone written in RTTTL, the format old mobile phones used. It has a name, the default note length, octave and speed, then the notes:
 
-The speaker only needs to have pins for power (VCC) and ground (GND). If there is an I/O pin on speaker, you can jump the pins and use only the VCC connected to RP2040 GPIO pin.
+```
+Beep:d=8,o=6,b=140:c,e,g,2c7
+```
 
-### Installation
+- `d` is the default note length, `o` is the default octave and `b` is the speed in beats per minute.
+- Each note is a letter from `a` to `g`, or `p` for a pause. A number in front changes its length and a number after changes its octave.
 
-- Plug into GPIO pin on board to VCC on speaker
-- Enter GPIO pin into web config
+Here are some tunes you can copy and paste into `Song Pattern (RTTTL format)`:
 
-## Miscellaneous Notes
+| Tune | Song Pattern |
+| :--- | :----------- |
+| Stage Clear (an original tune made for this page) | `StageClear:d=8,o=5,b=150:g,c6,e6,g6,4c7,16p,16a#6,16a#6,16a#6,2c7` |
+| Twinkle Twinkle Little Star | `Twinkle:d=4,o=5,b=140:c,c,g,g,a,a,2g,f,f,e,e,d,d,2c` |
+| Korobeiniki (the Tetris tune) | `Korobeiniki:d=4,o=5,b=150:e6,8b,8c6,d6,8c6,8b,a,8a,8c6,e6,8d6,8c6,b.,8c6,d6,e6,c6,a,2a` |
 
-None
+The tune can be up to 254 characters. If your tune cannot be played, the built-in tune plays instead. Your own tune only replaces the normal start-up tune. Web Config mode always plays its own tune.
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+A small piezo buzzer or speaker that runs on 3.3V. Wire its positive (+) leg to the buzzer pin and its negative (-) leg to ground. Some buzzer modules also have an I/O pin. If yours does, connect it to the buzzer pin as well.

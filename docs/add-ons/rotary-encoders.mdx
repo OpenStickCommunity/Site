@@ -1,37 +1,55 @@
 ---
+sidebar_position: 21
 title: Rotary Encoders
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to allow for the use of rotary encoders."
+description: "Use up to two rotary encoders on your GP2040-CE controller as sticks, triggers, D-pad or volume control."
 ---
 
 # Rotary Encoders
 
-:::warning Beta
+![Rotary Encoders add-on with Encoder 1 turned on](../assets/images/gpc-add-ons-rotary-encoders.png)
 
-Please note that rotary encoders are currently in beta.
+The Rotary Encoders add-on lets you use up to two rotary encoders, the knobs that click as they turn and spin all the way round. Each one can move an analog stick or trigger, press the D-pad or change the volume. They are handy for spinner and knob controls, such as in racing, rhythm and paddle games.
+
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Rotary Encoders` and turn on `Enabled`. Then turn on `Enabled` under `Encoder 1`, `Encoder 2` or both. Click `Save` at the bottom of the page.
+
+## Settings {#web-configurator-options}
+
+`Encoder 1` and `Encoder 2` have the same settings.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Enabled` | Turns this encoder on or off. |
+| `Pin A/CLK` | The pin for the encoder's `A` or `CLK` leg. |
+| `Pin B/DT` | The pin for the encoder's `B` or `DT` leg. |
+| `Pulses/Revolution (PPR)` | How many pulses the encoder sends in one full turn, from 10 to 800. Check your encoder's details for this number. |
+| `Multiplier` | How far the output moves for each pulse, from `0.25` to `64`. Higher numbers move further for the same turn. The default is `1`. |
+| `Reset After (ms)` | How long after you stop turning before the output goes back to the middle, from 0 to 500 ms. `0` keeps it where you left it. |
+| `Control Mode` | What the encoder controls. See the table below. |
+| `Allow Wrap-Around` | When the output reaches one end, it carries on from the other end instead of stopping. |
+
+| Control Mode | What turning the encoder does |
+| :----------- | :---------------------------- |
+| `None` | Nothing. |
+| `Left Analog X`, `Left Analog Y` | Moves the left stick left and right, or up and down. |
+| `Right Analog X`, `Right Analog Y` | Moves the right stick left and right, or up and down. |
+| `Left Trigger`, `Right Trigger` | Presses the left or right analog trigger further. |
+| `D-Pad Left/Right` | Presses `Left` or `Right` on the D-pad, depending on which way you turn. |
+| `D-Pad Up/Down` | Presses `Up` or `Down` on the D-pad, depending on which way you turn. |
+| `Volume (Keyboard Only)` | Turns the volume of your computer up or down, like the volume keys on a keyboard. Works in the input modes that can send keyboard keys: `Keyboard`, `XInput`, `Generic HID` and `SInput`. |
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+A rotary encoder with `A` and `B` (or `CLK` and `DT`) legs. Wire `A` and `B` to two free GPIO pins and the encoder's common (`C` or `GND`) leg to ground. Some encoder modules also have a `+` pin. Connect it to 3.3V, not 5V.
+
+:::tip Use two pins next to each other
+
+If you can, wire `A` and `B` to two pins next to each other, such as GP2 and GP3. The firmware can then read the encoder in the background, which keeps up better with fast spins.
 
 :::
-
-Purpose: Rotary encoders allow for continuous or limited min-max pulses on specified pins.
-
-![GP2040-CE Configuration - Add-Ons Rotary Encoders](../assets/images/gpc-add-ons-rotary-encoders.png)
-
-## Web Configurator Options
-
-- `Enabled` - Enables or disables `Encoder 1` or `Encoder 2`.
-- `Pin A/CLK` - The `Clock` pin for the encoder.
-- `Pin B/DT` - The `Data` pin for the encoder`.
-- `Pulses/Revolutions (PPR)` - The number of pulses/revolutions on your encoder.
-- `Multiplier` - Use this multiplier to fine tune your encoder performance in GP2040-CE.
-- `Reset After (ms)` - The number of milliseconds to wait before resetting the value to `0` / `center`.
-- `Control Mode` - Choose how this encoder will function.
-- `Allow Wrap-Around` - Allows the encoder to reach an axis max and wrap-around to the axis minimum.
-
-- 
-
-## Hardware
-
-At this time we do not have recommended modules.  This is a newly introduced feature.

@@ -159,6 +159,11 @@ html[data-theme='dark'] .navbar-sidebar .navbar-github-link:after {
 .docs-doc-id-hotkeys .markdown table td:first-child,
 .docs-doc-id-socd-cleaning .markdown table td:first-child,
 .docs-doc-id-direction-modes .markdown table td:first-child,
+.docs-doc-id-add-ons\/drv8833-rumble .markdown table td:first-child,
+.docs-doc-id-add-ons\/focus-mode .markdown table td:first-child,
+.docs-doc-id-add-ons\/hall-effect-trigger .markdown table td:first-child,
+.docs-doc-id-add-ons\/tilt-input .markdown table td:first-child,
+.docs-doc-id-web-configurator\/led-configuration .markdown table td:first-child,
 .docs-doc-id-faq\/faq-console-compatibility .markdown table td:first-child { white-space: nowrap; }
 
 /* All tables: no striped rows, only the header row is shaded. */

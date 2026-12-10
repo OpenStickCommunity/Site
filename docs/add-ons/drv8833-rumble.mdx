@@ -1,27 +1,50 @@
 ---
-title: DRV8833 Rumble Configuration
+sidebar_position: 23
+title: DRV8833 Rumble
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to use the DRV8833 Rumble in Xinput mode"
+description: "Add rumble motors to your GP2040-CE controller with a DRV8833 motor driver."
 ---
 
 # DRV8833 Rumble
 
-Purpose: This add-on is allows you to use DRV8833 Rumble in Xinput mode.
+![DRV8833 Rumble Configuration add-on](../assets/images/gpc-add-ons-drv8833-rumble.png)
 
-![GP2040-CE Configurator - Add-Ons DRV8833 Rumble](../assets/images/gpc-add-ons-drv8833-rumble.png)
+The DRV8833 Rumble add-on adds rumble to your controller. Games send rumble to your controller as normal and the add-on drives one or two small motors through a DRV8833 motor driver board.
 
-## Web Configurator Options
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `DRV8833 Rumble Configuration` and turn on `Enabled`. Click `Save` at the bottom of the page.
 
-- `Left Motor GPIO Pin` - The GPIO pin that the left motor `AIN1` is connected to on the DRV8833.
-- `Right Motor GPIO Pin` - The GPIO pin that the left motor `AIN2` is connected to on the DRV8833.
-- `Motor Sleep GPIO Pin` - The GPIO pin that `SLP` is connected to on the DRV8833.
-- `PWM Frequency` - The frequency for the motors (best to start at 10,000 and adjust from there).
-- `Minimum Duty Cycle` - The bottom range as a percentage for the 0-255 rumble value.
-- `Maximum Duty Cycle` - The top range as a percentage for the 0-255 rumble value.
+## Settings {#web-configurator-options}
 
-### Requirements
+| Setting | What it does |
+| :------ | :----------- |
+| `Left Motor GPIO Pin` | The pin connected to the DRV8833 input for the left motor, such as `AIN1`. |
+| `Right Motor GPIO Pin` | The pin connected to the DRV8833 input for the right motor, such as `BIN1`. |
+| `Motor Sleep GPIO Pin` | An optional pin connected to `SLP` on the DRV8833. The driver sleeps while no motor is running, which saves power. Leave it at `-1` if you do not use it. |
+| `PWM Frequency` | How fast the motor signal switches, from 1 to 50000 Hz. The default is 10000. Change it if your motors whine or feel weak. |
+| `Minimum Duty Cycle` | The lowest motor power used for gentle rumble, from 0 to 100%. Raise it if light rumble is too weak to spin the motors. |
+| `Maximum Duty Cycle` | The highest motor power used for full rumble, from 0 to 100%. Lower it if your motors are too strong or get hot. |
 
-This add-on requires an DRV8833 motor driver or breakout and either one or two rumble motors.
+The add-on only starts once both motor pins are set.
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+- A DRV8833 motor driver board.
+- One or two small rumble motors, such as the ones from an old controller.
+To wire it up:
+
+1. Connect `Left Motor GPIO Pin` to `AIN1` and `Right Motor GPIO Pin` to `BIN1`. Connect `AIN2` and `BIN2` to ground.
+2. Connect the left motor to `AOUT1` and `AOUT2`, and the right motor to `BOUT1` and `BOUT2`.
+3. Power the DRV8833 `VM` pin from 5V, such as your board's `VBUS` pin, and connect its ground to your board's ground.
+4. If you use `Motor Sleep GPIO Pin`, connect it to `SLP`.
+
+:::note Input modes with rumble
+
+Rumble only works in input modes where the game can send rumble to your controller: `XInput`, `PS3`, `PS4`, `SInput` and `Original Xbox`.
+
+:::

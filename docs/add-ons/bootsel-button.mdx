@@ -1,38 +1,52 @@
 ---
-title: BOOTSEL Button Configuration
+sidebar_position: 1
+title: BOOTSEL Button
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to use the BOOTSEL button as an additional button input"
+description: "Use the BOOTSEL button on your board as an extra button in GP2040-CE."
 ---
 
-# BOOTSEL Button Configuration
+# BOOTSEL Button
 
-Purpose: This add-on is meant to allow for the use of a BOOTSEL button to be used as an additional button input.
+![BOOTSEL Button Configuration add-on](../assets/images/gpc-add-ons-bootsel-button.png)
 
-![GP2040-CE Configurator - Add-Ons BOOTSEL Button Configuration](../assets/images/gpc-add-ons-bootsel-button.png)
+:::danger For testing and development only
 
-## Web Configurator Options
+This add-on is meant for testing and development work. We highly recommend not using it for normal play.
 
-- `BOOTSEL Button` - Choose an input to be mapped to the BOOTSEL button.
+Reading the `BOOTSEL` button pauses the board's flash memory every time it is checked, which can affect how your controller runs. For a button you play with, wire a real button to a free GPIO pin instead.
 
-## Hardware
+:::
 
-### Requirements
+The BOOTSEL Button add-on turns the `BOOTSEL` button on your board into an extra button. Press it and your controller sends the button you choose, such as `A1` or `S2`.
 
-This add-on can only be used on devices that have a BOOTSEL button.
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `BOOTSEL Button Configuration` and turn on `Enabled`. Click `Save` at the bottom of the page.
 
-### Installation
+## Settings {#web-configurator-options}
 
-There are no installation instructions for this add-on.
+| Setting | What it does |
+| :------ | :----------- |
+| `BOOTSEL Button` | The button the `BOOTSEL` button presses. You can pick any button or direction, such as `B1`, `S2`, `A1`, `Up` or `E1`. The add-on does nothing while this is `None`. |
 
-## Miscellaneous Notes
+## What you need {#hardware}
 
-The OLED might become unresponsive if this button is set. You can unset it to restore OLED functionality.
+<a id="requirements"></a>
+<a id="installation"></a>
 
-:::warning
+A board with a `BOOTSEL` button, such as the Raspberry Pi Pico or Pico 2. There is nothing to wire.
 
-The `BOOTSEL Button Configuration` should only be used by experienced users.
+## Notes {#miscellaneous-notes}
+
+:::caution Displays
+
+Reading the `BOOTSEL` button briefly pauses the board's flash memory. With a display connected, this can make the display stop responding. If that happens, set `BOOTSEL Button` back to `None`.
+
+:::
+
+:::note Installing firmware
+
+The `BOOTSEL` button still works as normal when you plug your controller in. Hold it while plugging in to put the board into [BOOTSEL mode](../installation.mdx#getting-into-bootsel-mode) for installing firmware.
 
 :::

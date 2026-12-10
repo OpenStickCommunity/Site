@@ -154,6 +154,15 @@ const config = {
             from: ["/add-ons/socd-selection-slider"],
           },
           {
+            // Web Configuration links its section titles to these slugs
+            to: "/add-ons/hall-effect-trigger",
+            from: ["/add-ons/he-trigger"],
+          },
+          {
+            to: "/add-ons/keyboard-mouse-host",
+            from: ["/add-ons/keyboard-host"],
+          },
+          {
             // Input history moved to Display Configuration in v0.8.0
             to: "/web-configurator/display-configuration#input-history-layout",
             from: ["/add-ons/input-history"],
@@ -185,8 +194,11 @@ const config = {
             from: ["/web-configurator/menu-pages/led-configuration"],
           },
           {
-            to: "/web-configurator/custom-led-theme",
-            from: ["/web-configurator/menu-pages/custom-led-theme"],
+            to: "/web-configurator/led-configuration",
+            from: [
+              "/web-configurator/menu-pages/custom-led-theme",
+              "/web-configurator/custom-led-theme",
+            ],
           },
           {
             to: "/web-configurator/display-configuration",

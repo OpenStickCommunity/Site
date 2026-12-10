@@ -1,0 +1,49 @@
+---
+sidebar_position: 26
+title: Absolute Analog
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Move an analog stick to an exact position while you hold a button or hotkey on your GP2040-CE controller."
+---
+
+# Absolute Analog
+
+![Absolute Analog add-on with three positions set up](../assets/images/gpc-add-ons-absolute-analog.png)
+
+The Absolute Analog add-on moves an analog stick to an exact position while you hold a button. You can set up to 9 positions, each on the left or right stick. It is handy for a stick position you need often but is hard to hold by hand, such as the stick pushed only halfway for a slow walk.
+
+To turn it on:
+
+1. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Absolute Analog` and turn on `Enabled`.
+2. Turn on `Enabled` for each position you want and set it up. Click `Save` at the bottom of the page.
+3. Choose what holds each position. Either set a pin to `Absolute Analog 1` to `Absolute Analog 9` in [GPIO Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx#actions), or set a [hotkey](../hotkeys.mdx#absolute-analog) to the same action.
+
+## Settings {#web-configurator-options}
+
+![Absolute Analog 1 set to the left stick pushed halfway up](../assets/images/gpc-add-ons-absolute-analog-entry.png)
+
+`Absolute Analog 1` to `Absolute Analog 9` have the same settings.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Enabled` | Turns this position on or off. |
+| `Stick` | Which stick it moves: `Left Stick` or `Right Stick`. |
+| `X (-255 left / +255 right)` | How far left or right, from -255 (all the way left) to 255 (all the way right). 0 is the middle. |
+| `Y (-255 up / +255 down)` | How far up or down, from -255 (all the way up) to 255 (all the way down). 0 is the middle. |
+
+You can also drag the dot in the circle to set X and Y. The dot stays inside the circle as you drag.
+
+Each position always sets both X and Y. For example, a position of X 255 and Y 0 holds the stick fully right and centred up and down, even if you are pushing the stick up at the same time.
+
+| Example | Stick | X | Y |
+| :------ | :---- | -: | -: |
+| Slow walk forward | `Left Stick` | 0 | -128 |
+| Full right | `Left Stick` | 255 | 0 |
+| Camera down-left | `Right Stick` | -180 | 180 |
+
+## Notes {#miscellaneous-notes}
+
+- If you hold more than one position for the same stick, the one with the highest number wins. A hotkey wins over a pin.
+- A position only works while both the add-on and that position are turned on.

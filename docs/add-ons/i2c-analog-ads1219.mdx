@@ -1,68 +1,52 @@
 ---
+sidebar_position: 7
 title: I2C Analog ADS1219
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to use an ADS1219 ADC for Left and Right analog joysticks on your controller"
+description: "Add left and right analog sticks to your GP2040-CE controller with an ADS1219 I2C analog converter."
 ---
-
-import I2CTable from "../snippets/_i2c-block-table.mdx";
 
 # I2C Analog ADS1219
 
-Purpose: This add-on is intended to allow you to add Left and Right analog joystick functionality using the ADS1219 24-bit, analog-to-digital
-converter (ADC).
+![I2C Analog ADS1219 add-on](../assets/images/gpc-add-ons-ads1219.png)
 
-![GP2040-CE Configurator - Add-Ons ADS1219](../assets/images/gpc-add-ons-ads1219.png)
+The I2C Analog ADS1219 add-on reads two analog sticks through an ADS1219, a 24-bit analog-to-digital converter on the I2C connection. Its four inputs are fixed to the X and Y of a left and a right stick.
 
-## Web Configurator Options
+To turn it on:
 
-:::info GPIO Pin Assignment
+1. Turn on I2C and set its pins in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#i2c).
+2. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `I2C Analog ADS1219` and turn on `Enabled`.
+3. Click `Save` at the bottom of the page.
 
-The SDA and SCL pins for I2C and speed are now configured in [`Configuration > Peripheral Mapping - I2C`](../web-configurator/03-peripheral-mapping.mdx#i2c).
+![I2C0 turned on in Peripheral Mapping with SDA on GP0 and SCL on GP1](../assets/images/gpc-peripheral-mapping-i2c.png)
 
-:::
+## Settings {#web-configurator-options}
 
-- `I2C Analog ADS1219 Block` - The block of I2C to use (i2c0 or i2c1).
-- `I2C Analog ADS1219 Address` - Sets the address for the I2C Analog ADS1219 based on the pins used for SDA and SCL according to the table below.
+There are no other settings. The add-on is either on or off.
 
-| A0  | A1  | I2C Address |
-| :-: | --- | :---------: |
-| SDA | SCL |   1001110   |
-| SCL | SDA |   1001011   |
+Your controller finds the ADS1219 by itself, at any I2C address it can be set to.
 
-## Hardware
+## What you need {#hardware}
 
-### Requirements
+<a id="requirements"></a>
+<a id="installation"></a>
 
-This add-on requires an ADS1219 analog-to-digital converter (ADC) to function properly.
+An ADS1219 and one or two analog sticks.
 
-### Installation
+| ADS1219 pin | Connect to |
+| :---------- | :--------- |
+| `SDA` | The `SDA` pin from Peripheral Mapping |
+| `SCL` | The `SCL` pin from Peripheral Mapping |
+| `AIN0` | Left stick X axis |
+| `AIN1` | Left stick Y axis |
+| `AIN2` | Right stick X axis |
+| `AIN3` | Right stick Y axis |
+| `A0`, `A1` | Set the I2C address. Any wiring the ADS1219 allows works. |
 
-Connect the pins on the ADS1219 according to the table below
+This only covers the wiring to your board. The ADS1219 also needs power, a reference voltage and the other parts shown in the [ADS1219 datasheet](https://www.ti.com/lit/ds/symlink/ads1219.pdf).
 
-| ADS1219 Pin | Function                     |
-| :---------: | ---------------------------- |
-|     A0      | SDA or SCL                   |
-|     A1      | SDA or SCL                   |
-|    AIN0     | Left analog joystick X-Axis  |
-|    AIN1     | Left analog joystick Y-Axis  |
-|    AIN2     | Right analog joystick X-Axis |
-|    AIN3     | Right analog joystick Y-Axis |
+## Notes {#miscellaneous-notes}
 
-<br />
-
-:::info A0/A1 GPIO Assignment
-
-These pins will need to be wired to the appropriate SDA/SCL pins on the RP2040 and set the correct I2C block in Web Configurator.
-
-See [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#i2c) for more information on setting up I2C.
-
-:::
-
-## Miscellaneous Notes
-
-These installation instructions do not cover the additional circuitry required for the use of the ADS1219 ADC, only the wiring to the RP2040.
-
-[ADS1219 Product Sheet](https://www.ti.com/lit/ds/symlink/ads1219.pdf)
+- While this add-on is on, it sets both analog sticks all the time. Do not use the [Analog](./analog.mdx) add-on or another analog add-on for the same sticks at the same time.

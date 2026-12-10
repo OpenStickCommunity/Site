@@ -1,35 +1,63 @@
 ---
+sidebar_position: 20
 title: Gamepad USB Host
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to allow gamepads to be used inline with GP2040-CE"
+description: "Plug another controller into your GP2040-CE controller's USB host port and play with it on any system GP2040-CE supports."
 ---
 
-# Gamepad USB Host Configuration
+# Gamepad USB Host
 
-Purpose: This add-on is intended to allow gamepads to be used inline with GP2040-CE. As example of this would be plugging a supported USB controller into an available USB host port and then playing on the USB controller. This can be used to convert a supported controller to work on a system it was not intended to work on.
-![GP2040-CE Configurator - Gamepad USB Host](../assets/images/gpc-add-ons-keyboard-gamepad-usb-host.png)
+![Gamepad USB Host add-on](../assets/images/gpc-add-ons-gamepad-usb-host.png)
 
-## Web Configurator Options
+The Gamepad USB Host add-on lets you plug another controller into your controller's [USB host port](../controller-build/usb-host.mdx). Your controller reads it and sends its presses in whichever [input mode](../web-configurator/01-settings.mdx#input-mode-settings) you use. You can use it to play with a supported controller on a system it was not made for, such as a PS4 controller on a Nintendo Switch.
 
-Currently you can only enable or disable the addon.  
+To turn it on:
 
-Please note that currently you must choose between `Keyboard/Mouse host` or `Gamepad USB host`.
+1. Set up the USB host port in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#usb-host). Until then, this section shows `USB host not enabled!`.
+2. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Gamepad USB Host Addon` and turn on `Enabled`.
+3. Click `Save` at the bottom of the page.
 
-## Hardware
+## Settings {#web-configurator-options}
 
-You will require one of the following gamepads for this addon to work:
-- Sony Dualshock 4 controller
-- Google Stadia controller
-- Ultrastick 360 (pre-2015)
-- Ultrastick 360
+There are no other settings. The add-on is either on or off.
 
-### Requirements
+## Supported controllers
 
-:::note
+| Controller | Notes |
+| :--------- | :---- |
+| Sony DualShock 4 | Both models, CUH-ZCT1x and CUH-ZCT2x. |
+| Sony DualSense | |
+| PS4 arcade sticks and pads | Qanba Crystal, Dragon, Drone, Obsidian and Obsidian 2, Nacon Daija in PS4 mode, Hori Fighting Commander and Fighting Commander OCTA for PS4, some other Hori PS4 controllers and Razer Panthera and Panthera Evo in PS4 mode. |
+| Nintendo Switch Pro Controller | |
+| Xbox 360 Controller | Wired. |
+| 8BitDo Ultimate Wireless and Ultimate 2 Wireless | With the 2.4G receiver, in XInput mode. |
+| Google Stadia Controller | Wired. |
+| Logitech Driving Force wheels | Driving Force and Driving Force GT. |
+| Ultimarc UltraStik 360 | |
 
-Please note that more controller support may come in the future.  We are not currently taking requests for additional controllers to be added.
+:::info More controllers
+
+We encourage [pull requests](../development/contribution-guide.mdx) that add support for more controllers.
 
 :::
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+- A USB host port on your controller. See [Adding a USB Host Port](../controller-build/usb-host.mdx).
+- One of the supported controllers above, plugged in with a cable.
+
+## Notes {#miscellaneous-notes}
+
+:::caution
+
+Gamepad USB Host and [Keyboard/Mouse Host](./keyboard-mouse-host.mdx) cannot be used at the same time. Turn on one or the other.
+
+:::
+
+The plugged-in controller's buttons are added to your own controller's buttons, so you can use both at once.

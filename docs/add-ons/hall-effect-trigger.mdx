@@ -1,67 +1,136 @@
 ---
-title: Hall-Effect Trigger
+sidebar_position: 25
+title: Hall Effect Trigger
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to use hall-effect trigger buttons with GP2040-CE"
+description: "Use Hall effect buttons with GP2040-CE, with your own actuation point and Rapid Trigger."
 ---
 
-# Hall-Effect Trigger
+# Hall Effect Trigger
 
-Purpose: This add-on is intended for the use of hall-effect buttons either on their own or through the use of a multiplexer breakout board.
+![Hall-Effect Trigger add-on](../assets/images/gpc-add-ons-hall-effect-trigger.png)
 
-![GP2040-CE Configurator - Add-Ons Analog](../assets/images/gpc-add-ons-hall-effect-trigger.png)
+The Hall Effect Trigger add-on lets you use Hall effect buttons. Instead of a contact that clicks on, these read how far a magnet has moved, so you choose exactly how deep a press has to go before it counts. With Rapid Trigger, a button can also let go and press again as soon as you change direction.
 
-## Web Configurator Options
+The switches are read through the analog (ADC) pins, either one switch per pin or many switches through a multiplexer board.
 
-- `Channels Per Multiplexer` - The number of channels on your multiplexer or multiplexers.  Please note that if you are using multiple they must all be the same.  If using no multiplexers and connecting direction select `Direct (No Mux)`
-- `Select Pin 0` - The GPIO pin used for the select pin on your multiplexer or multiplexers.
-- `Select Pin 1` - The GPIO pin used for the select pin on your multiplexer or multiplexers.
-- `Select Pin 2` - The GPIO pin used for the select pin on your multiplexer or multiplexers.
-- `Select Pin 3` - The GPIO pin used for the select pin on your multiplexer or multiplexers.
-- `ADC Pin 0` - The ADC GPIO pin used for the first multiplexer or individual hall-effect switch.
-- `ADC Pin 1` - The ADC GPIO pin used for the second multiplexer or individual hall-effect switch.
-- `ADC Pin 2` - The ADC GPIO pin used for the third multiplexer or individual hall-effect switch.
-- `ADC Pin 3` - The ADC GPIO pin used for the fourth multiplexer or individual hall-effect switch.
-- `Analog Smoothing` - Enabled analog smoothing which may be useful if you are getting noisy readings.
-- `Smoothing Factor` - An EMA value between 1 and 99.  A value of 1 is the most smoothing and a value of 99 is the least smoothing.
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Hall-Effect Trigger` and turn on `Enabled`. Set up your pins, then [calibrate](#calibrating) your switches. Click `Save Trigger Values` to save the switch settings and `Save` at the bottom of the page to save the rest.
 
-## Calibrating
+## Settings {#web-configurator-options}
 
-![GP2040-CE Configurator - Add-Ons Analog](../assets/images/gpc-add-ons-hall-effect-trigger-calibrate.png)
+![Hall-Effect Trigger settings for three 8-channel multiplexers on ADC pins 26 to 28](../assets/images/gpc-add-ons-hall-effect-trigger-settings.png)
 
-### How to calibrate hall-effect switches
+| Setting | What it does |
+| :------ | :----------- |
+| `Switch Travel Conversion (mm)` | How far your switches travel, such as `4.0`. When set, depths are shown in millimetres instead of raw readings. Check your switch's details for this number. |
+| `Channels Per Multiplexer` | `Direct (No Mux)` for one switch on each ADC pin, or `4-Channels`, `8-Channels` or `16-Channels` to match your multiplexer. If you use more than one multiplexer, they must all be the same size. |
+| `Enable Separate Select Pins` | Gives each multiplexer its own select pins. Leave it off if all your multiplexers share the same select pins. |
+| `Select Pin 0` to `Select Pin 3` | The pins wired to the multiplexer's select pins (`S0`, `S1` and so on). A 4-channel multiplexer uses 2 select pins, 8 channels use 3 and 16 channels use 4. |
+| `ADC Pin 0` to `ADC Pin 3` | The ADC pin for each multiplexer, or for each switch in `Direct (No Mux)`. Boards with more analog pins, such as RP2350B boards, show up to `ADC Pin 7`. |
+| `Analog Smoothing` | Smooths out noisy readings. |
+| `Smoothing Strength` | How much smoothing to use, from 1 to 99. 1 is the most smoothing and 99 is the least. Only shown when `Analog Smoothing` is on. |
 
-All connected hall-effect switches will need to be calibrated either individually or all at once.  In most cases it is recommended to calibrate all hall-effect buttons at the same time unless you are using different types of hall-effect switches.
+### Hall-Effect Action Assignment {#action-assignment}
 
-1 - Press the `Calibrate All` button or press the magnet button for any one individual multiplexer channel.
-2 - With the button not pressed wait for the `Idle Voltage Reading` to settle.
-3 - Press the `Calibrate Idle` button
-4 - Full press the hall-effect switch.  While still holding the switch fully pressed press the `Calibrate Pressed` button.
+Each multiplexer channel is listed with a box for the button or action it presses. The magnet button next to each channel opens its [calibration](#calibrating). Channels set to `None` are turned off.
 
-![GP2040-CE Configurator - Add-Ons Analog](../assets/images/gpc-add-ons-hall-effect-trigger-calibrate-advanced.png)
+## Calibrating {#calibrating}
 
-Advanced calibration can also be done manually by pressing the `Manual Adjustments` button.
+![The Calibrate All and Quick Calibrate buttons above the first multiplexer, with a magnet button next to each channel](../assets/images/gpc-add-ons-hall-effect-trigger-calibration.png)
 
-Inside advanced calibration the following options are available:
-- `Idle Voltage` - The voltage of the switch at idle.
-- `Activation Voltage` - The voltage of the switch at the activation point you would like to set.
-- `Pressed Voltage` - The voltage of the switch at the maximum pressed value.
-- `Flip Polarity` - Not yet supported.
+Each switch needs to be calibrated so your controller knows where its travel starts and ends. There are three ways to do it.
 
-The `Activation Point Reading` section will give you a live view of your hall-effect switch as you press it.
+<a id="how-to-calibrate-hall-effect-switches"></a>
 
-If you are in the `Calibrate All` section you will see an `Overwrite All Triggers` button that will allow you to overwrite all previously saved settings.
+| Way | Best for |
+| :-- | :------- |
+| `Quick Calibrate ⚡` | Calibrating every switch at once in a few seconds. |
+| `Calibrate All 🧲` | Stepping through every switch, one at a time. |
+| The magnet button next to a channel | Calibrating one switch, or setting its actuation point and Rapid Trigger. |
 
-## Hall-Effect Voltage Table
+When you are done, click `Save Trigger Values`.
 
-![GP2040-CE Configurator - Add-Ons Analog](../assets/images/gpc-add-ons-hall-effect-trigger-voltage-table.png)
+:::caution Save Trigger Values
 
-The hall-effect voltage table will give you a summary of all current settings for your hall-effect switches.
+Click `Save Trigger Values` before you leave the page or restart your controller. If you don't, your calibration and switch settings are lost.
 
-:::note
+:::
 
-Please ensure you click on the `Save Trigger Values` before navigating to another page in web-config or rebooting to controller mode or your changes will not be saved.
+### Quick Calibrate
+
+![Quick Calibration with all four switches done](../assets/images/gpc-add-ons-hall-effect-trigger-quick-calibrate.png)
+
+1. With every button let go, click `Quick Calibrate ⚡`.
+2. Press each button all the way down and let it go. Its box turns green once its full travel is recorded.
+3. Click `Finish`, then `Save Trigger Values`.
+
+Only the green switches are changed. Each actuation point stays at the same share of the travel as before.
+
+### Calibrating one switch
+
+![Calibrating the idle reading of one switch](../assets/images/gpc-add-ons-hall-effect-trigger-calibrate.png)
+
+1. Click the magnet button next to a channel, or `Calibrate All 🧲` to step through all of them.
+2. Leave the button alone until the reading settles, then click `Calibrate Idle`.
+3. Hold the button all the way down and click `Calibrate Pressed`.
+4. Set the actuation point. Press the button to check that it turns on where you want, then click `Finish Calibration`.
+
+### Manual adjustments {#manual-adjustments}
+
+![Manual adjustments with Rapid Trigger turned on](../assets/images/gpc-add-ons-hall-effect-trigger-calibrate-advanced.png)
+
+Click `Manual Adjustments` to type the values in yourself and to set up Rapid Trigger. The bar at the bottom shows the switch live as you press it.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Idle Voltage` | The reading with the button let go. |
+| `Pressed Voltage` | The reading with the button pressed all the way. |
+| `Actuation Point` | How deep the button has to go before it turns on. |
+| `Flip Polarity` | For switches whose reading goes down as you press, such as with the magnet the other way round. This is usually set for you during calibration. |
+| `Hysteresis` | A small gap around the actuation point that stops the button flickering on and off. It is also the smallest Rapid Trigger sensitivity, so set it a little above your switch's noise. |
+| `Enable Rapid Trigger` | Turns on [Rapid Trigger](#rapid-trigger) for this switch. |
+| `Overwrite All Triggers` | Copies these settings to every switch. Click `Confirm Overwrite All Triggers` to go ahead. |
+
+### Rapid Trigger
+
+![Rapid Trigger turned on with a sensitivity of 0.12 mm](../assets/images/gpc-add-ons-hall-effect-trigger-rapid-trigger.png)
+
+Normally a button turns on when it passes the actuation point and off when it comes back above it. With Rapid Trigger, the button turns off as soon as it starts to rise and on again as soon as it starts to go down, wherever it is. This lets you press again quickly without letting the button all the way up.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Rapid Trigger Sensitivity` | How far the button has to move up to let go, or down to press again. Lower is more sensitive. |
+| `Separate Up/Downstroke Sensitivity` | Use different distances for letting go and pressing again. |
+| `Downstroke Sensitivity` | How far the button has to move down to press again. Only shown with `Separate Up/Downstroke Sensitivity` on. |
+| `Upstroke Sensitivity` | How far the button has to move up to let go. Only shown with `Separate Up/Downstroke Sensitivity` on. |
+| `Continuous Rapid Trigger` | Keeps Rapid Trigger working above the actuation point until the button is fully let go. Without it, Rapid Trigger only works below the actuation point. |
+
+## Hall-Effect Voltage Table {#hall-effect-voltage-table}
+
+![Hall-Effect Voltage Table for one multiplexer](../assets/images/gpc-add-ons-hall-effect-trigger-voltage-table.png)
+
+Click `Show Voltage Table ⚡` to see the settings for every switch at a glance. Channels set to `None` show `(Disabled)`. Turn on `Edit Table` to change values straight in the table. Changes you have not saved are counted at the top and `Discard Unsaved Changes` puts them back.
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+- Hall effect switches with an analog sensor for each one, made to run on 3.3V.
+- For more switches than you have ADC pins, one or more analog multiplexers with 4, 8 or 16 channels.
+
+| Multiplexer | Your controller |
+| :---------- | :-------------- |
+| `S0` to `S3` | `Select Pin 0` to `Select Pin 3` |
+| `SIG` or `COM` | An `ADC Pin` |
+| `VCC` | 3.3V |
+| `GND` and `EN` | Ground |
+| `C0` to `C15` | The sensor output of each switch |
+
+:::caution
+
+The ADC pins can only take up to 3.3V. Power your sensors and multiplexers from 3.3V.
 
 :::

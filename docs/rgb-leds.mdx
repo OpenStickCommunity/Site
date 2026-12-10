@@ -13,7 +13,7 @@ import InputLabelSelector, {
 
 # RGB LEDs
 
-GP2040-CE can light your buttons and case with addressable RGB LEDs, such as WS2812B LEDs. You choose how they look with LED profiles, and change profile, brightness and speed with hotkeys.
+GP2040-CE lets you connect RGB LEDs to your buttons, your case, your player LEDs and even your turbo LED. We support addressable RGB LEDs such as the WS2812B. With LED profiles and layouts you can choose how your LEDs look, how they react when you press a button and which animations they play. Hotkeys let you change the brightness, the animation speed and the LED profile, which switches the colors and animations.
 
 Select the button labels to be displayed on this page:
 
@@ -21,9 +21,11 @@ Select the button labels to be displayed on this page:
 
 ## Setting up
 
-RGB LEDs are set up in [LED Configuration](./web-configurator/05-led-configuration.mdx). There you set the data pin, the LED format and the maximum brightness, then lay out which LED belongs to which button. To wire them, see [Wiring Your Controller](./controller-build/wiring.mdx#rgb-leds).
+If you bought your controller, your LEDs should already be set up by its maker. You can still change the colors, animations and brightness in [LED Configuration](./web-configurator/05-led-configuration.mdx).
 
-If you bought your controller, this is usually set up for you already.
+If you want to build your own LED layout from scratch, see [Set Up RGB LEDs From Scratch](./web-configurator/led-setup-from-scratch.mdx).
+
+If you make or sell controllers and want to build your LED layout into your own board config, see [LED Layouts in Board Configs](./web-configurator/led-board-config.mdx).
 
 Each light can be one of these types:
 
@@ -31,55 +33,75 @@ Each light can be one of these types:
 | :--------- | :----------------------------------------------------------------------------- |
 | Button     | A lit button. It lights up when you press the button on its GPIO pin.          |
 | Case       | A light on the case, such as an underglow strip. It is not tied to a button.   |
-| Turbo      | Shows when turbo is on.                                                        |
 | Player     | Shows your player number, for example in XInput mode.                          |
+| Turbo      | Shows when turbo is on.                                                        |
+
+:::note Hall Effect buttons
 
 A button light can also follow a Hall Effect sensor instead of a GPIO pin, for Hall Effect buttons.
 
+:::
+
 ## LED profiles
 
-An LED profile is a complete look for your LEDs. There are 4 LED profiles, and each one has its own:
+An LED profile is a complete look for your LEDs. There are 4 LED profiles and each one has its own:
 
 - **Idle animation:** what the buttons do when you are not pressing them.
 - **Pressed animation:** what a button does when you press it.
 - **Case animation:** what the case lights do.
-- **Colours:** an idle colour and a pressed colour for each button, a colour for each case light, and special colours used by some animations.
+- **Colors:** an idle color and a pressed color for each button, a color for each case light and special colors used by some animations.
 - **Speeds:** a speed from 1 to 10 for each of the three animations.
-- **Fade and hold times:** how long a pressed button stays lit, and how long it takes to fade back.
+- **Fade and hold times:** how long a pressed button stays lit and how long it takes to fade back.
 
 You can turn off a profile you do not use, so the hotkeys skip it. After the last profile, the hotkeys go to `LED Profile OFF`, which turns all the LEDs off.
 
+Here are some ideas for how you could set up your profiles:
+
+| Profile | How it could look |
+| :------ | :---------------- |
+| Show&nbsp;off | `Rainbow Rotate` on the buttons and a chase around the case, with a `Burst` on every press. Great for showing off your controller. |
+| Neo&nbsp;Geo | Only the directions and the 4 buttons Neo Geo games use are lit, each in its own color. Every other button is set to `Black`, so it stays off. |
+| Street&nbsp;Fighter | The directions and the 6 attack buttons lit in a calm `Static Color`, with a bright pressed color so you can see each press. |
+
+:::note LED profiles and input profiles
+
 LED profiles are separate from [input profiles](./hotkeys.mdx#profiles). Changing one does not change the other.
 
+:::
+
 ## Animations
+
+Each LED profile can run up to three animations at the same time. The idle animation plays on your buttons, the pressed animation plays over the top whenever you press a button and the case animation plays on your case lights if you have any. By default, most buttons go straight back to the idle animation when you let go.
+
+Animations that move, such as chases, rainbows and bursts, follow your LED layout. They use where each light sits on your controller, so a chase around the case really goes around the case.
 
 ### Idle and case animations
 
 | Animation                                  | What it does                                                                                |
 | :----------------------------------------- | :------------------------------------------------------------------------------------------ |
-| Static Color                               | Each light shows its own colour.                                                            |
+| Static Color                               | Each light shows its own color.                                                            |
 | Rainbow Synced                             | All the lights change through the rainbow together.                                         |
 | Rainbow Rotate                             | A rainbow moves across the layout from the top left.                                        |
-| Chase                                      | A light in the special colour moves through the lights, in the order they are listed.       |
-| Chase Grid                                 | A light in the special colour moves through the layout row by row.                          |
+| Chase                                      | A light in the special color moves through the lights, in the order they are listed.       |
+| Chase Grid                                 | A light in the special color moves through the layout row by row.                          |
 | Chase Circle Clockwise and Anti Clockwise  | A light moves around the layout in a circle.                                                |
 | Chase Left to Right, Right to Left, Top to Bottom, Bottom to Top | A line of light moves across the layout.                              |
 | Chase Ping Pong, Grid Ping Pong, Circle Ping Pong, Horizontal Ping Pong, Vertical Ping Pong | The same chases, but they bounce back and forth. |
 | Chase Random                               | Picks a different chase each time.                                                          |
-| Jiggle Static                              | Each light shimmers between its colour and a dimmer version of it.                          |
-| Jiggle Two Static                          | Each light shimmers between its colour and the special colour, or the rainbow.              |
-| Rain/Matrix                                | Drops of the special colour fall down the layout.                                           |
+| Jiggle Static                              | Each light shimmers between its color and a dimmer version of it.                          |
+| Jiggle Two Static                          | Each light shimmers between its color and the special color, or the rainbow.              |
+| Rain/Matrix                                | Drops of the special color fall down the layout.                                           |
 
 ### Pressed animations
 
 | Animation    | What it does                                                                 |
 | :----------- | :--------------------------------------------------------------------------- |
-| Static Color | The button lights up in its pressed colour.                                  |
-| Random       | The button lights up in a random colour each time you press it.              |
-| Jiggle Static | The button shimmers in its pressed colour.                                  |
-| Jiggle Two Static | The button shimmers between its pressed colour and the special colour.  |
-| Burst        | A burst of colour spreads out from the button across the layout.             |
-| Small Burst  | A smaller burst that stays close to the button.                              |
+| Static Color | The button lights up in its pressed color.                                  |
+| Random       | The button lights up in a random color each time you press it.              |
+| Jiggle Static | The button shimmers in its pressed color.                                  |
+| Jiggle Two Static | The button shimmers between its pressed color and the special color.  |
+| Burst        | A burst of color spreads out from the button across the layout, like a ripple. |
+| Small Burst  | A smaller burst that stays close to the button, like a small ripple. |
 
 You can choose to include the case lights in pressed animations, so a burst also spreads across the case.
 
@@ -107,11 +129,6 @@ Changes made with these hotkeys are saved on their own about 1 second after you 
 
 In PS4 or PS5 mode with an authentication device on the USB host port, LED changes are not saved on their own. Use the [Save Config](./hotkeys.mdx#restart-and-save) hotkey to keep them.
 
+You can also switch to XInput mode, make your LED changes there so they save on their own, then switch back to PS4 or PS5 mode.
+
 :::
-
-## Other options
-
-These are also set in [LED Configuration](./web-configurator/05-led-configuration.mdx):
-
-- **Disable Lights Timeout:** turns the LEDs off after this many seconds without a button press. Press any button to turn them back on. `0` leaves them on.
-- **Turn Off When Suspended:** turns the LEDs off when your PC or console goes to sleep.

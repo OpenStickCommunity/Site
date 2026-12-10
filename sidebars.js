@@ -50,8 +50,16 @@ const sidebars = {
         "web-configurator/settings",
         "web-configurator/gpio-pin-mapping",
         "web-configurator/peripheral-mapping",
-        "web-configurator/led-configuration",
-        "web-configurator/custom-led-theme",
+        {
+          type: "category",
+          label: "LED Configuration",
+          link: { type: "doc", id: "web-configurator/led-configuration" },
+          collapsed: true,
+          items: [
+            "web-configurator/led-setup-from-scratch",
+            "web-configurator/led-board-config",
+          ],
+        },
         {
           type: "category",
           label: "Display Configuration",

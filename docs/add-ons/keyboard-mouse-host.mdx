@@ -1,90 +1,85 @@
 ---
-title: Keyboard/Mouse Host Configuration
+sidebar_position: 19
+title: Keyboard/Mouse Host
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to use a USB keyboard in conjunction with GP2040-CE to send inputs to supported systems"
+description: "Plug a USB keyboard or mouse into your GP2040-CE controller and use its keys and buttons as controller inputs."
 ---
 
-import InputLabelSelector, {
-  Hotkey,
-} from "@site/src/components/LabelSelector.tsx";
-import InstallUSBHostPort from "../snippets/_add-usb-host-port.mdx";
+# Keyboard/Mouse Host
 
-Select the button labels to be displayed in the usage guide:
+![Keyboard/Mouse Host Configuration add-on](../assets/images/gpc-add-ons-keyboard-mouse-host-configuration.png)
 
-<InputLabelSelector />
-<br />
+The Keyboard/Mouse Host add-on lets you plug a USB keyboard or mouse into your controller's [USB host port](../controller-build/usb-host.mdx). Each key you choose presses a controller button, the mouse buttons can press buttons too and moving the mouse can move an analog stick. Your controller then sends them in whichever [input mode](../web-configurator/01-settings.mdx#input-mode-settings) you use, so a keyboard can play on a console.
 
-Purpose: This add-on is intended to allow usage of keyboard and/or mouse as inputs to GP2040-CE which in turn can be mapped to other inputs to supported systems.
+To turn it on:
 
-![GP2040-CE Configurator - Keyboard/Mouse Host Configuration](../assets/images/gpc-add-ons-keyboard-mouse-host-configuration.png)
+1. Set up the USB host port in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#usb-host).
+2. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Keyboard/Mouse Host Configuration` and turn on `Enabled`.
+3. Click `Save` at the bottom of the page.
 
-## Web Configurator Options
+## Settings {#web-configurator-options}
 
-:::info GPIO Pin Assignment
+### Keyboard Buttons {#keyboard}
 
-The Data, 5V Enable, and Pin Orientation options for USB host ports are now configured in [`Configuration > Peripheral Mapping - USB Host`](../web-configurator/03-peripheral-mapping.mdx#usb-host).
+Pick a key for each controller button, from `Up` to `A4`. Leave a button on `None` if you do not need it. Each key can press one button.
+
+<a id="default-keybindings"></a>
+
+<details>
+<summary>Show the default keys</summary>
+
+Most boards start with these keys. Some boards set their own.
+
+| Button | Key | Button | Key |
+| :----- | :-- | :----- | :-- |
+| `Up` | Up Arrow | `L1` | C |
+| `Down` | Down Arrow | `R1` | Space |
+| `Left` | Left Arrow | `L2` | V |
+| `Right` | Right Arrow | `R2` | X |
+| `B1` | Left Shift | `S1` | 5 |
+| `B2` | Z | `S2` | 1 |
+| `B3` | Left Control | `L3` | = (Equal) |
+| `B4` | Left Alt | `R3` | - (Minus) |
+| | | `A1` | 9 |
+| | | `A2` | F2 |
+
+</details>
+
+### Mouse Buttons {#mouse}
+
+<a id="default-bindings"></a>
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Left`, `Middle`, `Right` | The controller button each mouse button presses. They are `None` to start with. |
+| `Mouse Sensitivity` | How far the stick moves when you move the mouse, from 1 to 100%. The default is 50%. |
+| `Mouse Movement` | What moving the mouse does: `None`, `Left Analog` or `Right Analog`. The default is `None`. |
+
+### Boot input modes
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Use keyboard for boot input modes` | Lets you hold keys on the keyboard as you plug in your controller, the same as holding buttons, to choose an [input mode](../usage.mdx#input-modes) or open [Web Configuration](../web-configurator/web-configurator.mdx). Your controller waits for the keyboard to be ready before it starts. |
+| `Max Wait (ms)` | The longest your controller waits for the keyboard, from 500 to 3000 ms. The default is 1000. It starts as soon as the keyboard is ready, so most keyboards do not use the full wait. Keyboards plugged in through a USB hub may need more time. |
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+- A USB host port on your controller. See [Adding a USB Host Port](../controller-build/usb-host.mdx).
+- A USB keyboard or mouse. Wireless ones with a USB receiver work too. To use both at once, plug them into a [USB hub](../controller-build/usb-host.mdx#using-a-usb-hub).
+
+## Notes {#miscellaneous-notes}
+
+:::caution
+
+Keyboard/Mouse Host and [Gamepad USB Host](./gamepad-usb-host.mdx) cannot be used at the same time. Turn on one or the other.
 
 :::
 
-## Keyboard
-
-### Default Keybindings
-
-| GP2040                           | Key          |
-| -------------------------------- | ------------ |
-| <Hotkey buttons={["Up"]}/>       | Arrow Up     |
-| <Hotkey buttons={["Down"]}/>     | Arrow Down   |
-| <Hotkey buttons={["Left"]}/>     | Arrow Left   |
-| <Hotkey buttons={["Right"]}/>    | Arrow Right  |
-| <Hotkey buttons={["B1"]}/>       | Shift Left   |
-| <Hotkey buttons={["B2"]}/>       | Z            |
-| <Hotkey buttons={["B3"]}/>       | Control Left |
-| <Hotkey buttons={["B4"]}/>       | Alt Left     |
-| <Hotkey buttons={["L1"]}/>       | C            |
-| <Hotkey buttons={["R1"]}/>       | Space        |
-| <Hotkey buttons={["L2"]}/>       | V            |
-| <Hotkey buttons={["R2"]}/>       | X            |
-| <Hotkey buttons={["S1"]}/>       | 5            |
-| <Hotkey buttons={["S2"]}/>       | 1            |
-| <Hotkey buttons={["L3"]}/>       | Equal        |
-| <Hotkey buttons={["R3"]}/>       | Minus        |
-| <Hotkey buttons={["A1"]}/>       | 9            |
-| <Hotkey buttons={["A2"]}/>       | F2           |
-| <Hotkey buttons={["Function"]}/> | None         |
-
-## Mouse
-
-Mouse movement is not mapped by default. Can be mapped to right, left analog stick.
-
-### Default Bindings
-
-| GP2040 | Mouse  |
-| ------ | ------ |
-| None   | Left   |
-| None   | Middle |
-| None   | Right  |
-
-## Hardware
-
-### Requirements
-
-This add-on requires that you have a USB host port available on your device connected to GPIO pins on the RP2040 board. There are a number of methods to do so.
-
-See [USB Host Port Installation](../controller-build/usb-host.mdx) for more information on the requirements for adding a USB host port to your controller.
-
-### Installation
-
-<InstallUSBHostPort />
-
-## Miscellaneous Notes
-
-As long as the keyboard has a USB plug, any keyboard should work with this addon, including wireless USB keyboards.
-
-Due to current implementation of Pico-PIO-USB and the add-on system, the following limitations are present.
-
-- The keyboard is limited to only as many inputs as listed above. All other keys on the keyboard will not function and will send no inputs to the system reading inputs.
-- The keyboard is limited to 6 key rollover, meaning that a maximum of 6 keyboard keys can be activated at a time. This is the case regardless if the keyboard being used normally has N key rollover (NKRO).
-- The keyboard is unable to affect the Input Mode on boot. The Input Mode must either be set using `Web Configurator > Settings` or an additional switch on the GP2040-CE device using the add-on.
+- Your controller reads up to 6 keys at once, plus `Shift`, `Control`, `Alt` and the Windows or Command keys. This is true even if your keyboard can send more.
+- Only the keys you pick in `Keyboard Buttons` do anything. Other keys are ignored.

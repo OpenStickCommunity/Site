@@ -1,86 +1,135 @@
 ---
+sidebar_position: 4
 title: Turbo
 # tags:
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Add-on to allow hold a button to be held and fast series of button presses and inputs to be sent."
+description: "Make GP2040-CE press a button over and over while you hold it, with SHMUP mode, charge buttons and turbo switches."
 ---
 
-import InputTable from "../snippets/_input-table.mdx";
 import OledScreen from "@site/src/components/OledScreen";
 
 # Turbo
 
-Purpose: This add-on is intended for you to change the behavior of controls so that holding a button triggers a fast series of separate button presses.
+![Turbo add-on](../assets/images/gpc-add-ons-turbo.png)
 
-Turbo Mode is enabled/disabled on individual buttons by holding an input and then pressing the Turbo Button. This results in the input being repeatedly sent in rapid succession (according to the `Turbo Shot Count` set in the Web Configurator).
+The Turbo add-on makes a button press over and over, very fast, while you hold it. You choose which buttons have turbo and how many presses per second it sends. It is popular in shoot 'em ups and other games where you would otherwise tap a button as fast as you can.
 
-:::note
+To turn it on:
 
-Turbo Mode is limited to non-directional inputs on the game pad.
+1. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Turbo` and turn on `Enabled`. Click `Save` at the bottom of the page.
+2. In [GPIO Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx#actions), set a pin to `Turbo`. This is your Turbo button.
+
+The add-on only starts once a pin is set to `Turbo` or a [turbo switch](#gpio-turbo-toggles) is set up.
+
+## Using turbo
+
+| To | Do this |
+| :- | :------ |
+| Turn turbo on or off for a button | Hold `Turbo` and press the button. |
+| Speed turbo up | Hold `Turbo` and press `Up`. Each press adds one shot per second. |
+| Slow turbo down | Hold `Turbo` and press `Down`. Each press takes one shot per second away. |
+| Turn turbo off for every button | Hold `Turbo` on its own for the `Hold Time`. Needs `Hold to Clear`. |
+
+Turbo works on `B1` to `B4`, `L1`, `R1`, `L2` and `R2`. It does not work on directions. While you hold `Turbo`, the directions you press only change the speed and are not sent to the game.
+
+Speed changes made with `Up` and `Down` are saved. You can also change the speed or turn Turbo on and off from the [Mini Menu](../mini-menu.mdx#turbo).
+
+## Settings {#web-configurator-options}
+
+<a id="general-options"></a>
+
+![Turbo Shot Count at 15, a PWM Turbo LED on GP9 and Hold to Clear at 5 seconds](../assets/images/gpc-add-ons-turbo-settings.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Turbo Shot Count` | How many presses per second turbo sends, from 2 to 30. The default is 10. |
+| `Turbo LED` | Turns on a Turbo LED. See [Turbo LED](#turbo-led). |
+| `Hold to Clear` | Lets you turn turbo off for every button by holding `Turbo` on its own. |
+| `Hold Time (seconds)` | How long to hold `Turbo` to clear turbo, from 1 to 10 seconds. The default is 5. Only shown when `Hold to Clear` is on. |
+| `ADC Turbo Dial` | Sets the speed with a dial instead. See [Turbo dial](#turbo-dial). |
+| `GPIO Turbo Toggles` | Turns turbo on for a button with a switch. See [GPIO Turbo Toggles](#gpio-turbo-toggles). |
+| `SHMUP Mode` | Always-on turbo buttons and charge buttons. See [SHMUP Mode](#turbo---shmup-mode). |
+
+### Turbo LED
+
+![A PWM Turbo LED on GP9](../assets/images/gpc-add-ons-turbo-led.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Turbo LED Type` | `PWM` uses a single LED on its own pin. `RGB` uses an RGB LED set to `Turbo` in your [RGB LED layout](../web-configurator/05-led-configuration.mdx). |
+| `Turbo LED GPIO Pin` | The pin for the LED. Only shown for `PWM`. |
+
+| Turbo LED | What it means |
+| :-------- | :------------ |
+| Off | No buttons have turbo. |
+| On | At least one button has turbo. |
+| Blinking | You are holding a button that has turbo. It blinks with each press turbo sends. |
+
+### Turbo dial
+
+![ADC Turbo Dial on GP29](../assets/images/gpc-add-ons-turbo-dial.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `ADC Turbo Dial GPIO` | The pin a dial (a potentiometer) is wired to. It must be an analog (ADC) pin. The box above the settings lists the analog pins your board has. |
+
+Turning the dial sets the speed from 2 to 30 presses per second. The dial is read all the time, so it takes over from `Turbo Shot Count` and the speed you set with `Up` and `Down`. The dial's speed is not saved.
+
+### GPIO Turbo Toggles
+
+![GPIO Turbo Toggles set up on two pins](../assets/images/gpc-add-ons-turbo-toggles.png)
+
+Turbo toggles turn turbo on for a button with an on and off switch. While the switch is on, that button has turbo. Switching it off turns turbo off for that button.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Toggle 1 GPIO Pin` to `Toggle 8 GPIO Pin` | The pin the switch is wired to. |
+| `Toggle 1 Button` to `Toggle 8 Button` | The button the switch gives turbo to. You can pick `B1` to `B4`, `L1`, `R1`, `L2`, `R2`, `L3` or `R3`. |
+
+Toggles work with or without a `Turbo` button, so a controller with only switches does not need one.
+
+### Turbo - SHMUP Mode {#turbo---shmup-mode}
+
+![SHMUP Mode turned on](../assets/images/gpc-add-ons-turbo-shmup.png)
+
+SHMUP mode gives you buttons with turbo that is always on and, if you want, a separate charge button for each one. A charge button presses the same button but holds it down without turbo, for shots you need to charge up.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Turbo Always On #1` to `#4` | Buttons that always have turbo, even after you clear turbo. |
+| `Turbo Always On #1 Charge GPIO Pin` to `#4` | The pin for a charge button. Holding it holds down the matching `Turbo Always On` button without turbo. Use a pin that is not mapped to anything else. |
+| `Simultaneous Priority Mode` | What happens when you press a charge button and a button with turbo at the same time. |
+
+| Priority mode | When both are pressed |
+| :------------ | :-------------------- |
+| `Turbo Priority` | The button keeps turbo. |
+| `Charge Priority` | The charge button wins and the button is held down without turbo. |
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+- A button for `Turbo`, wired like any other button.
+- A button for each charge button you want, up to four, wired to its own pin and ground.
+- A switch for each turbo toggle you want, up to eight. Wire one side to its pin and the other to ground.
+- For a turbo dial, a potentiometer. Wire its middle leg to the ADC pin and its outer legs to 3.3V and ground.
+- For a `PWM` Turbo LED, a single-colour LED wired from the pin to ground.
+
+:::note LED voltage
+
+A GPIO pin gives 3.3V. Check that your LED's forward voltage is below 3.3V or it will not light.
 
 :::
 
-![GP2040-CE Configurator - Add-Ons Turbo](../assets/images/gpc-add-ons-turbo.png)
+## Notes {#miscellaneous-notes}
 
-## Web Configurator Options
-
-### General Options
-
-- `Turbo Pin` - The GPIO pin used for the Turbo button, which toggles Turbo Mode on a button.
-- `Turbo Pin LED` - The GPIO pin used for the Turbo LED.
-- `Turbo Shot Count` - The number of of presses per second that the Turbo will activate at. (Default: 15, Range: 0-30)
-- `Turbo Dial (ADC ONLY)` - The GPIO pin used for the Turbo dial.
-
-:::caution
-
-`Turbo Dial (ADC ONLY)` must be set as one of the ADC pins (GPIO 26-29) on the RP2040 board.
-
-:::
-
-### Turbo - SHMUP MODE
-
-![GP2040-CE Configurator - Add-Ons Turbo SHMUP MODE](../assets/images/gpc-add-ons-turbo-shmup.png)
-
-- `Turbo Always On 1-4` - These gamepad inputs will always send Turbo inputs (rapid, distinct button presses) even when Turbo mode is not enabled.
-- `Charge Button 1-4 Pin` - These GPIO pins used for an additional button that can be held down and send one sustained input regardless of Turbo status.
-- `Charge Button 1-4 Assignment` - These inputs that are associated with their respective`Charge Button 1-4` buttons.
-- `Simultaneous Priority Mode` - Which of the two modes below should take priority.
-  - `Turbo Priority` - When a Charge Button and a gamepad input with Turbo Mode are pressed simultaneously, apply Turbo Mode behavior.
-  - `Charge Priority` - When a Charge Button and a gamepad input with Turbo Mode are pressed simultaneously, only send the input being held as a Charge Shot.
-
-:::note
-
-- In order for these options to work, the `Turbo Pin` must be set to some GPIO pin and not disabled (-1).
-- `Charge Button 1-4 Pin` must be set to GPIO pins that are not currently assigned to any other inputs.
-
-:::
-
-Some of the options above uses the following GP2040 input labels for input mapping from controller to GP2040-CE.
-
-<InputTable />
-
-### Requirements
-
-Additional buttons are required for the Turbo Button as well as each of the additional Charge Buttons desired for a minimum of one button and a maximum of 4 buttons.
-
-If a Turbo LED is desired, an 3.3V non-addressable non-RGB LED is required. This type of LED should only have 2 conductors, power and ground.
-
-:::note 3.3V+ Forward Voltage LED
-
-The LED is using power from GPIO pin, which can only supply +3.3V. Verify that the forward voltage of the LED is below 3.3V, otherwise the LED will not turn on.
-
-:::
-
-### Installation
-
-For each button, connect one side of the button to their respective GPIO pin as assigned in the Web Configurator. Connect the other side of the buttons to GND.
-
-For the Turbo LED, connect one side of the LED to the GPIO pin assigned in the Web Configurator. Connect the other side of the LED to GND.
-
-## Miscellaneous Notes
-
-When using an OLED display, buttons that have Turbo enabled will have an additional, internal ring or square to indicate that when pressed, the input mapped to that button will repeatedly be sent by the controller.
+When you use a [display](../web-configurator/07-display-configuration.mdx), buttons with turbo get an extra ring or square inside them, so you can see which ones have turbo at a glance.
 
 <OledScreen src={require("../assets/images/oled/oled-turbo-ring.png").default} alt="Button layout with an inner ring on two buttons" caption="Turbo turned on for A and Y" />
+
+The status bar also shows `T` and the current speed while Turbo is on.
+
+<OledScreen src={require("../assets/images/oled/oled-display-status-t15.png").default} alt="Status bar reading XINPUT T15 D SOCD-N" caption="Turbo at 15 presses per second" />

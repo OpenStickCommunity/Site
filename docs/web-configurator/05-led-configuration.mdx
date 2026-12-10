@@ -4,107 +4,385 @@ title: LED Configuration
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Configure settings for addressable RGB LEDs on your controller"
+description: "Set up RGB LEDs, LED profiles, colors and the LED layout in the GP2040-CE Web Configurator."
 ---
 
-import InputLabelSelector, {
-  Hotkey,
-} from "@site/src/components/LabelSelector.tsx";
-import { ColorBlock } from "@site/src/components/LEDColors";
+import { Hotkey } from "@site/src/components/LabelSelector.tsx";
 
 # LED Configuration
 
-If you have a setup with per-button RGB LEDs, they can be configured here.
+The LED Configuration page is where you set up addressable RGB LEDs, such as WS2812B LEDs, and player LEDs. Everything about your lights lives here: the data pin, the LED profiles and their animations, the color of each button and case light and the layout that tells GP2040-CE where each LED sits.
 
-## RGB LED Configuration
+To open it, click `Configuration` in the menu bar, then `LED Configuration`.
 
-![GP2040-CE Configurator - LED Configuration](../assets/images/gpc-rgb-led-config.png)
+If you bought your controller, its maker has most likely set this up already. [Back up your settings](./10-data-backup-restoration.mdx) before you change anything.
 
-- `Data Pin` - The GPIO pin that will drive the data line for your RGB LED chain. Set to `-1` to disable RGB LEDs.
-- `LED Format` - The data format used to communicate with your RGB LEDs. If unsure the default `GRB` value is usually safe.
-- `LED Layout` - Select the layout for your controls/buttons. This is used for static themes and some per-button animations.
-- `LEDs Per Button` - Set the number of LEDs in each button on your chain.
-- `Max Brightness` - Set the maximum brightness for the LEDs. Ranges from 0-255.
-- `Brightness Steps` - The number of levels of brightness to cycle through when turning brightness up and down.
+| Page | What it covers |
+| :--- | :------------- |
+| This page | Every setting on the LED Configuration page. |
+| [Set Up RGB LEDs From Scratch](./led-setup-from-scratch.mdx) | A step by step guide for builders, from an empty layout to a fully lit case. |
+| [LED Layouts in Board Configs](./led-board-config.mdx) | For controller makers. How to write the LED layout and LED profiles into a board config. |
+| [RGB LEDs](../rgb-leds.mdx) | How LED profiles, animations and the LED hotkeys work while you play. |
 
-## RGB LED Button Order
+There is a ton on this page, so let's go through each section on its own.
 
-:::note
+![GP2040-CE Web Configurator LED Configuration page](../assets/images/gpc-led-configuration.png)
 
-Please note that RGB Button LEDs must be the first LEDs configured. They will start at index 0 on the RGB LED strip.
+## RGB LED Configuration {#rgb-led-configuration}
 
-Also, at the current time, each button can only have one instance in the LED chain. This is the case even if multiple LEDs are assigned per button and multiple buttons are assigned to different GPIO pins.
+This is where you set up the basics of your RGB LEDs: which pin they are on, what kind of LEDs they are and how bright they can get. You also choose how your player LEDs work here.
 
-:::
+![RGB LED Configuration section](../assets/images/gpc-led-rgb-config.png)
 
-![GP2040-CE Configurator - RGB LED Button Order](../assets/images/gpc-rgb-led-button-order.png)
+| Setting | What it does |
+| :------ | :----------- |
+| `Data GPIO Pin (-1 for disabled)` | The pin wired to the data line (`DIN`) of the first LED in your chain. `-1` turns RGB LEDs off. |
+| `LED Format` | The order your LEDs expect their colors in: `GRB`, `RGB`, `GRBW` or `RGBW`. Most WS2812B LEDs are `GRB`. If red and green look swapped, try `RGB`. |
+| `Max Brightness` | The brightest your LEDs can get, from 0% to 100%. The brightness hotkeys and `Current Brightness` work below this limit. |
+| `Turn Off When Suspended` | Turns the LEDs off when your PC or console goes to sleep. |
+| `Player LED Type` | How player LEDs are shown: `Off`, `PWM` or `RGB`. See [Player LEDs](#player-leds). |
 
-Rearrange the Buttons in the order of the LED Chain. This is different between devices and is determined by manufacturer of the board and LEDs.
+:::caution Max Brightness and power
 
-## Player LEDs (XInput)
+Controllers with a lot of LEDs can draw a lot of power, sometimes more than the USB port or console they are connected to can supply. This can cause flickering, disconnects or a controller that resets.
 
-Available selections for `Player LED Type` are `None`, `PWM` or `RGB`.
-
-### PWM Player LEDs
-
-:::note
-
-How to wire LEDs to GPIO pins is described in the [Wiring section](../controller-build/wiring.mdx).
-
-:::
-
-![GP2040-CE Configurator - PWM Player LEDs](../assets/images/gpc-pled-pwm.png)
-
-- `PLED #[1-4] Pin` - The GPIO pin the standard LED is connected to.
-
-### RGB Player LEDs
-
-:::note
-
-Please note that RGB Player LEDs must be located at an index after the RGB LED Buttons on the LED strip! The Web Config interface will suggest a starting index based on the number of LED buttons mapped in [RGB LED Button Order](#rgb-led-button-order) and the select `LEDs Per Button` value. We hope to remove this limitation in the future.
+Lowering `Max Brightness` greatly reduces how much power your LEDs draw.
 
 :::
 
-![GP2040-CE Configurator - PWM Player LEDs](../assets/images/gpc-pled-rgb.png)
+### Player LEDs {#player-leds}
 
-- `PLED #[1-4] Index` - The index of the LED module on the RGB strip.
-- `RGB PLED Color` - Click the box to reveal a color picker, or manually enter the color.
+<a id="player-leds-xinput"></a>
 
-### Case RGB LEDs
+Player LEDs show what the console or PC tells your controller, such as your player number. Only some input modes send this, and `PWM` player LEDs only work in XInput mode.
 
-![GP2040-CE Configurator - RGB Case LEDs](../assets/images/gpc-rgb-case-leds.png)
-
-Case RGB LEDs allow you to add additional RGB LEDs inside of your case or on your device for more RGB goodness.
-
-There are several options for `Color Type`:
-- `Off` - No case RGB LEDs
-- `Ambient` - Case RGB LEDs will operate independently of your button LED settings.
-- `Linked` - Case RGB LEDs will match the button LED settings.
+| Input mode | `PWM` | `RGB` | What the player LEDs show |
+| :--------- | :---: | :---: | :------------------------ |
+| XInput | Yes | Yes | Your player number, 1 to 4. All 4 blink while the controller connects. |
+| PS3 | No | Yes | Your player number, shown as a pattern on the 4 LEDs. |
+| PS4 and PS5 | No | Yes | All 4 LEDs on in the color of the console's light bar, which shows your player number. They blink when the console asks them to. |
+| Xbox One | No | Yes | All 4 LEDs on when the console turns on the Guide button light. |
+| Nintendo Switch Pro and Switch 2 Pro | No | Yes | The player lights the console sets. |
 
 :::note
 
-When in `Ambient` case RGB LED mode you will have access to some additional shortcuts to change the LEDs.
-
-| Hotkey                                 | Description                                        |
-| -------------------------------------- | -------------------------------------------------- |
-| <Hotkey buttons={["S2", "B3", "B1"]}/> | Cycle between `Ambient`, `Linked`, and `Off` mode. |
-| <Hotkey buttons={["S2", "B4"]}/>       | Increase brightness of case LEDs                   |
-| <Hotkey buttons={["S2", "B2"]}/>       | Decrease brightness of case LEDs                   |
-| <Hotkey buttons={["S2", "R1"]}/>       | Next color for static colors in case LEDs          |
-| <Hotkey buttons={["S2", "R2"]}/>       | Previous color for static colors in case LEDs      |
-| <Hotkey buttons={["S2", "L1"]}/>       | Next Effect in Ambient mode                        |
-| <Hotkey buttons={["S2", "L2"]}/>       | Previous Effect in Ambient mode                    |
+In every other input mode the player LEDs stay off.
 
 :::
 
-![GP2040-CE Configurator - RGB Case LEDs Settings](../assets/images/gpc-rgb-case-leds-settings.png)
+#### PWM player LEDs {#pwm-player-leds}
 
-When choosing `Ambient` or `Linked` modes you will also need to specify where the case LEDs start in the index as well as how many LEDs are to be used for case LEDs.
-- `RGB LED Index` - The LED position in the chain to start case RGB LEDs at.
-- `RGB LED Count` - The number of LEDs that will be used for case RGB LEDs.
+![Player LED Type set to PWM](../assets/images/gpc-led-pled-pwm.png)
+
+`PWM` is for up to 4 plain LEDs, each wired to its own pin. Set `PLED #1 GPIO Pin` to `PLED #4 GPIO Pin` to those pins. Set any you don't use to `-1`. To wire them, see [Wiring Your Controller](../controller-build/wiring.mdx#player-leds).
+
+#### RGB player LEDs {#rgb-player-leds}
+
+![Player LED Type set to RGB](../assets/images/gpc-led-pled-rgb.png)
+
+`RGB` uses LEDs in your RGB chain. Add them as player lights in the [layout editor](#layout-editor).
+
+## Custom LED Theme {#custom-led-theme}
+
+![Custom LED Theme section](../assets/images/gpc-led-theme-top.png)
+
+The `Custom LED Theme` section holds your LED profiles, colors and layout.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Active profile` | The LED profile your controller uses now. You can also change it with the [LED hotkeys](../rgb-leds.mdx#rgb-led-hotkeys). |
+| `Disable Lights Timeout (0 is disabled)` | Turns the LEDs off after this many seconds without a button press, up to 300. Press any button to turn them back on. `0` leaves them on. |
+| `Current Brightness` | The brightness now, in 10 steps up to `Max Brightness`. The brightness hotkeys change this too. |
+| `Custom colors` | Your own colors. Click a box to pick a color. Custom colors show up in every color list as `Custom 1`, `Custom 2` and so on. |
+
+### LED profiles {#led-profiles}
+
+![The Profile 2 tab with its idle, pressed and case settings](../assets/images/gpc-led-profile.png)
+
+Each tab is one LED profile. A profile has its own animations, colors and speeds. The layout is shared by all profiles.
+
+- Click `+ Add Profile` to add a profile. You can have up to 4.
+- Turn off `Enabled` to skip a profile when you change profile with the hotkeys.
+
+![Profile 4 added with + Add Profile](../assets/images/gpc-led-add-profile.png)
+
+Each profile has three columns. `Idle` is what your buttons do when you are not pressing them, `Pressed` is what a button does when you press it and `Case` is what the case lights do.
+
+#### Idle
+
+What your buttons do when you are not pressing them. This is the look your controller has most of the time, such as a static color on each button or a rainbow moving across the layout. When you press a button, the pressed animation takes over for that button, then it goes back to the idle animation when you let go.
+
+![The Idle column](../assets/images/gpc-led-profile-idle.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Idle animation` | The animation for buttons you are not pressing. See [Idle animations](#idle-animations). |
+| `Idle special color is rainbow` | Uses the rainbow instead of the idle special color. |
+| `Idle special color` | The color used by chase, rain and some other animations. `Static Color` ignores it and uses each button's own idle color. |
+| `Tail length` or `Intensity` | How long the trail is for chase animations or how many drops fall for `Rain/Matrix`. Only shown for animations that use it. |
+
+##### Idle animations
+
+An animation is how your buttons light up and move while you are not pressing them. Some keep each button on its own color, some fade through the rainbow and others send a light running around the layout. Pick one in `Idle animation` and your controller shows it straight away, so you can try them out before you save.
+
+| Animation | What it looks like | Uses |
+| :-------- | :----------------- | :--- |
+| `Static Color` | Each button shows its own color and stays still. | |
+| `Rainbow Synced` | All the buttons fade through the rainbow together, all the same color at once. | |
+| `Rainbow Rotate` | A rainbow flows across the layout from the top left, so each button is a slightly different color. | |
+| `Chase` | A light runs through the buttons one at a time, in the order they are listed in the layout editor. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Grid` | A light runs across the layout row by row, left to right, starting at the top. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Circle Clockwise` | A light runs around the layout clockwise, starting at the top. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Circle Anti Clockwise` | The same, but counterclockwise. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Left to Right` | A line of light sweeps across the layout from left to right. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Right to Left` | A line of light sweeps from right to left. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Top to Bottom` | A line of light sweeps from top to bottom. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Bottom to Top` | A line of light sweeps from bottom to top. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Ping Pong` | Like `Chase`, but it bounces back and forth. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Grid Ping Pong` | Like `Chase Grid`, but it bounces back and forth. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Circle Ping Pong` | Runs around the layout, then turns and runs back the other way. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Horizontal Ping Pong` | A line of light sweeps left and right. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Vertical Ping Pong` | A line of light sweeps up and down. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Random` | Picks a different chase each time one finishes. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Jiggle Static` | Each button shimmers between its own color and a dimmer version of it. | |
+| `Jiggle Two Static` | Each button shimmers between its own color and the special color. | Special&nbsp;color |
+| `Rain/Matrix` | Drops of light fall down the layout from the top. | Special&nbsp;color,&nbsp;intensity |
 
 :::note
 
-The index must be after the last LED button defined but can be before or after the player LEDs and turbo LED.
+The special color is the `Idle special color`, or the rainbow if `Idle special color is rainbow` is on.
 
 :::
+
+#### Pressed
+
+What a button does when you press it. The pressed animation plays over the top of the idle animation. It can be as simple as the button lighting up in its pressed color or a burst that spreads out across the layout. By default the button goes straight back to idle when you let go, but you can make it hold and fade out with the hold and fade times below.
+
+![The Pressed column](../assets/images/gpc-led-profile-pressed.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Pressed animation` | The animation for a button you press. |
+| `Pressed fade out time (ms)` | How long a button takes to fade back to idle after you let go. |
+| `Pressed hold time (ms)` | How long a button stays fully lit after you let go, before it starts to fade. |
+| `Pressed special color is rainbow` | Uses the rainbow instead of the pressed special color. With `Burst` and `Small Burst`, each burst is a random color. |
+| `Pressed special color` | The second color used by `Jiggle Two Static`. |
+| `Tail length` | How long the trailing edge of a `Burst` or `Small Burst` ripple is. Only shown for animations that use it. |
+
+##### Pressed animations
+
+A pressed animation is how a button lights up when you press it. Some just light the button in its pressed color, some pick a random color and others send a ripple out across the layout. Pick one in `Pressed animation`.
+
+| Animation | What it looks like | Uses |
+| :-------- | :----------------- | :--- |
+| `Static Color` | The button lights up in its pressed color. | |
+| `Random` | The button lights up in a random color each time you press it. | |
+| `Jiggle Static` | The button shimmers between its pressed color and a dimmer version of it. | |
+| `Jiggle Two Static` | The button shimmers between its pressed color and the pressed special color. | Special&nbsp;color |
+| `Burst` | A ring of the button's pressed color ripples out from the button across the whole layout. With `Pressed special color is rainbow` on, each burst is a random color. | Tail&nbsp;length |
+| `Small Burst` | The same ripple, but it only reaches about a third of the way across the layout. | Tail&nbsp;length |
+
+:::note
+
+The special color is the `Pressed special color`, or the rainbow if `Pressed special color is rainbow` is on.
+
+:::
+
+#### Case
+
+What your case lights do. Case lights are LEDs that are not under a button, such as a strip around the edge of the case or underglow. They run their own animation, separate from the buttons, so you can have a calm static color on the buttons and a chase running around the case. You can also let pressed animations, such as `Burst`, spread onto the case lights. These settings only matter if your layout has case lights.
+
+![The Case column](../assets/images/gpc-led-profile-case.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Case animation` | The animation for the case lights. |
+| `Include case lights in pressed animations` | Lets pressed animations, such as `Burst`, spread over the case lights too. |
+| `Case special color is rainbow` | Uses the rainbow instead of the case special color. |
+| `Case special color` | The color used by case animations that need one. |
+| `Tail length` or `Intensity` | The same as for idle, for the case animation. Only shown for animations that use it. |
+
+##### Case animations
+
+A case animation is how your case lights light up and move. The case can use all the same animations as the buttons, but here they run on your case lights only. Pick one in `Case animation` and your controller shows it straight away, so you can try them out before you save.
+
+| Animation | What it looks like | Uses |
+| :-------- | :----------------- | :--- |
+| `Static Color` | Each case light shows its own color and stays still. | |
+| `Rainbow Synced` | All the case lights fade through the rainbow together, all the same color at once. | |
+| `Rainbow Rotate` | A rainbow flows across the layout from the top left, so each case light is a slightly different color. | |
+| `Chase` | A light runs through the case lights one at a time, in the order they are listed in the layout editor. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Grid` | A light runs across the layout row by row, left to right, starting at the top. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Circle Clockwise` | A light runs around the layout clockwise, starting at the top. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Circle Anti Clockwise` | The same, but counterclockwise. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Left to Right` | A line of light sweeps across the layout from left to right. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Right to Left` | A line of light sweeps from right to left. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Top to Bottom` | A line of light sweeps from top to bottom. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Bottom to Top` | A line of light sweeps from bottom to top. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Ping Pong` | Like `Chase`, but it bounces back and forth. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Grid Ping Pong` | Like `Chase Grid`, but it bounces back and forth. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Circle Ping Pong` | Runs around the layout, then turns and runs back the other way. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Horizontal Ping Pong` | A line of light sweeps left and right. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Vertical Ping Pong` | A line of light sweeps up and down. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Chase Random` | Picks a different chase each time one finishes. | Special&nbsp;color,&nbsp;tail&nbsp;length |
+| `Jiggle Static` | Each case light shimmers between its own color and a dimmer version of it. | |
+| `Jiggle Two Static` | Each case light shimmers between its own color and the special color. | Special&nbsp;color |
+| `Rain/Matrix` | Drops of light fall down the layout from the top. | Special&nbsp;color,&nbsp;intensity |
+
+:::note
+
+The special color is the `Case special color`, or the rainbow if `Case special color is rainbow` is on.
+
+:::
+
+#### Speeds
+
+`Idle Effect Speed`, `Pressed Effect Speed` and `Case Effect Speed` set how fast each animation runs, from 1 to 10. The [LED hotkeys](../rgb-leds.mdx#rgb-led-hotkeys) change them too.
+
+![Speed sliders](../assets/images/gpc-led-speeds.png)
+
+Each speed has its own hotkey. A hotkey only changes that speed in the profile you are using.
+
+| Hotkey | What it changes |
+| :----- | :-------------- |
+| <Hotkey buttons={["S1", "S2", "R1"]} /> | `Idle Effect Speed` |
+| <Hotkey buttons={["S1", "S2", "L1"]} /> | `Pressed Effect Speed` |
+| <Hotkey buttons={["S1", "S2", "R2"]} /> | `Case Effect Speed` |
+
+### Layouts {#layouts}
+
+A layout tells GP2040-CE where each LED is in your chain and where it sits on your controller. You only need to change it if you are building your own controller or adding LEDs.
+
+:::info Only want to change colors?
+
+Layouts are a more advanced part of the page. If you only want to change the colors of your buttons and case lights, skip to [Colors](#colors).
+
+:::
+
+<a id="rgb-led-button-order"></a>
+
+![Layout mode and the predefined layouts, with the C-AT layout loaded](../assets/images/gpc-led-layout-switch.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Layout mode` | Opens the layout editor below the preview. It turns on by itself when there is no layout yet. |
+| `Choose from predefined installed layouts` | Loads a layout from your board's `BoardConfig.h`. These are set by your controller's maker, so your controller's own layout is usually here. See [LED Layouts in Board Configs](./led-board-config.mdx). Loading one replaces your whole layout. |
+
+### Colors {#colors}
+
+Every button has an idle color and a pressed color and every case light has its own color. Animations such as `Static Color`, `Jiggle Static` and `Burst` use these colors, so this is where you give your controller its look. You set them by clicking on the preview of your layout.
+
+![Clicking a button in the preview to change its colors](../assets/images/gpc-led-color-popover.png)
+
+The preview shows your layout with the colors of the selected profile.
+
+- **Buttons:** click a button to pick its `Idle color` and `Pressed color`.
+- **Pressed colors:** hold the right mouse button on the preview to see every button in its pressed color.
+- **Case lights:** click a case light to pick its color.
+
+![Holding the right mouse button shows the pressed colors](../assets/images/gpc-led-pressed-preview.png)
+
+Colors are saved per profile, so each profile can have its own colors. Buttons on the same GPIO pin always share a color.
+
+You can pick `Black`, `White`, `Red`, `Orange`, `Yellow`, `Lime Green`, `Green`, `Seafoam`, `Aqua`, `Sky Blue`, `Blue`, `Purple`, `Pink`, `Magenta` or one of your [custom colors](#custom-led-theme). `Black` means off.
+
+<img src={require('../assets/images/gpc-led-set-all.png').default} alt="Set all colors" width="234" />
+
+:::note Set all colors
+
+`Set all colors` sets the idle, pressed or case color of everything at once. It is a quick way to start a new profile.
+
+It overwrites every color of that kind in the profile you are editing, including any you set one by one. Player lights use case colors, so setting the case color changes them too.
+
+:::
+
+## Layout editor {#layout-editor}
+
+The layout editor is where you tell GP2040-CE the position and type of each LED on your controller. It opens below the preview when you turn on `Layout mode`.
+
+Your RGB LEDs are wired one after another in a chain, starting from the data pin. GP2040-CE only knows them by their number in that chain, starting from 0. The layout editor turns those numbers into lights. Each light says which LEDs in the chain it uses, whether it is a button, case, player or turbo light, which button or case color it belongs to and where it sits on your controller.
+
+The grid is a map of your controller. Each square is one step. Place each light where it really is, as if you were looking down at your controller. Animations use these positions, so a chase that goes around the grid goes around your real case and a burst spreads out from the button you really pressed. Lights that are 2 squares apart look and animate best.
+
+You only need the layout editor if you are building your own controller, adding LEDs or fixing a layout that is wrong. If you bought your controller, its layout is most likely set up already. The layout is shared by all your LED profiles, so you only need to set it up once. For a step by step guide, see [Set Up RGB LEDs From Scratch](./led-setup-from-scratch.mdx).
+
+![The layout editor with the C-AT layout](../assets/images/gpc-led-layout-editor.png)
+
+:::caution
+
+Changing the layout can break your LED setup. [Back up your settings](./10-data-backup-restoration.mdx) first.
+
+:::
+
+The grid shows every light. Drag a light to move it. Click a light to see and change its settings on the left.
+
+| Button | What it adds |
+| :----- | :----------- |
+| `Add button light` | A light for a button. It reacts when you press the button. |
+| `Add case light` | A light on the case, such as an underglow strip or a light around the edge. It is not tied to a button. |
+| `Add turbo light` | A light that comes on when turbo is on. |
+| `Add player light` | A light that shows your player number. |
+
+On the grid, a circle is a button light, a square is a case light and a hexagon is a turbo or player light.
+
+A new light goes on the first free spot on the grid. Its LED index is set to the next LED in the chain.
+
+### Light settings {#light-settings}
+
+![A button light selected in the layout editor](../assets/images/gpc-led-light-button.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Light Type` | `ActionButton`, `Case`, `Turbo` or `PlayerLight`. |
+| `Number of LEDs on Light` | How many LEDs this light has, for example 2 for a button with 2 LEDs under it. |
+| `Index of the first LED` | Where this light's first LED sits in the chain, starting from 0. A light with more than one LED uses the LEDs right after it. |
+| `Input Source` | `GPIO Pin` or `Hall Effect Sensor`. Only for button lights. |
+| `GPIO Pin tied to Light` | The GPIO pin of the button this light belongs to. |
+| `Hall Effect Sensor tied to Light` | The [Hall Effect](../add-ons/hall-effect-trigger.mdx) sensor this light belongs to, when `Input Source` is `Hall Effect Sensor`. |
+| `Case Id tied to Light` | Which case color slot this case light uses, from `Case ID 1` to `Case ID 36`. |
+| `Idle Color`, `Pressed Color` and `Case Color` | The light's colors in the selected profile. The same as clicking it in the preview. |
+| `X Coord` and `Y Coord` | The light's position on the grid. |
+| `Delete Light` | Removes the light. |
+
+![A case light selected](../assets/images/gpc-led-light-case.png)
+
+:::note Case IDs
+
+The layout editor counts case IDs from 1, but the preview counts them from 0. `Case ID 1` in the editor is `C0` in the preview.
+
+:::
+
+### Turbo and player lights
+
+![A turbo light selected](../assets/images/gpc-led-light-turbo.png)
+
+A turbo light is tied to the GPIO pin of your turbo button and shows that pin's idle color. It only lights up when `Turbo LED Type` is set to `RGB` in the [Turbo add-on](../add-ons/turbo.mdx#turbo-led) and turbo is on.
+
+![A player light selected](../assets/images/gpc-led-light-player.png)
+
+A player light needs `Player LED Type` set to `RGB`. It gets brighter or dimmer with your player LED state and uses the color of a case color slot.
+
+:::note Player light color
+
+Web Configuration can't set a player light's color directly yet. The number in `GPIO Pin tied to Light` is really the case color slot it uses, so `GPIO Pin 0` uses the color of `Case ID 1`. The `Idle Color` and `Active Color` shown for a player light don't change it. To change its color, set the color of that case ID or use `Set all colors` for the case color.
+
+:::
+
+:::note Player lights 2 to 4
+
+Web Configuration can only add a light for player 1 at the moment. Board configs can set up lights for all 4 players. See [LED Layouts in Board Configs](./led-board-config.mdx#light-types).
+
+:::
+
+## Saving
+
+Click `Save` at the bottom of the page. It saves your RGB settings, all LED profiles and the layout together.
+
+While you change settings, your controller shows the selected profile straight away so you can see how it looks. Changes are only kept once you click `Save`.
+
+## Related settings
+
+- [RGB LEDs](../rgb-leds.mdx) explains the animations and the hotkeys for changing profile, brightness and speed.
+- [Wiring Your Controller](../controller-build/wiring.mdx#rgb-leds) shows how to wire an RGB LED chain.
+- [Data Backup and Restoration](./10-data-backup-restoration.mdx) can back up your LED settings, animations and layout separately.
+- The [Turbo add-on](../add-ons/turbo.mdx#turbo-led) and [Reactive LEDs](../add-ons/reactive-led.mdx) add-on have their own LED settings.
