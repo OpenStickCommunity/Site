@@ -1,72 +1,243 @@
 ---
-title: Microcontroller Board Wiring
+title: Wiring Your Controller
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Default pinouts for precompiled, common, commercially available microcontroller boards"
+# pagination_next: null
+# pagination_prev: null
+description: "How to wire buttons, a display and LEDs to a Raspberry Pi Pico running GP2040-CE, with a full worked example."
 ---
 
-# Wiring
+import PicoWiring from "@site/src/components/PicoWiring";
+import InputLabelSelector, { Hotkey } from "@site/src/components/LabelSelector.tsx";
 
-:::caution
+# Wiring Your Controller
 
-Custom builds using these microcontroller boards may have different GPIO pin mappings from the ones listed below, depending on the vendor.
+This page walks through wiring your own controller to a Raspberry Pi Pico, from a single button to a full layout. The same ideas work on any RP2040 board.
 
-Resetting through the Web Configurator may result in incorrect GPIO pin mappings so it is recommended to speak with the vendor first.
+:::caution Bought a controller?
 
-:::
-
-These are the pinouts of the GP2040-CE supported microcontroller board that are precompiled and available for [download](/downloads).
-
-They do not cover all cases and your particular RP2040 based board will likely had a different pin out, which depends entirely on how the board manufacturer decided to make the board. Exercise caution and do not assume that the pins on your board match the ones listed here.
-
-:::note Reconfigure GPIO Pin Out
-
-None of these pinouts are permanent. The pinouts can be changed to suit your needs through the [Web Configurator - GPIO Pin Mapping](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx).
+If your controller came ready-made, its buttons may use different pins from the ones on this page. Do not reset or re-flash it based on this page. Speak to the vendor first.
 
 :::
+
+## What you need
+
+<a id="adafruit-kb2040"></a>
+<a id="seeed-xiao-rp2040"></a>
+<a id="sparkfun-pro-micro---rp2040"></a>
+<a id="waveshare-rp2040-zero"></a>
+
+- A Raspberry Pi Pico with GP2040-CE installed. See [Firmware Installation](../installation.mdx).
+- Buttons, switches or anything else that can act as a gate between a GPIO pin and ground, such as arcade buttons or keyboard switches.
+- Wire, connectors, hot-swap sockets, or anything else that connects your buttons to the Pico.
+- A soldering iron, connectors or some other way of attaching the wires to the Pico.
 
 ## Raspberry Pi Pico
 
-:::info Alternative Pico Boards and Clones
+The full pinout of the Raspberry Pi Pico, with the default GP2040-CE pins.
 
-The Raspberry Pi Pico pinout can also be used on clone boards with the same form factor and pinout, such as the Pimironi Pico LiPo and the Waveshare RP2040-Plus.
+:::info Pico clones
+
+The Pico pinout also works for clone boards with the same shape and pins, such as the Pimoroni Pico LiPo and the Waveshare RP2040-Plus.
 
 :::
 
 ![Raspberry Pi Pico Pinout](../assets/wiring/RaspberryPiPico_Pinout.svg)
 
-## SparkFun Pro Micro - RP2040
+:::note
 
-![SparkFun Pro Micro - RP2040 Pinout](../assets/wiring/SparkFunProMicroRP2040_Pinout.svg)
+"Pico pin" is the number of the hole on the board, counted from 1 at the top left, down the left side to 20, then from 21 at the bottom right up to 40. It is not the same as the GPIO number.
 
-## Waveshare RP2040-Zero
+:::
 
-![Waveshare RP2040-Zero Pinout](../assets/wiring/WaveshareRP2040Zero_Pinout.svg)
+## How a button is wired
 
-## Adafruit KB2040
+Every button, switch or anything else acting as a gate connects to a GPIO pin and any `GND` (ground) pin on the Pico.
 
-![Adafruit KB2040 Pinout](../assets/wiring/AdafruitKB2040_Pinout.svg)
+When you press the button, it connects the GPIO pin to ground, and GP2040-CE sees the press. GP2040-CE turns on a pull-up inside the Pico for every button pin, so you do not need any resistors.
 
-## Seeed XIAO RP2040
-
-![Adafruit KB2040 Pinout](../assets/wiring/SeeedXIAORP2040_Pinout.png)
-
-# Buttons
-
-GP2040-CE configures the input GPIO pins to be pulled up, expecting the button to short the pin to the ground when pressed.
-
-You can either wire each button using two wires (one to the GPIO pin, the other to the ground):
+You can give every button its own ground wire:
 
 ![Buttons connected separately to GPIO and ground](../assets/wiring/Separate_buttons_schematic.png)
 
-Or you can chain the groud wire from button to button, e. g. by crimping two wires at once to a FASTON terminal or by soldering two wires to a button pin. The other contact of each button must be connected to a separate GPIO pin:
+Or chain one ground wire from button to button, so only one wire goes back to the Pico. This is how most arcade sticks are wired. Crimp two wires into one connector, or connect two wires to the same terminal:
 
 ![Buttons connected using chained ground wire](../assets/wiring/Chained_button_schematic.png)
 
-# PWM LEDs
+:::tip Any button can go on any pin
 
-The PWM player LED pins are configured similarly: the pin is shorted to the ground when active and pulled up otherwise. This means the LED anodes must be connected to the +3.3V output of the microcontroller and each cathode to its GPIO pin, in an arrangement called common anode. A current-limiting resistor must be inserted into the circuit to protect the GPIO pins; use an online calculator to compute its value if unsure. The maximum safe current is cca 20mA.
+The pins on this page are the defaults for the Pico build. You can wire a button to any free GPIO pin, then tell GP2040-CE which button it is in [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
 
-![How to conect LEDs and buttons to the GPIO](../assets/wiring/LEDs_schematic.png)
+:::
+
+## Example: A full layout
+
+This is the default wiring for the Pico build, laid out like a stickless controller. Point at or tap a button to see its two wires: one to its GPIO pin and one to ground. Point at the display to see its 4 wires. Turn on `Chain the grounds` to see one ground wire shared by every button.
+
+Select the button labels to be displayed in the diagram:
+
+<InputLabelSelector />
+
+<PicoWiring />
+
+### Pins for extras
+
+Not every pin is used by a button. The Pico build keeps some pins ready for extras, covered [below](#adding-extras):
+
+- `GP0` and `GP1` for a [display](#display), as shown in the diagram.
+- `GP15` for a [Turbo LED](#turbo-led), which lights while turbo is on.
+- `GP28` for [RGB LEDs](#rgb-leds), such as lit buttons.
+
+That leaves `GP22`, `GP26` and `GP27` free. For example, you could:
+
+- Add a `Function` button on `GP22`, to use as the Fn button in [hotkeys](../hotkeys.mdx).
+- Add a [USB host port](./usb-host.mdx) on `GP26` and `GP27`, for a keyboard or a console authentication device.
+- Add extra buttons for [macros](../web-configurator/09-macros.mdx).
+- Add a second copy of a button you already have, such as a second <Hotkey buttons={["Up"]} /> or a second <Hotkey buttons={["L3"]} />. This gives it its own GPIO pin instead of wiring it directly to an existing button. That way you can change what it does in the Web Configurator at any time, or set it to do something different in each [profile](../web-configurator/02-gpio-pin-mapping.mdx#profiles).
+
+:::note
+
+You do not need to use every GPIO pin. Any pin you leave unwired simply does nothing.
+
+:::
+
+## Example: A small 10 button build
+
+You only need to wire the buttons you use. A small controller for older games might have:
+
+- <Hotkey buttons={["Up"]} />, <Hotkey buttons={["Down"]} />, <Hotkey buttons={["Left"]} /> and <Hotkey buttons={["Right"]} />
+- <Hotkey buttons={["B1"]} />, <Hotkey buttons={["B2"]} />, <Hotkey buttons={["B3"]} /> and <Hotkey buttons={["B4"]} />
+- <Hotkey buttons={["S2"]} /> and <Hotkey buttons={["A1"]} />
+
+That is 10 buttons, wired to the same pins as the diagram above. The pins you skip stay free. <Hotkey buttons={["A1"]} /> is worth keeping: it opens the Home menu on most consoles, and many [hotkeys](../hotkeys.mdx) use <Hotkey buttons={["S1"]} /> and <Hotkey buttons={["S2"]} />.
+
+## Example: A smaller 7 button build
+
+You can go even smaller, and use a `Function` button with [hotkeys](../hotkeys.mdx) to reach the buttons you did not wire. This build has 7 buttons:
+
+- <Hotkey buttons={["Up"]} />, <Hotkey buttons={["Down"]} />, <Hotkey buttons={["Left"]} /> and <Hotkey buttons={["Right"]} />, on the same pins as the diagram
+- <Hotkey buttons={["B1"]} /> on `GP6` and <Hotkey buttons={["B2"]} /> on `GP7`
+- A `Function` button on `GP22`
+
+Then set it up in the Web Configurator:
+
+1. In [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx), set `GP22` to `Function`.
+2. In [Hotkey Settings](../hotkeys.mdx#setting-up-hotkeys), add a hotkey for each button you need. For example:
+
+| Hotkey                        | Action      | Presses      |
+| :---------------------------- | :---------- | :----------- |
+| <Hotkey buttons={["Function", "B1", "B2"]} /> | `A1 Button` | <Hotkey buttons={["A1"]} /> |
+| <Hotkey buttons={["Function", "B1"]} />       | `S2 Button` | <Hotkey buttons={["S2"]} /> |
+| <Hotkey buttons={["Function", "B2"]} />       | `S1 Button` | <Hotkey buttons={["S1"]} /> |
+
+While you hold the hotkey, the buttons in it are not sent to the game, so <Hotkey buttons={["Function", "B1"]} /> only presses <Hotkey buttons={["S2"]} />.
+
+:::caution Order matters
+
+Hotkeys are checked from the top of the list down, and the first one that matches uses its buttons. Put <Hotkey buttons={["Function", "B1", "B2"]} /> above <Hotkey buttons={["Function", "B1"]} /> and <Hotkey buttons={["Function", "B2"]} /> in Hotkey Settings. If it is below them, they match first and <Hotkey buttons={["A1"]} /> is never pressed.
+
+:::
+
+:::tip
+
+Hold `Function` first, then press the other buttons. If you press another button first, it is sent to the game until `Function` is held too. For <Hotkey buttons={["Function", "B1", "B2"]} />, press <Hotkey buttons={["B1"]} /> and <Hotkey buttons={["B2"]} /> together.
+
+:::
+
+:::note
+
+The [default hotkeys](../hotkeys.mdx#default-hotkeys) use <Hotkey buttons={["S1"]} /> and <Hotkey buttons={["S2"]} />, which this build does not have. Set up the hotkeys you need with `Function` instead.
+
+:::
+
+## Testing your wiring
+
+1. Open the [Web Configurator](../web-configurator/web-configurator.mdx) and go to [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
+2. Click `GPIO Pin viewer`, then press a button. The page shows `Pressed GPIO Pin` with the pin it is wired to.
+3. Check it against your plan, then click `GPIO Pin viewer` again for the next button.
+
+If a button does nothing, check its ground wire first, then that it is on a GPIO pin and not a power pin. If a button seems to be pressed all the time, its pin is touching ground somewhere.
+
+:::tip Optical and other active-high switches
+
+Some switches, such as optical switches, send a signal when pressed instead of connecting to ground. Turn on `Invert Pins` in Pin Mapping and tick the pins they use.
+
+:::
+
+## Adding extras
+
+Extras are optional, but they can add a lot to the overall experience of your controller. Wire your buttons first, test them, then add whichever of these you want. Each one is turned on and set up in the Web Configurator, so nothing happens until you do.
+
+| Extra                     | Pico build pin  | Set up in                                                                                     |
+| :------------------------ | :-------------- | :-------------------------------------------------------------------------------------------- |
+| [Display](#display)       | `GP0`, `GP1`    | [Display Configuration](../web-configurator/07-display-configuration.mdx)          |
+| [Turbo LED](#turbo-led)   | `GP15`          | [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), Turbo   |
+| [RGB LEDs](#rgb-leds)     | `GP28`          | [LED Configuration](../web-configurator/05-led-configuration.mdx)                  |
+| [Player LEDs](#player-leds) | Any free pins | [LED Configuration](../web-configurator/05-led-configuration.mdx)                  |
+
+### Display
+
+GP2040-CE supports a monochrome 128x64 OLED display that uses I²C, with an SSD1306, SH1106 or SH1107 chip. These are the common 0.96" and 1.3" displays with 4 pins. It shows your buttons, the input mode and other settings, and is how you use the [Mini Menu](../mini-menu.mdx).
+
+| Display pin | Pico                  |
+| :---------- | :-------------------- |
+| `GND`       | Any `GND`             |
+| `VCC`       | `3V3`, pin 36         |
+| `SCL`       | `GP1`, pin 2          |
+| `SDA`       | `GP0`, pin 1          |
+
+:::caution
+
+Check the pin order printed on your display before you wire it. Some displays put `VCC` and `GND` the other way round, and wiring power backwards can damage the display.
+
+:::
+
+Then turn it on in [Display Configuration](../web-configurator/07-display-configuration.mdx). If the picture is upside down, change `Flip Display` there.
+
+### Turbo LED
+
+A Turbo LED lights while turbo is on, so you can see at a glance when it is active. The Pico build uses `GP15`, pin 20.
+
+The Turbo LED is wired the opposite way to [player LEDs](#player-leds). GP2040-CE turns the pin on to light it:
+
+- The LED's anode goes to `GP15`, through a resistor.
+- The LED's cathode goes to any `GND`.
+
+In the Turbo add-on, in [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), set `Turbo LED Type` to `PWM` and `Turbo LED GPIO Pin` to the pin you used. See [Turbo](../add-ons/turbo.mdx) for more.
+
+### RGB LEDs
+
+RGB LEDs light your buttons or case in any color, with effects that react to your presses. GP2040-CE uses addressable RGB LEDs (WS2812 and compatible), chained one after another, so the whole chain needs only one data pin. The Pico build uses `GP28`, pin 34.
+
+| LED wire | Pico            |
+| :------- | :-------------- |
+| `DIN`    | `GP28`, pin 34  |
+| `5V`     | `VBUS`, pin 40  |
+| `GND`    | Any `GND`       |
+
+Each LED's `DOUT` goes to the next LED's `DIN`. Set the data pin, `LED Format` and brightness in [LED Configuration](../web-configurator/05-led-configuration.mdx), then lay out which LED belongs to which button. See [RGB LEDs](../rgb-leds.mdx) for the effects.
+
+:::tip
+
+Start with `Max Brightness` low. Many LEDs at full brightness can draw more power than a USB port is happy to give.
+
+:::
+
+### Player LEDs
+
+Player LEDs show which player your controller is, like the lights on a console controller. GP2040-CE supports up to 4, each on its own free GPIO pin.
+
+Player LEDs are wired the other way round from what you might expect. GP2040-CE pulls the pin low to light them:
+
+- Each LED's anode goes to the Pico's `3V3` pin, pin 36.
+- Each LED's cathode goes to its GPIO pin, through a resistor.
+
+Set `Player LED Type` to `PWM` and pick a pin for each LED in [LED Configuration](../web-configurator/05-led-configuration.mdx).
+
+![How to connect LEDs and buttons to the GPIO](../assets/wiring/LEDs_schematic.png)
+
+:::caution Always use a resistor
+
+Every single-color LED, Turbo or player, needs a resistor in line to protect the Pico. Check the datasheet for the LED you are using, and use an LED resistor calculator to work out the correct resistor for it.
+
+:::

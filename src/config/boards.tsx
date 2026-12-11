@@ -48,7 +48,7 @@ const boards = {
 		{
 			name: 'Adafruit KB2040',
 			configName: 'KB2040',
-			pinout: '/controller-build/wiring#adafruit-kb2040',
+			pinout: null,
 			website: 'https://learn.adafruit.com/adafruit-kb2040',
 			image: '/img/boards/KB2040.jpg',
 			supported: true,
@@ -62,7 +62,7 @@ const boards = {
 		{
 			name: 'Liatris',
 			configName: 'SparkFunProMicro',
-			pinout: '/controller-build/wiring#sparkfun-pro-micro---rp2040',
+			pinout: null,
 			website:
 				'https://splitkb.com/products/liatris',
 			image: '/img/boards/Liatris.jpg',
@@ -80,7 +80,7 @@ const boards = {
 		{
 			name: 'Seeed XAIO RP2040',
 			configName: 'SeeedXIAORP2040',
-			pinout: '/controller-build/wiring#seeed-xiao-rp2040',
+			pinout: null,
 			website:
 				'https://wiki.seeedstudio.com/XIAO-RP2040/',
 			image: '/img/boards/SeeedXIAORP2040.jpg',
@@ -94,7 +94,7 @@ const boards = {
 		{
 			name: 'SparkFun Pro Micro',
 			configName: 'SparkFunProMicro',
-			pinout: '/controller-build/wiring#sparkfun-pro-micro---rp2040',
+			pinout: null,
 			website:
 				'https://learn.sparkfun.com/tutorials/pro-micro-rp2040-hookup-guide',
 			image: '/img/boards/SparkFunProMicro.jpg',
@@ -113,7 +113,7 @@ const boards = {
 		{
 			name: 'Waveshare RP2040-Zero',
 			configName: 'WaveshareZero',
-			pinout: '/controller-build/wiring#waveshare-rp2040-zero',
+			pinout: null,
 			website: 'https://www.waveshare.com/wiki/RP2040-Zero',
 			image: '/img/boards/WaveshareZero.jpg',
 			supported: true,
@@ -143,32 +143,6 @@ const boards = {
 					The ARC Controller is an accessibility controller.{' '}
 					This was designed by TheTrain taking some design ideas from <a href="https://github.com/jfedor2">jfedor2</a>{' '}
 					as well as the universal standards for accessibility controller connectors.
-				</p>
-			),
-		},
-		{
-			name: 'ASi LVL ABC',
-			configName: 'ASiLVLABC',
-			pinout: null,
-			website: 'https://asindo.pro/products/lvl-abc',
-			image: '/img/boards/ASiLVLABC.jpg',
-			category: 'closed',
-			desc: () => (
-				<p>
-					The ASi LVL ABC Controller is a compact leverless controller created by ASIndo.
-				</p>
-			),
-		},
-		{
-			name: 'ASi LVL WASD',
-			configName: 'ASiLVLWASD',
-			pinout: null,
-			website: 'https://asindo.pro/collections/lvl/products/lvl-wasd',
-			image: '/img/boards/ASiLVLWASD.jpg',
-			category: 'closed',
-			desc: () => (
-				<p>
-					The ASi LVL WASD Controller is a compact leverless controller created by ASIndo.
 				</p>
 			),
 		},
@@ -299,34 +273,211 @@ const boards = {
 			),
 		},
 		{
-			name: 'Haute42 Series',
-			configName: 'Haute42COSMOX',
+			name: 'Haute42 COSMOX B16',
+			configName: 'Haute42COSMOXB16',
 			pinout: null,
-			website: 'https://haute42.com/',
-			image: '/img/boards/Haute42.jpg',
-			category: 'closed',
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXB16.jpg',
+			category: 'haute',
 			desc: () => (
 				<p>
-					Configuration for the {' '}
-					<a href="https://haute42.com/">
-					   Haute42 Series
-					</a>
-					. The Haute42 products are all compatible with the same configuration file.
-					These products include the Haute42 Pad M Series, T Series, G Series, and mini. 
+					Configuration for the Haute42 COSMOX B16.
 				</p>
 			),
 		},
 		{
-			name: 'HautePad M Lite',
+			name: 'Haute42 COSMOX C16',
+			configName: 'Haute42COSMOXC16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXC16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX C16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX C16-S',
+			configName: 'Haute42COSMOXC16S',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXC16S.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX C16-S.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX C-AS',
+			configName: 'Haute42COSMOXCAS',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXCAS.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX C-AS.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX C-AS Analog',
+			configName: 'Haute42COSMOXCASAnalog',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXCAS.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX C-AS Analog.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX C-AS Lite',
+			configName: 'Haute42COSMOXCASLite',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXCASLite.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX C-AS Lite.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX C-AT',
+			configName: 'Haute42COSMOXCAT',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXCAT.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX C-AT.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX E16',
+			configName: 'Haute42COSMOXE16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXE16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX E16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX G12',
+			configName: 'Haute42COSMOXG12',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXG12.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX G12.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX G13',
+			configName: 'Haute42COSMOXG13',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXG13.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX G13.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX G16',
+			configName: 'Haute42COSMOXG16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXG16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX G16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX M12+',
+			configName: 'Haute42COSMOXM12Plus',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXM12Plus.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX M12+.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX M13',
+			configName: 'Haute42COSMOXM13',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXM13.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX M13.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX M16',
+			configName: 'Haute42COSMOXM16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXM16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX M16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX M16+',
+			configName: 'Haute42COSMOXM16Plus',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXM16Plus.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX M16+.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX M Lite',
 			configName: 'Haute42COSMOXMLite',
 			pinout: null,
-			website: 'https://cosmoxgaming.com/m-lite/',
+			website: 'https://haute42-cosmox.com/',
 			image: '/img/boards/Haute42COSMOXMLite.jpg',
-			category: 'closed',
+			category: 'haute',
 			desc: () => (
 				<p>
 					Configuration for the {' '}
-					<a href="https://cosmoxgaming.com/m-lite/">
+					<a href="https://haute42-cosmox.com/">
 					   HautePad M Lite
 					</a>
 					. The HautePad M Lite product contains special case RGB code specific to the M-Lite.
@@ -335,16 +486,16 @@ const boards = {
 			),
 		},
 		{
-			name: 'HautePad M Ultra',
+			name: 'Haute42 COSMOX M Ultra',
 			configName: 'Haute42COSMOXMUltra',
 			pinout: null,
-			website: 'https://cosmoxgaming.com/m-ultra/',
+			website: 'https://haute42-cosmox.com/',
 			image: '/img/boards/Haute42COSMOXMUltra.jpg',
-			category: 'closed',
+			category: 'haute',
 			desc: () => (
 				<p>
 					Configuration for the {' '}
-					<a href="https://cosmoxgaming.com/m-ultra/">
+					<a href="https://haute42-cosmox.com/">
 					   HautePad M Ultra
 					</a>
 					. The HautePad M Ultra product contains special case RGB code specific to the M Ultra.
@@ -353,19 +504,201 @@ const boards = {
 			),
 		},
 		{
-			name: 'HautePad X (Analog Configuration)',
+			name: 'Haute42 COSMOX M Ultra Gen 2',
+			configName: 'Haute42COSMOXMUltraGen2',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXMUltraGen2.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX M Ultra Gen 2.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX Mini',
+			configName: 'Haute42COSMOXMini',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXMini.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX Mini.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX P12',
+			configName: 'Haute42COSMOXP12',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXP12.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX P12.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX R16',
+			configName: 'Haute42COSMOXR16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXR16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX R16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX S13',
+			configName: 'Haute42COSMOXS13',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXS13.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX S13.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX S16',
+			configName: 'Haute42COSMOXS16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXS16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX S16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX T12',
+			configName: 'Haute42COSMOXT12',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXT12.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX T12.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX T13',
+			configName: 'Haute42COSMOXT13',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXT13.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX T13.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX T16',
+			configName: 'Haute42COSMOXT16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXT16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX T16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX U12',
+			configName: 'Haute42COSMOXU12',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXU12.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX U12.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX U16',
+			configName: 'Haute42COSMOXU16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXU16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX U16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX V16',
+			configName: 'Haute42COSMOXV16',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXV16.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX V16.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX X Series',
+			configName: 'Haute42COSMOXX',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXX.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX X Series.
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX X Series Analog',
 			configName: 'Haute42COSMOXXAnalog',
 			pinout: null,
-			website: 'https://cosmoxgaming.com/x/',
+			website: 'https://haute42-cosmox.com/',
 			image: '/img/boards/Haute42COSMOXXAnalog.jpg',
-			category: 'closed',
+			category: 'haute',
 			desc: () => (
 				<p>
 					Configuration for the {' '}
-					<a href="https://cosmoxgaming.com/x/">
+					<a href="https://haute42-cosmox.com/">
 					   HautePad X Series in Analog Configuration
 					</a>
 					. The HautePad X Series with the analog attachment requires a special configuration file to work immediately. 
+				</p>
+			),
+		},
+		{
+			name: 'Haute42 COSMOX X-Move',
+			configName: 'Haute42COSMOXXMove',
+			pinout: null,
+			website: 'https://haute42-cosmox.com/',
+			image: '/img/boards/Haute42COSMOXXMove.jpg',
+			category: 'haute',
+			desc: () => (
+				<p>
+					Configuration for the Haute42 COSMOX X-Move.
 				</p>
 			),
 		},
@@ -556,7 +889,7 @@ const boards = {
 			name: 'Reflex CTRL Genesis 6',
 			configName: 'ReflexCtrlGenesis6',
 			pinout: null,
-			website: 'https://github.com/misteraddons/Reflex-CTRL',
+			website: 'https://misteraddons.com/products/reflex-ctrl',
 			image: '/img/boards/ReflexCTRLGenesis6.png',
 			category: 'open',
 			desc: () => (
@@ -572,7 +905,7 @@ const boards = {
 			name: 'Reflex CTRL NES',
 			configName: 'ReflexCtrlNES',
 			pinout: null,
-			website: 'https://github.com/misteraddons/Reflex-CTRL',
+			website: 'https://misteraddons.com/products/reflex-ctrl',
 			image: '/img/boards/ReflexCTRLNES.png',
 			category: 'open',
 			desc: () => (
@@ -588,7 +921,7 @@ const boards = {
 			name: 'Reflex CTRL SNES',
 			configName: 'ReflexCtrlSNES',
 			pinout: null,
-			website: 'https://github.com/misteraddons/Reflex-CTRL',
+			website: 'https://misteraddons.com/products/reflex-ctrl',
 			image: '/img/boards/ReflexCTRLSNES.png',
 			category: 'open',
 			desc: () => (
@@ -604,7 +937,7 @@ const boards = {
 			name: 'Reflex CTRL Saturn',
 			configName: 'ReflexCtrlSaturn',
 			pinout: null,
-			website: 'https://github.com/misteraddons/Reflex-CTRL',
+			website: 'https://misteraddons.com/products/reflex-ctrl',
 			image: '/img/boards/ReflexCTRLSaturn.png',
 			category: 'open',
 			desc: () => (
@@ -620,7 +953,7 @@ const boards = {
 			name: 'Reflex CTRL Virtual Boy',
 			configName: 'ReflexCtrlVB',
 			pinout: null,
-			website: 'https://github.com/misteraddons/Reflex-CTRL',
+			website: 'https://misteraddons.com/products/reflex-ctrl',
 			image: '/img/boards/ReflexCTRLVB.png',
 			category: 'open',
 			desc: () => (
@@ -689,7 +1022,7 @@ const boards = {
 			desc: () => (
 				<p>
 					Configuration for the{' '}
-					<a href="https://https://scrubtier.co.uk/">
+					<a href="https://scrubtier.co.uk/">
 						ScrubTier BentoBox v1 and v2 as well as the GGEZStick Keebfighters
 					</a>
 					.
@@ -707,21 +1040,6 @@ const boards = {
 				<p>
 					The SGF stickless controllers are inspired by the open-source
 					flatbox rev4 design by jfedor.
-				</p>
-			),
-		},
-		{
-			name: 'Stress',
-			configName: 'Stress',
-			pinout: null,
-			website: 'https://github.com/GroooveBob/Stress',
-			image: '/img/boards/Stress.jpg',
-			category: 'open',
-			desc: () => (
-				<p>
-					A small and portable PCB-as-a-controller designed by{' '}
-					<a href="https://github.com/GroooveBob">GroooveBob</a> using the
-					Waveshare RP-2040-Zero.
 				</p>
 			),
 		},

@@ -2,277 +2,254 @@
 title: Console Compatibility
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
+# pagination_next: null
+# pagination_prev: null
 toc_min_heading_level: 2
-toc_max_heading_level: 4
-description: "FAQ related to Console Compatibility. Now supports Playstation 4, Playstation 5, Xbox One, Xbox Series S, and Xbox Series S"
+toc_max_heading_level: 3
+description: "How to use GP2040-CE on PlayStation 4, PlayStation 5, Xbox 360, Xbox One and Xbox Series consoles, and which authentication devices work."
 ---
 
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
+import OledScreen from "@site/src/components/OledScreen";
 
-# FAQ: Console Compatibility
+# Console Compatibility
 
-GP2040-CE supports a wide variety of consoles and the most common questions regarding console compatibility are listed below.
+Most consoles work with GP2040-CE straight away. PlayStation 4, PlayStation 5, Xbox One and Xbox Series consoles check that a controller is licensed, so they need extra steps or an authentication device.
 
-## General
+| Console                       | Input mode                                  | What you need                                                         |
+| :---------------------------- | :------------------------------------------ | :-------------------------------------------------------------------- |
+| PC                            | `XInput`                                    | Nothing                                                               |
+| Nintendo Switch               | `Nintendo Switch` or<br />`Nintendo Switch Pro` | Nothing                                                               |
+| Nintendo Switch 2             | `Nintendo Switch 2 Pro`                     | Nothing                                                               |
+| PlayStation 3                 | `PS3`                                       | Nothing                                                               |
+| PlayStation 4 (as a DualShock 4) | `PS4`                                     | Key files, or an [authentication device](#which-devices-work-on-playstation) |
+| PlayStation 4 (as a licensed third-party controller) | `PS4` or `PS5`        | An [authentication device](#which-devices-work-on-playstation)        |
+| PlayStation 5                 | `PS5`                                       | An [authentication device](#which-devices-work-on-playstation)        |
+| Original Xbox                 | `Original Xbox`                             | Nothing                                                               |
+| Xbox 360                      | `XInput`                                    | Nothing                                                               |
+| Xbox One and Xbox Series X/S  | `Xbox One`                                  | An [authentication device](#which-devices-work-on-xbox-one)           |
 
-### Is there additional latency when using the Host USB authentication for PS4, PS5, and Xbox One?
+See [Input Mode Settings](../web-configurator/01-settings.mdx#input-mode-settings) to choose an input mode.
 
-As long as Host USB authentication is configured correctly and the passthrough authentication device is properly plugged into the controller, there should be no additional latency. The passthrough authentication device is used solely for authentication without processing inputs and inputs come directly from the GP2040-CE firmware.
+## Authentication devices
 
-### How do I plug in my passthrough authentication device for PS4, PS5, and Xbox One Input Modes?
+<a id="general"></a>
 
-When using converters and adapters with PS4, PS5, and Xbox One Input Modes, you plug the device directly into the controller through a USB host port. You do not plug anything else into the converter/adapter.
+### How do I plug in an authentication device?
+
+<a id="how-do-i-plug-in-my-passthrough-authentication-device-for-ps4-ps5-and-xbox-one-input-modes"></a>
+
+Plug the authentication device into the [USB host port](../controller-build/usb-host.mdx) on your controller, then plug your controller into the console. Do not plug anything else into the authentication device.
 
 ```mermaid
 graph LR
-Converter/Adapter/Dongle -- USB Port <br> on controller --> Controller([Controller]) -- USB Port <br> on console --> Console{{Console}}
+Converter/Adapter/Dongle -- USB Port <br> on controller --- Controller([Controller]) -- USB Port <br> on console --- Console{{Console}}
 ```
 
-<br />
+:::caution Do not plug your controller into the device
 
-:::caution Incorrect Usage of Converters/Adapters with Passthrough Add-ons
-
-Many users incorrectly plug their controllers into the converters/adapters and then plug the converter/adapter into the console. This is not how passthrough authentication is intended to be used and will result in additional latency as inputs are processed by the converter/adapter.
-
-Do not plug the converter/adapter as shown below.
+Do not plug your controller into the authentication device and then the device into the console. Your inputs then go through the device, which adds latency. This is not how GP2040-CE uses it.
 
 ```mermaid
 graph LR
-Controller([Controller]) -- USB Port <br> on Converter --> Converter/Adapter/Dongle -- USB Port <br> on console --> Console{{Console}}
+Controller([Controller]) -- USB Port <br> on Converter --- Converter/Adapter/Dongle -- USB Port <br> on console --- Console{{Console}}
 ```
 
 :::
 
-## Playstation
+### Does an authentication device add latency?
 
-### Why does my controller stop responding after a while on PS4 or PS5?
+<a id="is-there-additional-latency-when-using-the-host-usb-authentication-for-ps4-ps5-and-xbox-one"></a>
 
-PlayStation 4 and PlayStation 5 use an authentication mechanism to ensure only authorized controllers are used on the console. If a device doesn't implement this authentication mechanism, the controller is subject to an 8-minute timeout.
+No. When it is plugged into the controller's USB host port, the device only answers the console's authentication checks. Your inputs go straight from GP2040-CE to the console.
 
-Using PS4 Input Mode on a PC does not result in any timeout behavior, but note that XInput is the suggested mode on PC for best compatibility.
+### Can I use a USB hub on the USB host port?
 
-### What is the 8-Minute Timeout?
+<a id="experimental-usb-hub-support"></a>
 
-The 8-minute timeout works like this:
+GP2040-CE supports USB hubs, so you can plug in more than one device, such as an authentication device and a keyboard. Not every hub works, and we cannot recommend a specific hub. A hub and several devices can draw a lot of power. See [Using a USB hub](../controller-build/usb-host.mdx#using-a-usb-hub).
 
-1. Plug your controller into the PS4/5
-2. Press the PS button to initialize the controller
-3. Play for roughly 8 minutes
-4. Console rejects the controller due to failed authentication
-5. User unplugs their non-functional controller
-6. Go back to step 1 and repeat
+## PlayStation 4 and PlayStation 5
 
-### How do I avoid the 8-Minute Timeout?
+<a id="playstation"></a>
+<a id="how-do-i-get-my-gp2040-ce-unit-to-work-on-a-playstation-4-or-playstation-5"></a>
 
-GP2040-CE provides multiple methods for you to avoid the 8-Minute Timeout. The recommended method will depend on whether you are using your controller on Playstation 4 or Playstation 5.
+### Why does my controller stop working after about 8 minutes?
 
-For PS4, you can either use the [PS4 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) or the [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings).
+<a id="what-is-the-8-minute-timeout"></a>
+<a id="how-do-i-avoid-the-8-minute-timeout"></a>
+<a id="why-does-my-controller-stop-responding-after-a-while-on-ps4-or-ps5"></a>
 
-For PS5 you can **only** use the [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings).
+PlayStation 4 and PlayStation 5 check about every 30 seconds that a controller is licensed. If the check keeps failing, the console stops listening to the controller after about 8 minutes. The only way back is to unplug the controller and plug it in again.
 
-### How do I get my GP2040-CE unit to work on a Playstation 4 or Playstation 5?
+To stop this, use `PS4` or `PS5` mode with key files or an authentication device, as below. PS4 mode on a PC has no timeout, but `XInput` is the better mode on a PC.
 
-For Playstation 4 compatibility, you will need to use either the [PS4 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) or the [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings).
+### Which mode should I use?
 
-For Playstation 5 compatibility, you **cannot** use the [PS4 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings). You will need to use the [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings)
+<a id="what-is-the-ps4-input-mode"></a>
 
-### What is the PS4 Input Mode?
+| Console                                         | Mode           | Authentication                                                                              |
+| :---------------------------------------------- | :------------- | :------------------------------------------------------------------------------------------ |
+| PS4 (as a DualShock 4)                           | `PS4`          | `Uploaded Key Files`, or `Host USB` with an authentication device                            |
+| PS4 (as a licensed third-party controller)       | `PS4` or `PS5` | `Host USB` with an [authentication device](#which-devices-work-on-playstation)              |
+| PS5                                             | `PS5`          | `Host USB` with an [authentication device](#which-devices-work-on-playstation)              |
 
-The PS4 Input Mode is an input mode that grants GP2040-CE compatibility with the Playstation 4 console. You can either use uploaded key files or a Host USB port with a passthrough authentication device to bypass the 8-minute Timeout.
+On a PS5:
 
-<Tabs groupId="authentication-settings" defaultValue="host-usb">
+- **PS4 mode, as a DualShock 4,** only works on the PS5 home screen and in PS4 games. It does not work in PS5 games.
+- **PS4 mode, as a licensed third-party controller,** works on the PS5 home screen and in PS4 games, and also in PS5 games that support legacy controllers.
 
-<TabItem value="upload-key-file" label="Uploaded Key File" default>
+Set the authentication in [Additional PS4 Settings](../web-configurator/01-settings.mdx#additional-ps4-settings) or [Additional PS5 Settings](../web-configurator/01-settings.mdx#additional-ps5-settings).
 
-- `Private Key (PEM)` - Choose your PEM file.
-- `Serial Number (16 Bytes in Hex Ascii)` - Choose your serial number file.
-- `Signature (256 Bytes in Binary)` - Choose your signature file.
+### How does PS5 mode work?
 
-It was built using the efforts of another open source firmware project named [Passing Link](https://github.com/passinglink/passinglink). The team behind Passing Link are in no way affiliated with the GP2040-CE project, however the work and information they've made available was greatly appreciated so we could bring this highly-requested feature to our users.
+<a id="what-is-the-ps5-input-mode"></a>
 
-For more information, refer to [PS4 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) in the `Web Configurator - Settings` section of the documentation.
+When your controller is plugged in, PS5 mode checks which authentication device is on the USB host port, and connects in the way that device supports:
 
-</TabItem>
+- **A PS5 authentication device**, such as the MagicBoots S5 or the P5General: your controller connects as a PS5 controller.
+- **A PS4 authentication device**, such as the MagicBoots PS4: your controller connects as a licensed PS4 arcade stick. On a PS5 this only works in games that support PS4 arcade sticks or other "categorized" PS4 controllers. Many fighting and racing games do.
 
-<TabItem value="host-usb" label="Host USB" default>
+If you swap the device while the controller is plugged in, PS5 mode reconnects in the new way.
 
-:::note Additional Hardware Required
+### Which devices work on PlayStation?
 
-- [USB Host Port](../controller-build/usb-host.mdx)
-- PS4/PS5 Authentication Device
+<a id="what-controller-or-dongle-do-i-use-for-host-usb-with-ps4-and-ps5-input-modes"></a>
+
+These devices are known to work. Other devices may work, but we cannot recommend any others.
+
+| Device                                                                                       | Connects as                | Notes                                                                                   |
+| :------------------------------------------------------------------------------------------- | :------------------------- | :-------------------------------------------------------------------------------------- |
+| MagicBoots S5                                                                                | PS5&nbsp;controller             | Update the dongle to Mayflash's firmware V1.08 first.<br />Older firmware does not work.     |
+| P5General                                                                                    | PS5&nbsp;controller             |                                                                                         |
+| [MagicBoots FPS Adapter for PS4 v1.1](https://www.mayflash.com/product/MAGPS4.html)          | PS4&nbsp;arcade&nbsp;stick           | Also works in `PS4` mode.                                                               |
+| PXN N5                       | PS4&nbsp;arcade&nbsp;stick           | Also works in `PS4` mode.                                                               |
+| Licensed PS4 arcade sticks                                                                   | PS4&nbsp;arcade&nbsp;stick           | Also works in `PS4` mode.                                                               |
+
+:::caution Controllers that do not work
+
+DualShock 4, DualSense, DualSense Edge and other licensed PS5 controllers do not work as authentication devices.
 
 :::
 
-In order to use this setting, a USB Peripheral must be configured in [Web Configurator > Peripheral Mapping > USB Host](../web-configurator/menu-pages/03-peripheral-mapping.mdx#usb-host).
+### How do I know authentication is working?
 
-Once the USB Peripheral is configured, you need to plug in the dongle, converter, or categorized licensed PS4 controller into the USB A port on your GP2040-CE device.
+<a id="how-do-i-know-the-ps4-or-ps5-input-mode-is-working"></a>
 
-</TabItem>
-</Tabs>
+If you have a display, the input mode on the status bar, at the top left, changes once your controller has authenticated.
 
-#### How do I get the necessary keys and files for the PS4 Input Mode - Uploaded Key File?
+**PS4 mode**
 
-The GP2040-CE project will not provide **_any_** files or information related to acquiring these keys and files.
+<OledScreen src={require("../assets/images/oled/oled-auth-ps4.png").default} alt="Status bar showing PS4" caption="PS4: not authenticated yet" />
+<OledScreen src={require("../assets/images/oled/oled-auth-ps4-as.png").default} alt="Status bar showing PS4:AS" caption="PS4:AS: authenticated" />
+
+**PS5 mode**
+
+<OledScreen src={require("../assets/images/oled/oled-auth-ps5.png").default} alt="Status bar showing PS5" caption="PS5: not authenticated yet" />
+<OledScreen src={require("../assets/images/oled/oled-auth-ps5-ms5.png").default} alt="Status bar showing PS5MS5" caption="PS5MS5: a PS5 controller, with a MagicBoots S5" />
+<OledScreen src={require("../assets/images/oled/oled-auth-ps5-p5g.png").default} alt="Status bar showing PS5P5G" caption="PS5P5G: a PS5 controller, with a P5General" />
+<OledScreen src={require("../assets/images/oled/oled-auth-ps5-as.png").default} alt="Status bar showing PS5:AS" caption="PS5:AS: a PS4 arcade stick, with a PS4 authentication device" />
+
+Without a display:
+
+- **As a PS5 controller** (`PS5MS5` or `PS5P5G`), you know within about 1 minute. If authentication fails, the controller stops accepting inputs.
+- **As a PS4 controller or arcade stick** (`PS4:AS` or `PS5:AS`), play for more than 8 minutes. If the controller still works, it has authenticated.
+
+The MagicBoots FPS Adapter for PS4 and the PXN N5 also have a light that flashes at first, then stays on once the device is ready.
+
+### Can I unplug the authentication device once I am playing?
+
+<a id="can-i-remove-the-ps4ps5-authentication-device-once-i-have-plugged-in-my-controller"></a>
+
+No. PlayStation consoles keep checking while you play. If you unplug the device:
+
+- **As a PS5 controller** (`PS5MS5` or `PS5P5G`), the controller stops working within about 1 minute.
+- **As a PS4 controller or arcade stick** (`PS4:AS` or `PS5:AS`), the controller stops working after about 8 minutes.
+
+### Where do I get key files for PS4 mode?
+
+<a id="how-do-i-get-the-necessary-keys-and-files-for-the-ps4-input-mode---uploaded-key-file"></a>
+
+The GP2040-CE project does not provide key files, or any information on how to get them.
 
 :::danger
 
-**Do not ask via any of communication channels (e.g. social media, direct messages, Github Issues, GP2040-CE Discord) as this will result in a permanent blacklist/ban.**
+**Do not ask for key files anywhere, including social media, direct messages, GitHub Issues or the GP2040-CE Discord. Asking will get you permanently banned.**
 
 :::
-
-### What is the PS5 Input Mode?
-
-PS5 Input Mode is an input mode that grants GP2040-CE compatibility with the Playstation 4 or Playstation 5 console by using a compatible controller or dongle to answer authentication.
-
-<Tabs groupId="authentication-settings" defaultValue="host-usb">
-
-<TabItem value="host-usb" label="Host USB" default>
-
-:::note Additional Hardware Required
-
-- [USB Host Port](../controller-build/usb-host.mdx)
-- PS4/PS5 Authentication Device
-
-:::
-
-In order to use this setting, a USB Peripheral must be configured in [Web Configurator > Peripheral Mapping > USB Host](../web-configurator/menu-pages/03-peripheral-mapping.mdx#usb-host).
-
-Once the USB Peripheral is configured, you need to plug in the dongle, converter, or categorized licensed PS4 controller into the USB A port on your GP2040-CE device.
-
-</TabItem>
-</Tabs>
-
-For more information, refer to [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings) in the `Web Configurator - Settings` section of the documentation.
-
-#### What controller or dongle do I use for Host USB with PS4 and PS5 Input Modes?
 
 :::note
 
-The list of devices is shared between PS4 and PS5 as the controller is authenticating as a licensed, "categorized" PS4 controller. If it works for PS5, it will work for PS4 as well.
+PS4 key file support was built with help from the work of [Passing Link](https://github.com/passinglink/passinglink), another open source firmware project. The Passing Link team is not part of GP2040-CE, but we are grateful for the work and information they shared.
 
 :::
 
-There are a number of devices that the PS5 recognizes as a "categorized" controller (e.g. arcade stick, racing wheel, flight sim joystick, etc.) where the developer of the game has supported the use of "categorized" controllers. These devices have the `NXP7105` chips that allow them to authenticate with PS5 consoles.
+### Why does my controller not do anything until I press A1?
 
-Any USB device that works as a categorized PS4 controller (arcade stick/racing wheel/flight sim joystick) or a USB dongle that allows a controller to authenticate should work with PS Passthrough. Note that this functionality is not present in all games, but is common in fighting games and racing simulators.
-
-Some devices that do work for PS5 include, but are not limited to;
-
-- [MagicBoots FPS Adapter Joystick Converter for PS4 v1.1](https://www.mayflash.com/product/MAGPS4.html)
-- [N5 for PXN Game Steering Wheel](https://pxn-game.com/products/n5-for-pxn-game-steering-wheel)
-- Licensed PS4 Arcade Sticks
-
-Because your experience and purchased products may vary, GP2040-CE will not provide additional specific recommendations beyond these known working devices.
-
-:::caution Incompatible Controllers
-
-The following controllers are not supported at all with the PS4 and PS5 Input Modes
-
-- DualShock 4
-- DualSense
-- DualSense Edge
-- Other licensed PS5 controllers
-
-:::
-
-#### How do I know the PS4 or PS5 Input Mode is working?
-
-If you're using an OLED display,
-
-- **PS4 Input Mode** - The displayed input mode will change from `PS4` to `PS4:AS` to indicate your device has successfully authenticated with the PS4 console
-- **PS5 Input Mode**- the input mode will change from `PS5` to `PS5:AS` to indicate your device has successfully authenticated with the PS4 console
-
-Otherwise the common option is to plug the controller into a PS4 or PS5 and wait 8 minutes to verify that the controller is still responding afterwards.
-
-:::info
-
-For the MagicBoots Adapter and N5 listed above, there is an indicator light on the dongle that should flash on boot and then become solid after a moment. If the indicator light is on and solid, your controllers _should_ be compatible with PS5 at that point and not time out.
-
-:::
-
-#### Can I remove the PS4/PS5 authentication device once I have plugged in my controller?
-
-Playstation consoles repeatedly send authorization requests every 30 seconds or so. If the request fails (i.e. there is no passthrough authentication device plugged in), in about 8 minutes, the controller will stop responding. Once this happens, the only option is to either reset the controller or unplug and then plug the controller back into the console.
+After you plug in a controller in PS4 or PS5 mode, press <code>A1</code> (the PS button) once so the console registers it.
 
 ## Xbox 360
 
-### How do I get my GP2040-CE unit to work on an Xbox 360?
+<a id="what-is-the-xbox-360-input-mode"></a>
 
-For Xbox 360 compatibility, you will need to use the [XInput](../web-configurator/menu-pages/01-settings.mdx). XInput mode will change to Xbox 360 automatically when an appropriate Xbox 360 dongle is connected.
+### How do I use my controller on an Xbox 360?
 
-### What is the Xbox 360 Input Mode?
+<a id="how-do-i-get-my-gp2040-ce-unit-to-work-on-an-xbox-360"></a>
 
-Xbox 360 Mode through XInput grants GP2040-CE compatibility with the Xbox 360.
+Use `XInput` mode. It works on a retail Xbox 360 with no extra hardware, because GP2040-CE handles the Xbox 360's authentication itself. 
 
-For more information, refer to [Xbox 360 Input Mode](../web-configurator/menu-pages/01-settings.mdx) in the `Web Configurator - Add-ons` section of the documentation.
+If you would rather use an Xbox 360 authentication device, set the XInput authentication to `Host USB` in [Input Mode Settings](../web-configurator/01-settings.mdx#input-mode-settings) and plug the device into your [USB host port](../controller-build/usb-host.mdx).
 
-## Xbox One, Xbox Series S, and Xbox Series X
+### How do I know authentication is working?
 
-### How do I get my GP2040-CE unit to work on a Xbox One, Xbox Series S, or Xbox Series X?
+If you have a display, the status bar changes once your controller has authenticated with an Xbox 360.
 
-For Xbox One, Xbox Series S, or Xbox Series X compatibility, you will need to use the [Xbox One Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-xbox-one-settings)
+<OledScreen src={require("../assets/images/oled/oled-auth-xinput.png").default} alt="Status bar showing XINPUT" caption="XINPUT: not authenticated, or not on an Xbox 360" />
+<OledScreen src={require("../assets/images/oled/oled-auth-xb360.png").default} alt="Status bar showing XB360" caption="XB360: authenticated with an Xbox 360" />
 
-### What is the Xbox One Input Mode?
+## Original Xbox
 
-:::caution Additional Hardware Required
+### How do I use my controller on an original Xbox?
 
-- [USB Host Port](../controller-build/usb-host.mdx)
-- Xbox One Authentication Device
+Use `Original Xbox` mode. You need an adapter from USB to the original Xbox controller connector.
 
-:::
+## Xbox One and Xbox Series X/S
 
-Xbox One Input Mode grants GP2040-CE compatibility with the Xbox One, Xbox Series S, or Xbox Series X by using a compatible dongle to answer authentication.
+<a id="xbox-one-xbox-series-s-and-xbox-series-x"></a>
+<a id="what-is-the-xbox-one-input-mode"></a>
 
-For more information, refer to [Xbox One Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-xbox-one-settings) in the `Web Configurator - Add-ons` section of the documentation.
+### How do I use my controller on an Xbox One or Xbox Series X/S?
 
-### What controller or dongle do I use for Xbox One Input Mode?
+<a id="how-do-i-get-my-gp2040-ce-unit-to-work-on-a-xbox-one-xbox-series-s-or-xbox-series-x"></a>
 
-Some devices that do work for Xbox One Input Mode are currently limited to the following;
+Use `Xbox One` mode, with an authentication device plugged into your [USB host port](../controller-build/usb-host.mdx). It does not work without one. See [Additional Xbox One Settings](../web-configurator/01-settings.mdx#additional-xbox-one-settings).
 
-- [MagicBoots FPS Adapter Joystick Converter for Xbox One](https://www.mayflash.com/product/MAGONE.html)
+### Which devices work on Xbox One?
+
+<a id="what-controller-or-dongle-do-i-use-for-xbox-one-input-mode"></a>
+
+These work as authentication devices:
+
+- Xbox Wireless Controllers and Xbox Elite controllers, for Xbox One and Xbox Series X/S, plugged in with a USB cable.
+- Some licensed third-party Xbox One and Xbox Series controllers. We do not have a list of which ones work.
+- [MagicBoots FPS Adapter for Xbox One](https://www.mayflash.com/product/MAGONE.html)
 - [Magic-X Wireless Bluetooth USB Adapter](https://www.mayflash.com/product/magic_x.html)
+- Haute42 BooterX
 
-Because your experience and purchased products may vary, GP2040-CE will not provide additional specific recommendations beyond these known working devices.
+Other devices may work, but we cannot recommend any others.
 
-:::caution Xbox One Controllers
+### How do I know authentication is working?
 
-Xbox Wireless Controllers, Xbox One Elite Controllers, and other licensed Xbox One controllers will not work with this add-on.
+<a id="how-do-i-know-the-xbox-one-input-mode-add-on-is-working"></a>
 
-:::
+If you have a display, the status bar changes once your controller has authenticated.
 
-### How do I know the Xbox One Input Mode add-on is working?
+<OledScreen src={require("../assets/images/oled/oled-auth-xbone-wait.png").default} alt="Status bar showing XBON*" caption="XBON*: not authenticated yet" />
+<OledScreen src={require("../assets/images/oled/oled-auth-xbone.png").default} alt="Status bar showing XBONE" caption="XBONE: authenticated" />
 
-Because of the numerous devices to be used for passthrough authentication, there is not just one way to verify that the input mode is working without plugging the controller into a console and attempting to use it.
+The MagicBoots adapter's light flashes at first, then stays on once it is ready. The Magic-X adapter's light keeps flashing, even when it is working.
 
-For the MagicBoots Adapter listed above, there is an indicator light on the dongle that should flash on boot and then become solid after a moment. If the indicator light is on and solid, your controllers _should_ be compatible and you may use your controller as intended.
+### Can I unplug the authentication device once I am playing?
 
-For the Magic-X Adapter listed above, there is an indicator light on the dongle that will continue flashing after the controller boots, unlike the MagicBoots Adapter.
+<a id="can-i-remove-the-xbox-one-authentication-device-once-i-have-plugged-in-my-controller"></a>
 
-### Can I remove the Xbox One authentication device once I have plugged in my controller?
-
-Xbox One, Xbox Series S, and Xbox Series X consoles only perform the authentication process once when the controller is plugged into the console. Once this occurs, the passthrough authentication device can be removed. However, it is still recommended to keep the device plugged in.
-
-## Experimental USB Hub Support
-
-As of v0.7.10 GP2040-CE now includes experimental support for USB hubs which will allow you to connect multiple dongles along with a keyboard at the same time. Please note the following cautions.
-
-:::caution Not all USB hubs are supported
-
-Please note that USB hub support is still very experimental and as such we cannot provide a list of known good USB hubs.
-
-:::
-
-:::caution Be mindful of power draw
-
-A USB hub and multiple connected USB dongles may add considerable load to your setups overall power draw.
-
-:::
-
-:::caution USB Hub Support and the RP2040 Advanced Breakout Board
-
-Through testing we have found that on the RP2040 Advanced Breakout Board it is recommended to disable RGB LEDs via web-config if you are planning to use a USB hub. RGB LEDs can be disabled by changing the GPIO pin to `-1` and saving.
-
-:::
+Yes. Xbox consoles only check once, when the controller is plugged in. We still recommend leaving it plugged in.

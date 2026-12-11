@@ -1,27 +1,62 @@
 ---
+sidebar_position: 24
 title: Reactive LEDs
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to allow the setup of individually reactivate LEDs"
+# pagination_next: null
+# pagination_prev: null
+description: "Light single-color LEDs on your GP2040-CE controller when you press buttons."
 ---
 
-# Reactive LEDs Configuration
+# Reactive LEDs
 
-Purpose: This add-on allows you to setup reactive single color LEDs that are connected to GPIOs.
-![GP2040-CE Configurator - Reactive LEDs](../assets/images/gpc-add-ons-reactive-leds.png)
+![Reactive LEDs add-on](../assets/images/gpc-add-ons-reactive-leds.png)
 
-## Web Configurator Options
+The Reactive LEDs add-on lights up single-color LEDs when you press buttons, such as the LEDs inside lit arcade buttons. You can set up to 10 LEDs, each on its own pin. Each LED can turn on, turn off or fade when its button is pressed.
 
-There are 10 total LEDs that can be configured through web-config.  For each LED you have the following options:
+This add-on is for plain LEDs on their own pins. For RGB LEDs, see [RGB LEDs](../rgb-leds.mdx).
 
-LED X
--`LED GPIO Pin` - The GPIO pin that the LED is connected to.
--`Action` - Choose which action will trigger this LED.
--`Default Mode` - Choose the behaviour when this action is not enabled.
--`Active Mode` - Choose the behaviour when this action is enabled.
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Reactive LEDs` and turn on `Enabled`. Click `Save` at the bottom of the page. Then set up your LEDs and click `Save LEDs`.
 
-## Hardware
+## Settings {#web-configurator-options}
 
-You will require an LED connected to the GPIO pin and ground.
+![LED #0 on GP10, lit by B1, set to Fade Out and Static On](../assets/images/gpc-add-ons-reactive-leds-led.png)
+
+`LED #0` to `LED #9` have the same settings.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `LED GPIO Pin` | The pin the LED is connected to. Leave it at `-1` for LEDs you do not use. |
+| `Action` | The button that lights this LED. You can pick `Up`, `Down`, `Left`, `Right`, `B1` to `B4`, `L1`, `R1`, `L2`, `R2`, `S1`, `S2`, `L3`, `R3`, `A1` or `A2`. |
+| `Default Mode` | What the LED does while the button is not pressed. |
+| `Active Mode` | What the LED does while the button is pressed. |
+
+| Mode | What the LED does |
+| :--- | :---------------- |
+| `Static On` | Stays on. |
+| `Static Off` | Stays off. |
+| `Fade In` | Fades up to full brightness, taking about a quarter of a second. |
+| `Fade Out` | Turns fully on, then fades to off over about a quarter of a second. |
+
+For example, to have a button light up while pressed and fade away when you let go, set `Default Mode` to `Fade Out` and `Active Mode` to `Static On`.
+
+:::note Save LEDs
+
+![The Save LEDs button](../assets/images/gpc-add-ons-reactive-leds-save.png)
+
+The LEDs have their own `Save LEDs` button. The `Save` button at the bottom of the page saves `Enabled` and the other add-ons.
+
+:::
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+A single-color LED for each button you want to light, each on its own free GPIO pin. Wire the LED's positive (longer) leg to the pin and its negative leg to ground, with a resistor in between to limit the current.
+
+:::caution
+
+A GPIO pin runs at 3.3V and can only power a small LED. LEDs made for 5V or 12V, such as in some lit arcade buttons, may be dim or need a transistor to drive them.
+
+:::

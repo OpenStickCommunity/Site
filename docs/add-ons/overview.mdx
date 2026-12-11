@@ -1,0 +1,83 @@
+---
+title: Add-Ons Overview
+sidebar_position: 0
+slug: /add-ons
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Every GP2040-CE add-on in one place: what each one does and what you need to use it."
+---
+
+# Add-Ons Overview
+
+Add-ons are extra features you can turn on in GP2040-CE when you need them. Some only change how your controller behaves, such as [Turbo](./turbo.mdx) or [Focus Mode](./focus-mode.mdx). Others let you add hardware, such as analog sticks, Hall effect buttons, plug-in controllers, LEDs or a buzzer.
+
+You turn add-ons on and set them up in [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx). Most are off to start with, but a board's own configuration can turn add-ons on by default. Always check your controller maker's manual for what may already be set up on your board.
+
+Add-ons are listed in Web Configuration in the order they were added to GP2040-CE. On this page they are grouped by what they do.
+
+## Buttons and inputs {#buttons-and-inputs}
+
+| Add-on | What it does | What you need |
+| :----- | :----------- | :------------ |
+| [Turbo](./turbo.mdx) | Repeats a held button at 2 to 30 shots per second, set per button. | A Turbo button. A dial, switches and an LED are optional. |
+| [Focus Mode](./focus-mode.mdx) | Locks buttons or macros so they cannot be pressed by mistake. | Nothing. A switch is optional. |
+| [Input Reverse](./input-reverse.mdx) | Flips or cancels directions while you hold a button. | A button. An LED is optional. |
+| [Dual Directional Input](./dual-direction-input.mdx) | A second set of direction inputs, such as a lever as well as buttons. | Extra direction buttons or a lever. |
+| [Tilt Input](./tilt-input.mdx) | Moves the analog sticks with buttons, with two tilt amounts. | Buttons for the stick directions and tilts. |
+| [Absolute Analog](./absolute-analog.mdx) | Moves a stick to an exact position while you hold a button. | A button or a hotkey. |
+| [Profile Selection Slider](./profile-selection-slider.mdx) | Picks the profile with a slider or rotary switch. | A slider or rotary switch, or latching switches. |
+| [Rotary Encoders](./rotary-encoders.mdx) | Up to two spinning knobs as sticks, triggers, D-pad or volume. | One or two rotary encoders. |
+| [Hall Effect Trigger](./hall-effect-trigger.mdx) | Hall effect buttons with your own actuation point and Rapid Trigger. | Hall effect switches. Multiplexers if you have more switches than ADC pins. |
+| [BOOTSEL Button](./bootsel-button.mdx) | Uses the board's BOOTSEL button as a button. | Nothing. |
+| [PCF8575 IO Expander](./pcf8575-io-expander.mdx) | 16 more button pins. | A PCF8575 board on I2C. |
+
+## Analog sticks {#analog-sticks}
+
+| Add-on | What it does | What you need |
+| :----- | :----------- | :------------ |
+| [Analog](./analog.mdx) | Up to two analog sticks on the board's own analog pins. | Analog sticks and free ADC pins. |
+| [I2C Analog ADS1115](./i2c-analog-ads1115.mdx) | Two analog sticks through an ADS1115. | An ADS1115 board on I2C. |
+| [I2C Analog ADS1219](./i2c-analog-ads1219.mdx) | Two analog sticks through an ADS1219. | An ADS1219 on I2C. |
+| [Analog ADS1256 (SPI)](./i2c-analog-ads1256-spi.mdx) | Two analog sticks and two analog triggers through an ADS1256. | An ADS1256 board on SPI. |
+
+Only use one of these for the same stick at a time.
+
+## USB host devices {#usb-host-devices}
+
+Devices you plug into your controller's [USB host port](../controller-build/usb-host.mdx).
+
+| Add-on | What it does | What you need |
+| :----- | :----------- | :------------ |
+| [Gamepad USB Host](./gamepad-usb-host.mdx) | Plugs in another USB controller, such as a DualShock 4 or Switch Pro Controller. | A USB host port. |
+| [Keyboard/Mouse Host](./keyboard-mouse-host.mdx) | Plugs in a USB keyboard or mouse. | A USB host port. |
+
+## Retro controllers {#retro-controllers}
+
+| Add-on | What it does | What you need |
+| :----- | :----------- | :------------ |
+| [Wii Extensions](./wii-extensions.mdx) | Plugs in a Wii Nunchuk, Classic Controller, guitar, drums, turntable or Taiko drum. | A Wii adapter board on I2C. |
+| [SNES Input](./snes-input.mdx) | Plugs in an NES or SNES controller or a Super NES Mouse. | A controller socket or cable. |
+| [PC Engine/TurboGrafx-16 Input](./tg16-input.mdx) | Plugs in a PC Engine or TurboGrafx-16 controller. | A controller socket or cable. |
+
+## Lights, sound and rumble {#lights-sound-and-rumble}
+
+| Add-on | What it does | What you need |
+| :----- | :----------- | :------------ |
+| [On-Board LED](./on-board-led.mdx) | Uses the LED on the board to show input or status. | A board with its own LED, such as a Raspberry Pi Pico. |
+| [Reactive LEDs](./reactive-led.mdx) | Lights single-color LEDs when you press buttons. | Single-color LEDs, each on its own pin. |
+| [Host Lighting](./host-lighting/host-lighting.mdx) | Lets apps on your PC control your RGB LEDs. | [RGB LEDs](../rgb-leds.mdx) and an app that supports Host Lighting. |
+| [Lighting Report](./lighting-report.mdx) | Lets lighting software set the color of each RGB LED. | RGB LEDs and lighting software that uses HID values. |
+| [Buzzer Speaker](./buzzer-speaker.mdx) | Plays a start-up tune. | A buzzer or small speaker. |
+| [DRV8833 Rumble](./drv8833-rumble.mdx) | Rumble motors. | A DRV8833 motor driver and two motors. |
+
+## Before you start {#before-you-start}
+
+- **I2C, SPI and USB host:** add-ons that use these need them set up first in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx). For a USB host port, see [Adding a USB Host Port](../controller-build/usb-host.mdx).
+- **Analog (ADC) pins:** Analog, Hall Effect Trigger and the turbo dial need analog pins. An RP2040 board has up to four, GP26 to GP29.
+- **Add-ons that do not work together:**
+  - Gamepad USB Host and Keyboard/Mouse Host cannot be on at the same time.
+  - Two analog add-ons should not drive the same stick.
+  - While the Profile Selection Slider is on, it picks the profile, so profile hotkeys do not stick.
+- **Pins:** many add-ons take a pin of their own or a pin action in [GPIO Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx#actions). Each add-on's page says which.

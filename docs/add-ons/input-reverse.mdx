@@ -1,43 +1,42 @@
 ---
+sidebar_position: 5
 title: Input Reverse
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to use a button to reverse cardinal directions of the DPad of your controller"
+# pagination_next: null
+# pagination_prev: null
+description: "Hold a button to flip or cancel directions in GP2040-CE."
 ---
 
 # Input Reverse
 
-Purpose: This add-on is intended to allow the user to press or hold an additional button to granularly reverse, neutralize, or leave unaltered cardinal directions on the gamepad and input the new direction instead.
+![Input Reverse add-on](../assets/images/gpc-add-ons-input-reverse.png)
 
-![GP2040-CE Configurator - Add-Ons Input Reverse](../assets/images/gpc-add-ons-input-reverse.png)
+The Input Reverse add-on lets you hold a button to change what your directions do. While you hold it, each direction can be flipped to the opposite side, canceled or left alone. For example, you can set it so `Left` presses `Right` while the button is held.
 
-## Web Configurator Options
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Input Reverse` and turn on `Enabled`. Click `Save` at the bottom of the page. Then set a pin to `Reverse Input` in [GPIO Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx#actions).
 
-- `Reverse Input Pin` - The GPIO pin used for the Reverse Input button.
-- `Reverse Input Pin LED` - The GPIO pin used for the Reverse Input LED.
-- `Reverse Up` - Enables the up direction to be reversed when the Reverse Input button is pressed or held.
-- `Reverse Down` - Enables the down direction to be reversed when the Reverse Input button is pressed or held.
-- `Reverse Left` - Enables the left direction to be reversed when the Reverse Input button is pressed or held.
-- `Reverse Right` - Enables the right direction to be reversed when the Reverse Input button is pressed or held.
+## Settings {#web-configurator-options}
 
-Each of the four directions can be independently given one of three options for what behavior occurs when the Reverse Input Pin is held:
+| Setting | What it does |
+| :------ | :----------- |
+| `Reverse Input LED GPIO Pin` | An optional pin for an LED that lights while you hold `Reverse Input`. Leave it at `None` if you do not have one. |
+| `Reverse Up`, `Reverse Down`, `Reverse Left`, `Reverse Right` | What each direction does while you hold `Reverse Input`. See the table below. |
 
-- `Disable` - No change is made to this direction (e.g. Up + Reverse = Up).
-- `Enable` - The opposite direction is activated instead for this direction (e.g. Left + Reverse = Right).
-- `Neutral` - This direction is brought to neutral (e.g. Down + Reverse = Neutral).
+| Option | While you hold `Reverse Input` | Example |
+| :----- | :----------------------------- | :------ |
+| `Disable` | The direction works as normal. | `Up` still presses `Up`. |
+| `Enable` | The direction presses the opposite side. | `Left` presses `Right`. |
+| `Neutral` | The direction does nothing. | `Down` presses nothing. |
 
-## Hardware
+## What you need {#hardware}
 
-### Requirements
+<a id="requirements"></a>
+<a id="installation"></a>
 
-This add-on requires an additional button to be mapped to a GPIO pin.
+- A button on a free GPIO pin, set to `Reverse Input`. Wire one side of the button to the pin and the other side to ground.
+- An LED, if you want one. Wire it with a resistor between 3.3V and the LED pin, so it lights while you hold `Reverse Input`.
 
-### Installation
+## Notes {#miscellaneous-notes}
 
-For both arcade buttons and keyboard switches, one side of the contacts needs to be connected to the GPIO pin (i.e. by wire or trace on a PCB) and the other connected to ground (i.e. by wire or trace on a PCB).
-
-## Miscellaneous Notes
-
-None.
+Input Reverse only changes your directions while you hold `Reverse Input`. Let go and they work as normal again.

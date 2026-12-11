@@ -1,0 +1,279 @@
+---
+title: GPIO Pin Mapping
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Choose what each GPIO pin does in GP2040-CE and set up profiles with different button layouts."
+---
+
+import OledScreen from "@site/src/components/OledScreen";
+
+# GPIO Pin Mapping
+
+![GP2040-CE Web Configurator GPIO Pin Mapping page](../assets/images/gpc-pin-mapping.png)
+
+The GPIO Pin Mapping page is where you choose what each GPIO pin on your controller's chip does. Each button on your controller is wired to a GPIO pin. Here you tell GP2040-CE which button or action that pin is. You can use it to move buttons around, give a spare pin a new job or stop using a pin that has a problem. This is also where you set up profiles, so you can keep more than one button layout and change between them while you play.
+
+To open it, click `Configuration` in the menu bar, then `GPIO Pin Mapping`.
+
+Most controllers come with their pins already set up for their board, so you only need this page if you want to change something.
+
+:::caution
+
+Mapping buttons to pins that are not connected or are used by something else on your board can stop your controller from working. If that happens, go to [Reset Settings](./11-reset-settings.mdx) to clear your settings.
+
+:::
+
+## Page layout
+
+| Area | What it does |
+| :--- | :----------- |
+| Profile list | On the left. Choose which profile you are editing or add a new one.<br />See [Profiles](#profiles). |
+| GPIO Pin viewer | Under the profile list. Press a button on your controller to see which pin it is wired to.<br />See [GPIO Pin viewer](#gpio-pin-viewer). |
+| Profile options | The top of the main box. The profile's name and its SOCD cleaning mode, plus the `Enabled` and `Invert Pins` switches.<br />See [Profile options](#profile-options). |
+| Pin list | One box for each GPIO pin, showing what that pin does.<br />See [Pin list](#pin-list). |
+| Map&nbsp;buttons&nbsp;with&nbsp;🎮 | At the bottom of the main box. Sets up your pins by asking you to press each button in turn.<br />See [Map buttons with 🎮](#map-buttons-with). |
+| Copy&nbsp;base&nbsp;profile | At the bottom of the main box, on profiles 2 to 6 only. Copies everything from Profile 1 into this profile.<br />See [Copy base profile](#copy-base-profile). |
+| Save | At the bottom of the main box. Saves your changes. |
+
+## Pin list
+
+![Pin with two buttons mapped to it](../assets/images/gpc-pin-mapping-multi.png)
+
+Each pin has a box with what it does. Click the box and choose from the list or start typing to search. To clear a pin, click the `×` at the right of its box.
+
+The number of pins depends on the chip on your board. RP2040 boards and most RP2350 boards show `GP0` to `GP29`. RP2350B boards show up to `GP47`.
+
+The list is split into two groups:
+
+| Group | What is in it |
+| :---- | :------------ |
+| Buttons | The gamepad buttons and D-pad directions.<br />You can choose more than one of these for the same pin. Pressing that pin then presses all of them at once, such as `B1` and `B2` in the picture above. |
+| Actions | Everything else, such as SOCD modes, Turbo and macros.<br />A pin can only have one action. If you choose an action on a pin that already has buttons on it, the action replaces them and the buttons are removed. |
+
+Some pins show `Reserved` or `Assigned to addon`. These pins are in use by something else, such as an add-on, a display or the USB host port, and cannot be changed here. To free one up, turn off or move what is using it first.
+
+If your controller has RGB LEDs, clicking a pin's box lights up the LEDs for that pin, which helps you find the button on your controller.
+
+### Buttons
+
+| Option | What it does |
+| :----- | :----------- |
+| `Up`, `Down`, `Left`, `Right` | The D-pad directions. These follow the D-pad mode, so they can also work as the left or right stick.<br />See [D-Pad mode](../direction-modes.mdx#d-pad-mode). |
+| `B1`, `B2`, `B3`, `B4`, `L1`, `R1`, `L2`, `R2`, `S1`, `S2`, `L3`, `R3`, `A1`, `A2`, `A3`, `A4` | The gamepad buttons.<br />See [Buttons](../usage.mdx#buttons). |
+
+### Actions
+
+| Option | What it does |
+| :----- | :----------- |
+| `Function` | The Fn button, which you can use as part of a [hotkey](./01-settings.mdx#hotkey-settings). |
+| `DDI Up`, `DDI Down`, `DDI Left`, `DDI Right` | The second set of directions for [Dual Direction Input](../add-ons/dual-direction-input.mdx). |
+| `D-Pad Mode: D-Pad`, `D-Pad Mode: Left Stick`, `D-Pad Mode: Right Stick` | Changes the D-pad mode while you hold the button.<br />See [D-Pad mode](../direction-modes.mdx#d-pad-mode). |
+| `Up Priority SOCD Cleaning`, `Neutral SOCD Cleaning`, `Last Win SOCD Cleaning`, `First Win SOCD Cleaning`, `SOCD Cleaning Off` | Changes the SOCD cleaning mode while you hold the button.<br />See [SOCD Cleaning](../socd-cleaning.mdx). |
+| `Custom SOCD:` and the mode's name | Changes to one of your custom SOCD modes while you hold the button. Only the custom modes you have turned on are listed.<br />See [Custom SOCD modes](../socd-cleaning.mdx#custom-socd-modes). |
+| `Turbo` | The Turbo button.<br />See [Turbo](../add-ons/turbo.mdx). |
+| `Macro Button` | The macro button.<br />See [Macros](./09-macros.mdx). |
+| `Macro 1` to `Macro 6` | Runs that macro.<br />See [Macros](./09-macros.mdx). |
+| `Extra 1`, `Extra 2`, `Extra 3`, `Extra 4`, `Extra 5`, `Extra 6`, `Extra 7`, `Extra 8`, `Extra 9`, `Extra 10`, `Extra 11`, `Extra 12` | Extra buttons that are not part of a normal gamepad. You can give each one a key in [Keyboard Mapping](./01-settings.mdx#keyboard-mapping) or use them in [hotkeys](./01-settings.mdx#hotkey-settings) to make button combinations of your own. |
+| `Digital/D-Pad Up`, `Digital/D-Pad Down`, `Digital/D-Pad Left`, `Digital/D-Pad Right` | Always a D-pad direction, regardless of what mode the D-pad is in. |
+| `Left Analog Stick X-`<br />`Left Analog Stick X+`<br />`Left Analog Stick Y-`<br />`Left Analog Stick Y+`<br />`Right Analog Stick X-`<br />`Right Analog Stick X+`<br />`Right Analog Stick Y-`<br />`Right Analog Stick Y+` | Pushes the left or right stick all the way in one direction, regardless of what mode the D-pad is in. |
+| `Analog Stick Tilt 1`, `Analog Stick Tilt 2` | The tilt buttons.<br />See [Tilt Input](../add-ons/tilt-input.mdx). |
+| `Reverse Input` | The reverse button.<br />See [Input Reverse](../add-ons/input-reverse.mdx). |
+| `Focus Mode Enable` | Turns on Focus Mode while you hold the button.<br />See [Focus Mode](../add-ons/focus-mode.mdx). |
+| `Toggle 4-Way Mode` | Changes between 4-way and 8-way directions while you hold the button. |
+| `Menu Up`, `Menu Down`, `Menu Left`, `Menu Right`, `Menu Select`, `Menu Back`, `Menu Toggle` | Buttons for moving around the Mini Menu.<br />See [Mini Menu](../mini-menu.mdx). |
+| `Absolute Analog 1` to `Absolute Analog 9` | Moves the stick to a set position.<br />See [Absolute Analog](../add-ons/absolute-analog.mdx). |
+| `Guitar Fret Green`, `Guitar Fret Red`, `Guitar Fret Yellow`, `Guitar Fret Blue`, `Guitar Fret Orange`, `Guitar Solo Fret Green`, `Guitar Solo Fret Red`, `Guitar Solo Fret Yellow`, `Guitar Solo Fret Blue`, `Guitar Solo Fret Orange`, `Whammy Bar`, `Guitar Pickup`, `Guitar Tilt` | Guitar controls, for the `Guitar` controller type.<br />See [Input Mode Settings](./01-settings.mdx#input-mode-settings). |
+| `Drum Pad Red`, `Drum Pad Blue`, `Drum Pad Yellow`, `Drum Pad Green`, `Cymbal Yellow`, `Cymbal Blue`, `Cymbal Green`, `Kick Pedal Left`, `Kick Pedal Right` | Drum controls, for the `Drums` controller type.<br />See [Input Mode Settings](./01-settings.mdx#input-mode-settings). |
+| `Rudder Left`, `Rudder Right`, `Throttle Forward`, `Throttle Reverse`, `Rocker Left`, `Rocker Right`, `Pedal Left`, `Pedal Right`, `Peddal Rudder Left`, `Peddal Rudder Right`, `Steering Wheel Left`, `Steering Wheel Right`, `Shifter First Gear`, `Shifter Second Gear`, `Shifter Third Gear`, `Shifter Fourth Gear`, `Shifter Fifth Gear`, `Shifter Sixth Gear`, `Shifter Reverse Gear`, `Shifter Neutral Gear`, `Shift Up`, `Shift Down`, `Wheel Plus Button`, `Wheel Minus Button`, `Wheel Dial Up`, `Wheel Dial Down`, `Wheel Dial Enter`, `Gas Pedal`, `Brake Pedal`, `Clutch Pedal` | Flight and wheel controls, for the `Flight/HOTAS` and `Steering Wheel` controller types.<br />See [Input Mode Settings](./01-settings.mdx#input-mode-settings). |
+| `Profile Slider Position 1` to `Profile Slider Position 8` | The positions of a profile slider switch.<br />See [Profile Selection Slider](#profile-selection-slider). |
+
+:::note
+
+You can choose the same button or action on more than one pin. For example, two pins can both be `B1` if you want two buttons that do the same thing.
+
+:::
+
+## Profiles
+
+![GPIO Pin Mapping page with Profile 2 selected](../assets/images/gpc-pin-mapping-profiles.png)
+
+Profiles let you keep more than one button layout and change between them without opening Web Configuration. For example, you could have one profile for fighting games and another for a different game that needs the buttons in other places.
+
+Profile 1 is your main profile. Click `+ Add Profile` to add another one. You can have up to 6 profiles. Click a profile in the list to edit it.
+
+:::caution
+
+Try not to change the buttons that your profile hotkeys use. If a profile moves one of those buttons, it can be hard to change back.
+
+:::
+
+### Changing profile
+
+| Way | How it works |
+| :-- | :----------- |
+| Hotkeys | `Load Profile #1` to `Load Profile #6` go straight to that profile. `Next Profile` and `Previous Profile` move through your profiles in order.<br />There are no profile hotkeys set up by default, so you will need to add them in [Hotkey Settings](./01-settings.mdx#hotkey-settings).<br />See [Profiles](../hotkeys.mdx#profiles) on the Hotkeys page. |
+| Mini Menu | If you have a display, choose `Profile` in the Mini Menu and pick a profile from the list.<br />See [Mini Menu](../mini-menu.mdx#profile). |
+| Profile slider | A slider or rotary switch on your controller, where each position picks a profile.<br />See [Profile Selection Slider](#profile-selection-slider). |
+| Web Configuration | Choose the profile in `Profile` in [Gamepad Settings](./01-settings.mdx#gamepad-settings). |
+
+Your controller remembers the last profile you used, so it starts in that profile next time.
+
+Profiles that are not `Enabled` are skipped. `Next Profile` and `Previous Profile` go past them, `Load Profile` hotkeys for them do nothing and they are not listed in the Mini Menu.
+
+### Profile options
+
+![Profile options for Profile 2](../assets/images/gpc-pin-mapping-profile-options.png)
+
+| Option | What it does |
+| :----- | :----------- |
+| Profile name | A name for the profile, up to 16 characters.<br />See [Profile name](#profile-name). |
+| SOCD Cleaning Mode | The SOCD cleaning mode to use while this profile is active.<br />See [Profile SOCD Cleaning Mode](#profile-socd-cleaning-mode). |
+| Enabled | Profiles 2 to 6 only. Turn this off to skip the profile when you change profile with a hotkey. Disabled profiles show `(Disabled)` in the profile list.<br />You cannot turn off the profile your controller starts with. To change that, see [Gamepad Settings](./01-settings.mdx#gamepad-settings). |
+| Invert Pins | For switches that read the other way round from normal buttons, such as some optical switches.<br />See [Invert Pins](#invert-pins). |
+
+### Profile name {#profile-name}
+
+Give each profile a name so you can tell them apart, such as `Fighting`, `SHMUP` or `Rhythm`. Names can be up to 16 characters. You can use letters, numbers, spaces and the symbols on a standard US keyboard. Other characters, such as accented letters and emoji, are removed as you type.
+
+If you leave the name blank, the profile uses its number instead.
+
+#### Where the name shows up
+
+| Where | With a name | Without a name |
+| :---- | :---------- | :------------- |
+| Web Configuration | In the profile list and at the top of the profile's box. | `Profile 2` |
+| Display, when you change profile | Across the top of the screen for about 2 seconds. This also shows when your controller starts, if you have more than one profile turned on. | `Profile #2` |
+| Display status bar | At the end of the status bar, if `Profile` is turned on in [Display Configuration](./07-display-configuration.mdx). | `2` |
+| [Mini Menu](../mini-menu.mdx#profile) | In the `Profile` list. | `Profile #2` |
+
+When you change profile, the name shows across the top of the screen:
+
+<OledScreen src={require("../assets/images/oled/oled-profile-banner-custom.png").default} alt="Display showing the profile name SHMUP across the top of the screen" caption="With a name" />
+<OledScreen src={require("../assets/images/oled/oled-profile-banner-default.png").default} alt="Display showing Profile #2 across the top of the screen" caption="Without a name" />
+
+With `Profile` turned on in Display Configuration, the name stays at the end of the status bar:
+
+<OledScreen src={require("../assets/images/oled/oled-profile-status-bar.png").default} alt="Status bar reading XINPUT SOCD-N SHMUP" caption="Name in the status bar" />
+<OledScreen src={require("../assets/images/oled/oled-profile-status-bar-cut-off.png").default} alt="Full status bar reading XINPUT T10 D SOCD-N S, with the profile name cut off" caption="Name cut off" />
+
+:::tip
+
+The status bar only fits 21 characters. If it is already full, the end of the profile name is cut off. Here `SHMUP` only shows as `S`. Use a short name, or turn off some of the other status bar items in Display Configuration.
+
+:::
+
+The Mini Menu lists your profiles by name:
+
+<OledScreen src={require("../assets/images/oled/oled-mini-menu-profile-custom.png").default} alt="Profile menu with custom names: Fighting (current), SHMUP, Profile #3, Rhythm" caption="Mini Menu profile list" />
+
+### Profile SOCD Cleaning Mode
+
+![Profile SOCD Cleaning Mode](../assets/images/gpc-pin-mapping-profile-socd.png)
+
+Each profile can have its own SOCD cleaning mode. For example, a profile for fighting games can use `Last Win` while a profile for another kind of game uses `Neutral`. When you change profile, the SOCD mode changes with it.
+
+| Option | What it does |
+| :----- | :----------- |
+| `Use global setting` | The default. The profile uses the SOCD mode from [Gamepad Settings](./01-settings.mdx#gamepad-settings). |
+| `Up Priority`, `Neutral`, `Last Win`, `First Win`, `Off` | The profile always uses this mode.<br />See [SOCD modes](../socd-cleaning.mdx#socd-modes). |
+| Your custom SOCD modes | Any custom modes you have turned on are listed too.<br />See [Custom SOCD modes](../socd-cleaning.mdx#custom-socd-modes). |
+
+If you change the SOCD mode with a hotkey or the Mini Menu, the change is saved to the profile you are in. On a profile with its own mode, that profile's mode changes and your other profiles stay the same. On a profile set to `Use global setting`, the global mode in Gamepad Settings changes, which also changes every other profile that uses it.
+
+Pins set to an SOCD mode in the pin list still take priority. While you hold one, its mode is used instead of the profile's mode.
+
+:::note
+
+PS3, PS4, Nintendo Switch, Nintendo Switch Pro, Nintendo Switch 2 Pro and NEOGEO mini modes do not allow SOCD cleaning to be off. In those modes, `Off` works like `Neutral`, even if the profile is set to `Off`.
+
+:::
+
+### Copy base profile
+
+![Copy base profile button](../assets/images/gpc-pin-mapping-copy-base-profile.png)
+
+Profiles 2 to 6 have a `Copy base profile` button. It copies everything from Profile 1 into this profile, except its name. This is a quick way to start a new profile from your main layout and then only change what you need. Click `Save` to keep it.
+
+### Profile Selection Slider {#profile-selection-slider}
+
+The [Profile Selection Slider](../add-ons/profile-selection-slider.mdx) add-on lets you change profile with a slider or rotary switch, with each position wired to its own pin.
+
+1. Turn on `Profile Selection Slider` in [Add-Ons Configuration](./08-add-ons-configuration.mdx). Choose how many positions your switch has and which profile each position loads.
+2. On this page, set each position's pin to `Profile Slider Position 1`, `Profile Slider Position 2` and so on.
+
+When no position pin is held, your controller uses the `Default Profile` from the add-on. If no default is set, it stays on the profile it is in.
+
+:::caution
+
+The slider reads its pins from the profile that is active. Map the slider pins to the same positions in every profile, or the slider will stop working once you change to a profile without them. `Copy base profile` is an easy way to do this.
+
+:::
+
+### What profiles change
+
+Each profile has its own:
+
+- Pin list
+- Name
+- SOCD cleaning mode
+- Pin inversion
+- [Keyboard Mapping](./01-settings.mdx#keyboard-mapping), including the `Send Key` switches for the [Keyboard Interface](./01-settings.mdx#keyboard-interface)
+
+:::info
+
+Profiles do not change other settings or add-ons. These stay the same in every profile, including:
+
+- Boot Input Modes
+- Hotkeys
+- Peripheral Mapping
+- Tilt Input
+- Wii Extension
+- SNES Extension
+- Focus Mode
+- Keyboard/Mouse Host button-to-key mapping
+
+:::
+
+## Invert Pins
+
+![Invert Pins turned on, with a checkbox next to each pin](../assets/images/gpc-pin-mapping-invert.png)
+
+Normal buttons connect a pin to ground when you press them. Some switches, such as some optical switches, work the other way round and send a high signal when pressed. These are called active-high switches.
+
+Turn on `Invert Pins` to show a checkbox next to each pin. Tick the pins that have an active-high switch on them. Those pins then count as pressed when the pin reads high.
+
+Pin inversion is set for each profile. If you use an active-high switch, tick it in every profile.
+
+:::caution
+
+Only tick pins that have an active-high switch on them. A normal button on a ticked pin will act as if it is always held down.
+
+:::
+
+## GPIO Pin viewer {#gpio-pin-viewer}
+
+![GPIO Pin viewer showing the pin that was pressed](../assets/images/gpc-pin-mapping-pin-viewer.png)
+
+Use the GPIO Pin viewer to find out which pin a button is wired to. Click `GPIO Pin viewer 🎮`, then press a button on your controller.
+
+![Waiting for a button press](../assets/images/gpc-pin-mapping-pin-viewer-prompt.png)
+
+The pin number shows under the button, for example `Pressed GPIO Pin: 7`. Click `Stop Capture` to close it without pressing a button.
+
+## Map buttons with 🎮 {#map-buttons-with}
+
+![Waiting for the Up button](../assets/images/gpc-pin-mapping-map-buttons-prompt.png)
+
+If you do not know which pins your buttons are wired to, this tool sets them up for you. Click `Map buttons with 🎮` and it asks you to press each button in turn, starting with `Up`. Press the button on your controller that you want for that input.
+
+- Click `Skip Button` to leave an input as it is and move on to the next one.
+- Click `Stop Capture` when you do not need to map any more.
+
+Click `Save` when you are done.
+
+{/* Old anchors, kept so existing links still work. */}
+<span id="pin-viewer-video_game" />
+<span id="map-buttons-with-video_game" />
+<span id="profile-enableddisabled" />

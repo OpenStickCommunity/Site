@@ -1,0 +1,90 @@
+---
+title: How to Contribute
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "How to contribute to the GP2040-CE Project"
+---
+
+# How to Contribute
+
+Thank you for your interest in contributing to GP2040-CE. This page covers the ways you can help, how to send your first pull request and what we look for when we review one.
+
+## A free and open source community project
+
+<a id="project-overview"></a>
+
+GP2040-CE is completely free and always will be. There are no paid features, no Patreon or subscriptions and no early access for backers. Everything you contribute goes out to everyone at the same time.
+
+Nobody is paid to work on GP2040-CE. Every firmware feature, fix and entry on this site comes from people giving their own time because they love the project. When you contribute, you join hundreds of people from all over the world who help everyone get the best firmware possible, from the budget build made from scrap parts to the no-limits AFS build.
+
+The project started as [GP2040](https://github.com/FeralAI/GP2040) by FeralAI and grew into a community project. The project, its GitHub repositories and this website are currently owned by Lucipher, TheTrain and Fortinbra but GP2040-CE is shaped by its contributors and community.
+
+If you want to talk through an idea before you start, come and say hello on our [Discord server](https://discord.gg/k2pxhke7q8)!
+
+## Ways to help
+
+You don't need to write code to help.
+
+- **Help others.** Answer questions and share what you know on our [Discord server](https://discord.gg/k2pxhke7q8).
+- **Report bugs.** If something isn't working, [open an issue](https://github.com/OpenStickCommunity/GP2040-CE/issues/new/choose) on GitHub. See [Getting Help](../getting-help-support.mdx) first.
+- **Test new features.** Try a beta or a pull request on your controller and tell us what you find. Uncommon boards and consoles are especially useful.
+- **Improve this site.** Fix a mistake, add a picture or write a guide. See [Documentation](#documentation) below.
+- **Spread the word.** If you like GP2040-CE, tell others about it.
+
+## Your first pull request
+
+<a id="how-do-i-make-a-contribution"></a>
+<a id="development-environment"></a>
+
+GP2040-CE is mostly C and C++. Web Configuration is written in JavaScript with React.
+
+1. **Talk to us first.** For a new feature or a large change, open an issue or ask on [Discord](https://discord.gg/k2pxhke7q8) before you start. Someone may already be working on it.
+2. **Fork and clone.** Fork [OpenStickCommunity/GP2040-CE](https://github.com/OpenStickCommunity/GP2040-CE) to your GitHub account and clone your fork:
+   ```
+   git clone https://github.com/your-GitHub-username/GP2040-CE
+   ```
+3. **Make a branch.** Keep your fork up to date with `main`, then make a branch for your change:
+   ```
+   git checkout -b branch-name-here
+   ```
+4. **Set up and build.** Follow [Build Environment](./build-environment.mdx) and [Compile Firmware](./compile-firmware.mdx). [Debugging](./debugging.mdx) helps when something goes wrong.
+5. **Make your change and test it.** Make sure it compiles, then test it on real hardware. See [Pull request rules](#pull-request-rules).
+6. **Commit and push.** Write a short first line (no more than 70 characters), leave the second line empty and explain the change in more detail below if needed. Check for stray whitespace with `git diff --check` first.
+   ```
+   git push origin branch-name-here
+   ```
+7. **Open the pull request.** Give it a short title, such as "Add more log output to fix #4352". In the description, say what you changed, why and how you tested it. Mention anything you are unsure about.
+
+Every pull request is built automatically for every board. A maintainer will then review it and may ask for changes. It's OK if your pull request is not perfect, as no pull request is. Maintainers are volunteers too, so a review can take some time.
+
+## Pull request rules
+
+<a id="general-guidelines"></a>
+
+**Do:**
+
+- **Keep it to one change.** Two features means two pull requests. Don't mix in formatting passes or refactors that have nothing to do with your change.
+- **Test it on real hardware.** If you can, test on more than one device. List the devices you tested on in your pull request. If you don't have the hardware, ask on Discord and someone may be able to help.
+- **Build for everyone.** Build features that help a wide variety of people. We may still merge changes for a smaller audience, but we will not merge pull requests tied to specific games or characters in games.
+- **Document new features.** A pull request with a new feature should come with documentation to match. The documentation can be done in a separate pull request to this site's [repository](https://github.com/OpenStickCommunity/Site). See [Documentation](#documentation).
+- **Explain your code.** If you can't explain how the code works and why it works, it is not ready for review.
+
+**Don't:**
+
+- **Don't remove or change existing features.** This includes refactors. If the behavior changes, it is not a cleanup.
+- **Don't change an existing board config for your own build.** Personal layouts and pin changes belong in your own fork.
+- **Don't send patch files.** Open a pull request from your fork.
+
+Work that only suits one game or one setup is often better kept in a public fork.
+
+## Code style
+
+<a id="coding-conventions"></a>
+
+Match the existing code style of any file you edit, so your changes look like the code around them. The firmware repository has an [`.editorconfig`](https://github.com/OpenStickCommunity/GP2040-CE/blob/main/.editorconfig) file that sets tabs, line endings and trailing whitespace. Most editors read it on their own.
+
+## Documentation
+
+Documentation is one of the easiest places to start contributing. You don't need to know how to code or set up a build environment. If you find something on this site that is wrong, missing or could be explained better, you can fix it. See the [Documentation Style Guide](./documentation-style-guide.mdx) and [Documentation Preview](./documentation-preview.mdx) to get started.

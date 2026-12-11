@@ -1,0 +1,109 @@
+---
+title: Compile Firmware
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Documentation on creating a board configuration for GP2040-CE Firmware"
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Building
+
+## Environment Variables
+
+A number of new environment variables have been setup to control parts of the build flow.
+
+| Name               | Default | Description                                                                                             |
+| ------------------ | ------- | ------------------------------------------------------------------------------------------------------- |
+| GP2040_BOARDCONFIG | Pico    | The boards.h config file to use for the build.                                                          |
+| SKIP_WEBBUILD      | FALSE   | Determines whether the web configurator is built during the cmake configuration step.                   |
+| SKIP_SUBMODULES    | FALSE   | Determines whether the submodule init command is run automatically during the cmake configuration step. |
+
+### SDK Variables
+
+There are a few SDK variables we take advantage of for our builds.
+
+| Name       | Default | Description                                                                                                                                                                    |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PICO_BOARD | pico    | This is the embedded board that the RP2040 chip is part of. By default, it assumes the Pico. This variable would match the `<boardname.h>` file in the board's configs folder. |
+
+<Tabs groupId="operating-systems" defaultValue="Windows (Pico SDK)">
+<TabItem value="Windows (Pico SDK)" label="Windows (Pico SDK)" default>
+
+Set up VS Code first. See the Windows (Pico SDK) tab in [Environment Setup](./build-environment.mdx#environment-setup). You don't need to set `PICO_SDK_PATH`, because the Pico extension finds the SDK itself.
+
+**Choose your board**
+
+GP2040-CE builds for the `Pico` board config unless you choose another one. To build for another board, set `GP2040_BOARDCONFIG` to the name of its folder in `configs`, such as `Pico2`:
+
+1. Search Windows for "Edit environment variables for your account".
+2. Under "User variables", click "New...".
+3. Enter `GP2040_BOARDCONFIG` for the Variable name and the folder name for the Variable value.
+4. Close VS Code and open it again so it sees the new variable.
+
+When you change to a different board, delete the `build` folder first so nothing is left over from the last board.
+
+**Build**
+
+1. Click **Compile** in the status bar at the bottom of VS Code, or open the Raspberry Pi Pico view on the left and click **Compile Project**.
+2. If CMake Tools asks you to select a kit, choose **[Unspecified]**. The Pico extension supplies the compiler.
+3. Wait for the build to finish. The first build takes longer, because it also builds the Web Configurator and sets up Python.
+4. Your firmware file is in the `build` folder inside `GP2040-CE`, named like `GP2040-CE_X.X.X_Pico.uf2`.
+
+:::tip Faster builds
+
+If you are not changing the Web Configurator, set `SKIP_WEBBUILD` to `TRUE` the same way as `GP2040_BOARDCONFIG`. The build then skips the Web Configurator step.
+
+:::
+
+</TabItem>
+<TabItem value="Windows (Manual)" label="Windows (Manual)" default>
+
+Start in the GP2040-CE folder. **From a Developer Powershell or Developer Command Command Prompt**:
+
+:::note
+
+A new Powershell or Command Prompt session will be required after setting an environment variable.
+
+:::
+
+1. Ensure you have the `PICO_SDK_PATH` environment variable set to the path to your pico-sdk folder.
+2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration.
+
+   - Default value is `Pico`
+
+3. Create a build directory, configure the build and execute the build.
+
+   ```console
+   mkdir build
+   cd build
+   cmake -G "NMake Makefiles" ..
+   nmake
+   ```
+
+4. Your UF2 file should be in the build directory.
+
+</TabItem>
+<TabItem value="Linux" label="Linux" default>
+
+Start in the GP2040-CE folder
+
+1. Ensure you have the `PICO_SDK_PATH` environment variable set to the path to your pico-sdk folder.
+2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration.
+   - Default value is `Pico`
+3. Create a build directory, configure the build and execute the build.
+
+   ```bash
+   mkdir build
+   cd build
+   cmake ..
+   make
+   ```
+
+4. Your UF2 file should be in the build directory.
+
+</TabItem>
+</Tabs>

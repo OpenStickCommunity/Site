@@ -1,0 +1,531 @@
+---
+title: Settings
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "The GP2040-CE Settings page: input mode and its options, D-pad and SOCD modes, boot input modes and hotkeys."
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Settings
+
+![GP2040-CE Web Configurator Settings page](../assets/images/gpc-settings.png)
+
+The Settings page is where you set the main options for your controller. This includes things like which input mode it uses and the options for that mode, how the D-pad and SOCD cleaning work, which profile it starts with, which input mode to start in when you hold a specific button while plugging in and the hotkeys you can use while you play. To open it, click `Settings` in the menu bar at the top of Web Configuration.
+
+Most people only need to set these once, but you can come back and change them at any time.
+
+## Settings Section Tabs
+
+![Tabs on the Settings page](../assets/images/gpc-settings-tabs.png)
+
+The Settings page is split into four tabs, listed down the left of the page. Click a tab to open it.
+
+| Tab | What it covers |
+| :-- | :------------- |
+| [Input Mode Settings](#input-mode-settings) | The input mode your controller starts in and the options for that mode. |
+| [Gamepad Settings](#gamepad-settings) | D-pad mode, SOCD cleaning, profiles, debounce and other general settings. |
+| [Boot Input Modes](#boot-input-modes) | Which input mode to start in when you hold a specific button while plugging in. |
+| [Hotkey Settings](#hotkey-settings) | Set up button combinations that change settings or do other actions, such as changing the D-pad mode or loading a profile, without opening Web Configuration. |
+
+Each tab has its own `Save` button. After you save, restart your controller for the changes to take effect.
+
+## Input Mode Settings
+
+![Input Mode Settings tab in XInput mode](../assets/images/gpc-settings-input-mode.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| Current&nbsp;Input&nbsp;Mode | The input mode your controller starts in when you plug it in. This stays the same each time you plug it in, until you change it. See [Which input mode should I use?](../faq/faq-general.mdx#which-input-mode-should-i-use) for every input mode and what to use it on. |
+| Input&nbsp;Mode&nbsp;Controller&nbsp;Type | The type of controller to show up as, such as `Gamepad`, `Steering Wheel` or `Guitar`. Only shown in modes that have more than one type. |
+
+:::note
+
+Any `Input Mode Controller Type` other than `Gamepad` is experimental.
+
+:::
+
+The rest of this tab changes with the input mode you choose. If a mode has no extra options, the page says so. The modes that have extra options are below.
+
+| Input mode | Controller types |
+| :--------- | :--------------- |
+| XInput | `Gamepad`, `Steering Wheel`, `Guitar` or `Drums` |
+| PS3 | `Gamepad`, `Gamepad (Alternate)`, `Steering Wheel`, `Guitar` or `Drums` |
+| PS4 | `Gamepad`, `Steering Wheel`, `Flight/HOTAS`, `Guitar` or `Drums` |
+
+### XInput
+
+![XInput settings](../assets/images/gpc-settings-xinput.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| Authentication&nbsp;Settings | `None` or `Host USB`. Leave this on `None`. XInput works on a retail Xbox 360 with no extra hardware, because GP2040-CE handles the Xbox 360's authentication itself. `Host USB` uses an authentication device on the [USB host port](./03-peripheral-mapping.mdx#usb-host) instead. Most people never need it. |
+| Keyboard&nbsp;Interface | See [Keyboard Interface](#keyboard-interface). |
+| Advanced&nbsp;USB&nbsp;Override | See [Advanced USB Override](#advanced-usb-override). |
+
+### Keyboard Interface
+
+![Keyboard Interface turned on in XInput mode](../assets/images/gpc-settings-keyboard-interface.png)
+
+The keyboard interface lets your controller act as a controller and a keyboard at the same time. It is available in XInput, Generic HID and SInput modes.
+
+When you turn it on, a keyboard mapping table appears with a `Send Key` switch for each button. Turn on `Send Key` for each button that should send its keyboard key instead of its controller input. The other buttons stay on the controller. If `D-Pad Mode` is set to `Left Analog` or `Right Analog`, the directions stay on the controller and do not send keys.
+
+If you have more than one [profile](./02-gpio-pin-mapping.mdx#profiles), pick the profile at the top of the table first. Each profile has its own keys and `Send Key` switches.
+
+In XInput mode, `XInput Keyboard` sets when the keyboard is added:
+
+| Option | What it does |
+| :----- | :----------- |
+| Off | The keyboard is never added. Use this on consoles, which need the normal controller. |
+| Always&nbsp;On | The keyboard is added from the moment you plug in. Use this on a PC only. |
+| Auto | The keyboard is added once the controller sees it is plugged into a PC. |
+
+Generic HID and SInput modes always add the keyboard when the keyboard interface is on.
+
+### Advanced USB Override
+
+![Advanced USB Override and Override Physical IDs turned on](../assets/images/gpc-settings-usboverride.png)
+
+In XInput and Generic HID modes you can change some of the information your controller sends to the device it is plugged into. Only change these if you know what you are doing.
+
+<div className="table-full-width">
+
+| Setting | What it does |
+| :------ | :----------- |
+| Product&nbsp;Name | The name shown in your device list. |
+| Manufacturer | The manufacturer shown in the device details. |
+| Serial | The serial number shown in the device details. |
+
+</div>
+
+Turn on `Override Physical IDs` to also change these:
+
+<div className="table-full-width">
+
+| Setting | What it does |
+| :------ | :----------- |
+| Vendor&nbsp;ID&nbsp;(VID) | The ID of the company that made the device. |
+| Product&nbsp;ID&nbsp;(PID) | The ID of the product itself. |
+
+</div>
+
+:::note
+
+Both the PID and VID must be 4 hexadecimal characters, such as `10C4` (0 to 9 and A to F).
+
+:::
+
+:::warning
+
+Changing any of the `Advanced USB Override` or `Override Physical IDs` settings may stop the input mode from working.
+
+The GP2040-CE team does not offer support for problems caused by changing these settings.
+
+:::
+
+### Keyboard Mapping
+
+![Keyboard Mapping in Keyboard mode](../assets/images/gpc-settings-keyboard-mapping.png)
+
+In Keyboard mode, you choose which keyboard key each button sends. Each [profile](./02-gpio-pin-mapping.mdx#profiles) has its own keyboard mapping, so pick the profile at the top first.
+
+### Additional PS4 Settings
+
+![PS4 settings](../assets/images/gpc-settings-ps4.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| Input&nbsp;Mode&nbsp;Controller&nbsp;Type | `Gamepad`, `Steering Wheel`, `Flight/HOTAS`, `Guitar` or `Drums`.<br />Anything other than `Gamepad` is experimental. |
+| Switch&nbsp;Touchpad&nbsp;and&nbsp;Share | By default, `S1` is Share and `A2` is the touchpad button.<br />Turn this on to swap them, so `A2` is Share and `S1` is the touchpad button. |
+| Identification&nbsp;Mode | `Console` or `Remote/Emulation`. See below. |
+| Authentication&nbsp;Settings | `None`, `Uploaded Key Files` or `Host USB`. See below. |
+
+**Identification Mode**
+
+- **Console** is the default. Use it when you play on a PS4 or PS5.
+- **Remote/Emulation** makes the controller act more like a real DualShock 4. Use it only for programs that need one, such as PS Remote Play or Open PS2 Loader (OPL) with the PADEMU driver. In this mode the controller is not detected on a console.
+
+:::note
+
+Other Remote Play programs, such as Chiaki, work in `Console` mode.
+
+:::
+
+**Authentication Settings**
+
+Without authentication, a PS4 stops accepting inputs after about 8 minutes. See [Console Compatibility](../faq/faq-console-compatibility.mdx#playstation-4-and-playstation-5) for which devices work.
+
+<Tabs groupId="authentication-settings" defaultValue="host-usb">
+
+<TabItem value="host-usb" label="Host USB">
+
+![PS4 settings with Host USB authentication](../assets/images/gpc-settings-ps4-host-usb.png)
+
+Uses an authentication device plugged into the USB host port. The USB host port must be set up first in [Peripheral Mapping](./03-peripheral-mapping.mdx#usb-host).
+
+</TabItem>
+
+<TabItem value="upload-key-file" label="Uploaded Key Files">
+
+![PS4 settings with Uploaded Key Files authentication](../assets/images/gpc-settings-ps4-upload-key-files.png)
+
+Uses key files from a DualShock 4. Choose the `Private Key (PEM)`, `Serial Number` and `Signature` files, then click `Verify & Save`.
+
+:::danger
+
+The GP2040-CE project will not provide any key files or any information on how to get them.
+
+Do not ask for them anywhere, including social media, direct messages, GitHub issues or the GP2040-CE Discord.
+
+Asking will get you permanently banned.
+
+:::
+
+</TabItem>
+</Tabs>
+
+### Additional PS5 Settings
+
+![PS5 settings with Host USB authentication](../assets/images/gpc-settings-ps5-host-usb.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| Switch&nbsp;Touchpad&nbsp;and&nbsp;Share | The same as in PS4 mode. |
+| Authentication&nbsp;Settings | `None` or `Host USB`.<br />PS5 mode needs an authentication device on the [USB host port](./03-peripheral-mapping.mdx#usb-host). |
+
+You can choose PS5 mode before the USB host port is set up, but it will not authenticate until the USB host port is set up in [Peripheral Mapping](./03-peripheral-mapping.mdx#usb-host) and an authentication device is plugged in. See [How does PS5 mode work?](../faq/faq-console-compatibility.mdx#how-does-ps5-mode-work) for the devices you can use.
+
+Use `None` if you do not have an authentication device, for example when you play on a PC, which does not check authentication. Without one, the controller connects as a PS4 arcade stick. On a PS4 or PS5 it stops working after about 8 minutes.
+
+### Additional Xbox One Settings
+
+![Xbox One mode](../assets/images/gpc-settings-xbox-one.png)
+
+Xbox One mode has no settings to change, but it needs an authentication device on the USB host port. You cannot choose Xbox One mode until the USB host port is set up in [Peripheral Mapping](./03-peripheral-mapping.mdx#usb-host). See [Xbox One and Xbox Series X/S](../faq/faq-console-compatibility.mdx#xbox-one-and-xbox-series-xs) for which devices work.
+
+### Generic HID
+
+![Generic HID settings](../assets/images/gpc-settings-generic-hid.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| D-Pad&nbsp;Reporting | How the D-pad is sent: `Hat + Buttons`, `Hat Only` or `Buttons Only`. Try another option if a program reads the D-pad wrong. |
+| Keyboard&nbsp;Interface | See [Keyboard Interface](#keyboard-interface). |
+| Advanced&nbsp;USB&nbsp;Override | See [Advanced USB Override](#advanced-usb-override). |
+
+### SInput
+
+![SInput settings](../assets/images/gpc-settings-sinput.png)
+
+SInput mode has one setting, the [Keyboard Interface](#keyboard-interface).
+
+### Nintendo Switch Pro
+
+![Nintendo Switch Pro settings](../assets/images/gpc-settings-switch-pro.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| Controller&nbsp;Type | What the Switch sees your controller as. See the list below. |
+| Controller&nbsp;Display&nbsp;Colors | The colors the Switch shows for your controller.<br />Choose a preset or `Custom` to pick each color yourself. |
+
+**Controller types**
+
+- **Pro Controller:** the default. Use this in most cases.
+- **Nintendo Switch Online controllers:** for the Nintendo Switch Online classic game apps.
+  - `NSO SNES`
+  - `NSO Super Famicom`
+  - `NSO N64`
+  - `NSO Genesis` (see the note below)
+  - `NSO Mega Drive`
+  - `NSO NES`
+  - `NSO Famicom I` (player 1)
+  - `NSO Famicom II` (player 2)
+- **Joy-Con:**
+  - `Joy-Con (L + R)`: a pair of Joy-Con used together as one controller.
+  - `Joy-Con (L)`: a single left Joy-Con.
+  - `Joy-Con (R)`: a single right Joy-Con.
+
+:::note
+
+The Switch has no icon for `NSO Genesis`, so it shows as a Pro Controller in the system menus. The Nintendo Switch Online Genesis app shows the right icon.
+
+:::
+
+:::warning Joy-Con controller types
+
+- **Joy-Con (L + R):** you may need to go to `Change Grip/Order` on the Switch and press `L` + `R` to connect.
+- **Joy-Con (L) and Joy-Con (R):** these are very hard to use as a normal controller. They are only for people making accessories that need a single Joy-Con. To use one, go to `Change Grip/Order` and press `SL` + `SR`. You need to do this each time you change between a single Joy-Con and `Joy-Con (L + R)`.
+
+:::
+
+:::info
+
+The Joy-Con controller types can also be used to get past the first setup screen on a Switch that has been factory reset. The setup screen asks for Joy-Con to be attached, and the Switch should see your controller as the Joy-Con type you pick.
+
+:::
+
+#### Controller display colors
+
+The Switch shows your controller's colors in its menus, such as on the `Controllers` screen. Colors are only available for the `Pro Controller` and Joy-Con controller types. The Nintendo Switch Online controller types have none.
+
+To change them, choose a preset from the dropdown. The drawing under it shows how your controller will look. To pick your own colors, click one of the color boxes under the drawing and choose a color. Hover over a color box to see which part of the drawing it changes. If you change a color while a preset is chosen, the dropdown changes to `Custom` and keeps the other colors from that preset.
+
+**Pro Controller**
+
+![Pro Controller colors with the GP2040-CE preset](../assets/images/gpc-settings-switch-pro-colors.png)
+
+The Pro Controller has 4 colors you can change:
+
+- `Body`: the main front of the controller.
+- `Buttons`: the face buttons, D-pad and other buttons.
+- `Left Grip`: the left handle.
+- `Right Grip`: the right handle.
+
+The Pro Controller presets are:
+
+- `Stock`
+- `Splat`
+- `XBlade`
+- `Legendary Tears`
+- `GP2040-CE`
+- `Custom`
+
+:::note
+
+Some presets have been named this way on purpose, so they do not use the names of games or products. You should be able to work out what they are.
+
+:::
+
+To make your own colors, choose `Custom`, then click each color box under the drawing and pick a color. Your browser opens its color picker, where you can choose a color. Depending on your browser, you can also type in a hex code such as `#EC008C`. The drawing changes as you go, so you can see how it will look. You can also start from a preset: change any color and the dropdown switches to `Custom`, keeping the rest of that preset's colors. Click `Save` to keep your colors.
+
+![The color picker open for the Left Grip in Chrome](../assets/images/gpc-settings-switch-pro-color-picker.png)
+
+This is the color picker in Chrome, open for the `Left Grip`. Your browser's color picker may look different.
+
+**Joy-Con**
+
+Each Joy-Con has 2 colors: `Body` and `Buttons`. `Joy-Con (L + R)` has both for each side: `Left Body`, `Left Buttons`, `Right Body` and `Right Buttons`. The Switch only shows the body and button colors of a Joy-Con.
+
+The Joy-Con presets are:
+
+- `Stock Grey`
+- `Stock Neon`
+- `White (OLED)`
+- `Black`
+- `Blue`
+- `Neon Yellow`
+- `Neon Green / Neon Pink`
+- `Neon Purple / Neon Orange`
+- `Pastel Pink / Pastel Yellow`
+- `Pastel Purple / Pastel Green`
+- `Animal X`
+- `Monster`
+- `Plumber Red`
+- `Plumber Red + Blue`
+- `Fort`
+- `Legendary Sword`
+- `Legendary Tears`
+- `Splat Blue / Splat Yellow`
+- `Pocket Scarlet / Pocket Violet`
+- `GP2040-CE`
+- `Custom`
+
+Presets with two names, such as `Neon Green / Neon Pink`, use the first color for the left Joy-Con and the second for the right.
+
+:::note
+
+Some presets have been named this way on purpose, so they do not use the names of games or products. You should be able to work out what they are.
+
+:::
+
+Custom colors work the same way as for the Pro Controller. Choose `Custom`, or change any color from a preset, then click a color box and pick a color in your browser's color picker. Click `Save` to keep your colors.
+
+![The color picker open for the Left Body of Joy-Con (L + R) in Chrome](../assets/images/gpc-settings-switch-pro-joycon-color-picker.png)
+
+This is the color picker in Chrome, open for the `Left Body` of `Joy-Con (L + R)`. Your browser's color picker may look different.
+
+### Nintendo Switch 2 Pro
+
+![Nintendo Switch 2 Pro settings](../assets/images/gpc-settings-switch2-pro.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| Controller&nbsp;Type | What the Switch 2 sees your controller as. See the list below. |
+| Controller&nbsp;Display&nbsp;Colors | The colors the Switch 2 shows for your controller.<br />Choose a preset or `Custom` to pick each color yourself. |
+
+**Controller types**
+
+- **Switch 2 Pro Controller:** the default. Use this in most cases.
+- **GameCube Controller:** for the Nintendo Switch Online GameCube app.
+- **Joy-Con 2 (L):** a single left Joy-Con 2. Experimental.
+- **Joy-Con 2 (R):** a single right Joy-Con 2. Experimental.
+
+:::warning Joy-Con 2 controller types
+
+`Joy-Con 2 (L)` and `Joy-Con 2 (R)` are experimental. In most cases, choose `Switch 2 Pro Controller` instead.
+
+To use one, go to the controller pairing screen on the Switch 2 and press the buttons it shows, so the Joy-Con 2 connects sideways. You need to do this again after the Switch 2 wakes from sleep.
+
+If you connect it from the main screen, it connects upright and the buttons may be wrong.
+
+:::
+
+#### Controller display colors {#switch-2-controller-display-colors}
+
+Colors work the same way as in [Nintendo Switch Pro](#controller-display-colors) mode. Choose a preset, or choose `Custom` (or change any color from a preset), then click a color box and pick a color in your browser's color picker. Click `Save` to keep your colors.
+
+**Switch 2 Pro Controller**
+
+![The color picker open for the Main Body of the Switch 2 Pro Controller in Chrome](../assets/images/gpc-settings-switch2-pro-color-picker.png)
+
+This is the color picker in Chrome, open for the `Main Body`. Your browser's color picker may look different.
+
+The Switch 2 Pro Controller has 9 colors you can change:
+
+- `Face Plate`: the front panel around the buttons and sticks.
+- `Buttons`: the face buttons, D-pad and other buttons.
+- `Highlight`: an accent color on the front of the controller.
+- `Analog Sticks`: the two sticks.
+- `Left Shoulder`: the left shoulder buttons.
+- `Right Shoulder`: the right shoulder buttons.
+- `Left Ring`: the ring around the left stick.
+- `Right Ring`: the ring around the right stick.
+- `Main Body`: the rest of the controller, including the grips.
+
+The Switch 2 Pro Controller presets are:
+
+- `Stock`
+- `Legendary`
+- `GP2040-CE`
+- `Custom`
+
+:::note
+
+Some presets have been named this way on purpose, so they do not use the names of games or products. You should be able to work out what they are.
+
+:::
+
+**Joy-Con 2**
+
+![The color picker open for the Accent of Joy-Con 2 (L) in Chrome](../assets/images/gpc-settings-switch2-pro-joycon2-color-picker.png)
+
+This is the color picker in Chrome, open for the `Accent` of `Joy-Con 2 (L)`. Your browser's color picker may look different.
+
+Each Joy-Con 2 has 4 colors you can change:
+
+- `Body`: the main part of the Joy-Con 2.
+- `Buttons`: the buttons.
+- `Accent`: the colored accent on the Joy-Con 2.
+- `Stick`: the stick.
+
+The Joy-Con 2 presets are:
+
+- `Stock`
+- `Purple / Green`
+- `Blue / Yellow`
+- `Legendary Left` or `Legendary Right`, depending on which Joy-Con 2 you choose
+- `GP2040-CE`
+- `Custom`
+
+Presets with two names, such as `Purple / Green`, use the first color for the accent on `Joy-Con 2 (L)` and the second for the accent on `Joy-Con 2 (R)`.
+
+:::note
+
+Some presets have been named this way on purpose, so they do not use the names of games or products. You should be able to work out what they are.
+
+:::
+
+## Gamepad Settings
+
+![Gamepad Settings tab](../assets/images/gpc-settings-gamepad.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| D-Pad&nbsp;Mode | Whether the directions act as a `D-Pad`, the `Left Analog` stick or the `Right Analog` stick.<br />See [D-Pad mode](../direction-modes.mdx#d-pad-mode). |
+| 4-Way&nbsp;Joystick&nbsp;Mode | Stops diagonals from registering, like a 4-way arcade joystick.<br />See [4-Way Joystick Mode](../direction-modes.mdx#4-way-joystick-mode). |
+| SOCD&nbsp;Cleaning&nbsp;Mode | What happens when opposite directions are pressed at the same time: `Up Priority`, `Neutral`, `Last Win`, `First Win` or `Off`.<br />See [SOCD Cleaning](../socd-cleaning.mdx). |
+| Advanced&nbsp;SOCD | Shows 4 slots for your own custom SOCD modes.<br />See [Custom SOCD modes](../socd-cleaning.mdx#custom-socd-modes). |
+| Forced&nbsp;Setup&nbsp;Mode | Locks your controller so the input mode, Web Configuration or both cannot be changed.<br />See below. |
+| Profile | The [profile](./02-gpio-pin-mapping.mdx#profiles) your controller starts with. Disabled profiles cannot be chosen. You can also change profile with [hotkeys](../hotkeys.mdx#profiles). |
+| Debounce&nbsp;Delay&nbsp;in&nbsp;milliseconds | How long the controller ignores a button after it changes, to stop worn or noisy switches from pressing twice. The default is `5`. |
+| Use&nbsp;Gamepad&nbsp;Input&nbsp;for&nbsp;Display&nbsp;Mini&nbsp;Menu | Lets the directions and buttons control the [Mini Menu](../mini-menu.mdx). |
+
+:::note
+
+PS3, PS4, Nintendo Switch, Nintendo Switch Pro, Nintendo Switch 2 Pro and NEOGEO mini modes do not allow SOCD cleaning to be off.
+
+In those modes, `Off` works like `Neutral`.
+
+:::
+
+:::note
+
+When `Use Gamepad Input for Display Mini Menu` is on, your inputs are still sent to the game while you use the Mini Menu.
+
+For example, pressing down to move to the next item also presses down in the game.
+
+:::
+
+**Forced Setup Mode**
+
+| Option | What it does |
+| :----- | :----------- |
+| Off | Nothing is locked. This is the default. |
+| Disable&nbsp;Input&nbsp;Mode | Holding a button while plugging in no longer changes the input mode. |
+| Disable&nbsp;Web&nbsp;Config | Web Configuration can no longer be opened from the controller. |
+| Disable&nbsp;Both | Both of the above. |
+
+:::danger
+
+If you lock Web Configuration and restart as a controller, you can no longer open Web Configuration from the controller. Web Configuration asks you to type a confirmation before it saves this setting.
+
+To get back into Web Configuration without losing your settings, put the controller into [BOOTSEL mode](../installation.mdx#getting-into-bootsel-mode), then copy [`force_webconfig.uf2`](/assets/force_webconfig.uf2) onto the drive. Your controller will restart into Web Config mode, where you can turn `Forced Setup Mode` off again.
+
+:::
+
+## Boot Input Modes
+
+![Boot Input Modes tab](../assets/images/gpc-settings-boot-input-modes.png)
+
+Choose an input mode for each of `B1`, `B2`, `B3`, `B4`, `L1`, `L2`, `R1` and `R2`. Hold that button while you plug in your controller to start in that input mode. Choose `No Mode Selected` to leave a button unused.
+
+| Button | Default input mode |
+| :----- | :----------------- |
+| B1 | Nintendo Switch |
+| B2 | XInput |
+| B3 | PS3 |
+| B4 | PS4 |
+| L1 | No default mode |
+| L2 | No default mode |
+| R1 | No default mode |
+| R2 | Keyboard |
+
+These buttons follow your current [profile](./02-gpio-pin-mapping.mdx#profiles). If you use more than one profile or want to pick a profile at the same time, use the [Boot Mode Configuration](./boot-mode-configuration.mdx) page instead. It works with GPIO pins rather than buttons. When it is turned on, this tab only shows a link to it.
+
+See [Which input mode should I use?](../faq/faq-general.mdx#which-input-mode-should-i-use) for every input mode and what to use it on.
+
+## Hotkey Settings
+
+![Hotkey Settings tab](../assets/images/gpc-settings-hotkey.png)
+
+Hotkeys are button combinations that do something other than press a button, such as changing the D-pad mode or loading a profile. You can set up to 16 hotkeys. See [Hotkeys](../hotkeys.mdx) for the default hotkeys and the full list of actions.
+
+Each row is one hotkey. Choose the buttons on the left, then the action on the right. A new button box appears each time you choose a button.
+
+| Part | What it does |
+| :--- | :----------- |
+| Fn | When on, you must also hold the `Fn` button. You can only turn it on once a button is mapped to `Fn` in [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx). Until then, a warning shows at the top of the tab. |
+| Buttons | The buttons to hold together. Choose `None` to remove a button from the combination. |
+| Action | What the hotkey does. |
+| X&nbsp;button | Removes the hotkey. You can remove the default hotkeys too. |
+| Enabled | At the bottom of the tab. Turn it off to stop all hotkeys from working. |
+
+:::note
+
+Controller makers, or anyone making their own board configuration, can change the default hotkeys in the board's `BoardConfig.h` file, so yours may be different.
+
+:::

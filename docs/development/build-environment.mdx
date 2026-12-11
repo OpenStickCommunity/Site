@@ -1,0 +1,333 @@
+---
+title: Set Up Build Environment
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Documentation on setting up the build environment for GP2040-CE firmware development"
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# Firmware Development
+
+GP2040-CE is written in C++ and set up as a standard Pico SDK project.
+
+See [Getting Started with the Raspberry Pi Pico](https://rptl.io/pico-get-started).
+
+:::note Pico SDK version
+
+GP2040-CE needs Pico SDK 2.3.1 or later. With an older SDK the build stops with an error that says which version you have.
+
+:::
+
+## Environment Setup
+
+Most of this will be parroting the above linked PDF from the Raspberry Pi Foundation.
+
+<Tabs groupId="operating-systems" defaultValue="Windows (Pico SDK)">
+<TabItem value="Windows (Pico SDK)" label="Windows (Pico SDK)" default>
+
+This uses the Raspberry Pi Pico extension for VS Code, which downloads the Pico SDK, the compiler and picotool for you.
+
+1. Install [Git for Windows](https://gitforwindows.org/) or [GitHub Desktop](https://desktop.github.com/download/).
+2. Install [Node.js](https://nodejs.org/en/download). The build uses it to make the Web Configurator.
+3. Install [Python 3](https://www.python.org/downloads/windows/). During the install, tick **"Add python.exe to PATH"**. The build uses Python for the settings code.
+4. Install [VS Code](https://code.visualstudio.com/Download).
+5. In VS Code, go to **Extensions**, search for **"Raspberry Pi Pico"** and install it.
+6. Clone GP2040-CE to your computer:
+
+   ```console
+   git clone https://github.com/OpenStickCommunity/GP2040-CE.git
+   ```
+
+7. In VS Code, click **File** then **Open Folder** and open the `GP2040-CE` folder.
+8. If VS Code asks **"Do you want to import this project as a Raspberry Pi Pico project?"**, say yes:
+   - Choose Pico SDK version **"v2.3.1"**.
+   - Tick **"Enable CMake-Tools extension integration"**.
+9. Wait while the extension downloads the Pico SDK, the compiler and picotool into `%USERPROFILE%\.pico-sdk`. This only happens the first time and can take a few minutes.
+
+:::caution Use SDK 2.3.1
+
+The top of GP2040-CE's `CMakeLists.txt` already tells the extension which SDK, compiler and picotool versions to use. If you choose a different SDK version, the extension changes those lines. Do not include that change in a pull request.
+
+:::
+
+</TabItem>
+<TabItem value="Windows (Manual)" label="Windows (Manual)" default>
+
+1. Install the latest[Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)
+2. Install latest version of [CMake](https://cmake.org/download/)
+3. Install [Visual Studio Build tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022), or the full [Visual Studio Community Edition IDE](https://visualstudio.microsoft.com/downloads/#visual-studio-community-2022)
+   - Make sure to select the Desktop development with C++ workload
+   - Select the latest Windows 10 or Windows 11 SDK from the Individual Components
+4. Install [Python 3.10](https://www.python.org/downloads/windows/)
+   - At the end of the installation, there is an option to disable max file path length. You want to select this.
+5. Install [Visual Studio Code](https://code.visualstudio.com/) - Optional
+6. Install git
+   - Set default editor to anything other than VIM, such as Visual Studio Code
+7. Install [NodeJS](https://nodejs.org/en/download) and NPM
+8. Clone the Pico SDK to your local computer
+
+   ```console
+   git clone https://github.com/raspberrypi/pico-sdk.git
+   cd pico-sdk
+   git submodule update --init
+   cd ..
+   ```
+
+9. From a command-prompt, Clone GP2040-CE to your local computer
+
+   ```console
+   git clone https://github.com/OpenStickCommunity/GP2040-CE.git
+   cd GP2040-CE
+   ```
+
+</TabItem>
+<TabItem value="Linux" label="Linux" default>
+
+#### Ubuntu
+
+This setup assumes an understanding of Linux terminal usage.
+
+1. Get the SDK
+
+   ```bash
+   cd ~/
+   mkdir pico
+   cd pico
+   git clone https://github.com/raspberrypi/pico-sdk.git --branch master
+   cd pico-sdk
+   git submodule update --init
+   cd ..
+   ```
+
+2. Install the toolchain
+
+   ```bash
+   sudo apt update
+   sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential
+   ```
+
+   - May additionally need to install `libstdc++-arm-none-eabi-newlib`
+
+3. Install NodeJS and NPM
+
+   ```bash
+   curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - &&\
+   sudo apt-get install -y nodejs
+   ```
+
+4. Get GP2040-CE
+
+   ```bash
+   git clone https://github.com/OpenStickCommunity/GP2040-CE.git
+   cd GP2040-CE
+   git submodule update --init
+   ```
+
+#### Raspberry Pi
+
+This setup script requires approximately 2.5GB of disk space on your SD card.
+
+1. Download the setup script
+
+   ```bash
+   wget https://raw.githubusercontent.com/raspberrypi/pico-setup/master/pico_setup.sh
+   ```
+
+2. Make script executable and Run it.
+
+   ```bash
+   chmod +x pico_setup.sh
+   ```
+
+3. Install NodeJS and NPM
+
+   ```bash
+   curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - &&\
+   sudo apt-get install -y nodejs
+   ```
+
+4. Reboot your Pi
+
+   ```bash
+   sudo reboot
+   ```
+
+5. Get GP2040-CE
+
+   ```bash
+   git clone https://github.com/OpenStickCommunity/GP2040-CE.git
+   cd GP2040-CE
+   git submodule update --init
+   ```
+
+</TabItem>
+<TabItem value="macOS" label="macOS" default>
+
+This setup assumes an understanding of macOS terminal usage.
+We will be using Homebrew and nvm (Node Version Manager) to install the required tools.
+
+1. Install [Homebrew](https://brew.sh/)
+
+2. Install the required tools using Homebrew:
+
+   ```bash
+   brew install cmake
+   brew install picotool
+   ```
+
+3. Install [Node.js](https://nodejs.org/en/download)
+
+4. Clone the Pico SDK:
+
+   ```bash
+   cd ~/
+   mkdir pico
+   cd pico
+   git clone https://github.com/raspberrypi/pico-sdk.git --branch master
+   cd pico-sdk
+   git submodule update --init
+   cd ..
+   ```
+
+5. Get GP2040-CE:
+
+   ```bash
+   git clone https://github.com/OpenStickCommunity/GP2040-CE.git
+   cd GP2040-CE
+   git submodule update --init
+   ```
+
+</TabItem>
+</Tabs>
+
+## Building
+
+### Environment Variables
+
+A number of new environment variables have been setup to control parts of the build flow.
+
+| Name               | Default | Description                                                                                             |
+| ------------------ | ------- | ------------------------------------------------------------------------------------------------------- |
+| GP2040_BOARDCONFIG | Pico    | The boards.h config file to use for the build.                                                          |
+| SKIP_WEBBUILD      | FALSE   | Determines whether the web configurator is built during the cmake configuration step.                   |
+| SKIP_SUBMODULES    | FALSE   | Determines whether the submodule init command is run automatically during the cmake configuration step. |
+
+#### SDK Variables
+
+There are a few SDK variables we take advantage of for our builds.
+
+| Name       | Default | Description                                                                                                                                                                    |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PICO_BOARD | pico    | This is the embedded board that the RP2040 chip is part of. By default, it assumes the Pico. This variable would match the `<boardname.h>` file in the board's configs folder. |
+
+<Tabs groupId="operating-systems" defaultValue="Windows (Pico SDK)">
+<TabItem value="Windows (Pico SDK)" label="Windows (Pico SDK)" default>
+
+Set up VS Code first. See the Windows (Pico SDK) tab in [Environment Setup](./build-environment.mdx#environment-setup). You don't need to set `PICO_SDK_PATH`, because the Pico extension finds the SDK itself.
+
+**Choose your board**
+
+GP2040-CE builds for the `Pico` board config unless you choose another one. To build for another board, set `GP2040_BOARDCONFIG` to the name of its folder in `configs`, such as `Pico2`:
+
+1. Search Windows for "Edit environment variables for your account".
+2. Under "User variables", click "New...".
+3. Enter `GP2040_BOARDCONFIG` for the Variable name and the folder name for the Variable value.
+4. Close VS Code and open it again so it sees the new variable.
+
+When you change to a different board, delete the `build` folder first so nothing is left over from the last board.
+
+**Build**
+
+1. Click **Compile** in the status bar at the bottom of VS Code, or open the Raspberry Pi Pico view on the left and click **Compile Project**.
+2. If CMake Tools asks you to select a kit, choose **[Unspecified]**. The Pico extension supplies the compiler.
+3. Wait for the build to finish. The first build takes longer, because it also builds the Web Configurator and sets up Python.
+4. Your firmware file is in the `build` folder inside `GP2040-CE`, named like `GP2040-CE_X.X.X_Pico.uf2`.
+
+:::tip Faster builds
+
+If you are not changing the Web Configurator, set `SKIP_WEBBUILD` to `TRUE` the same way as `GP2040_BOARDCONFIG`. The build then skips the Web Configurator step.
+
+:::
+
+</TabItem>
+<TabItem value="Windows (Manual)" label="Windows (Manual)" default>
+
+Start in the GP2040-CE folder. **From a Developer Powershell or Developer Command Command Prompt**:
+
+:::note
+
+A new Powershell or Command Prompt session will be required after setting an environment variable.
+
+:::
+
+1. Ensure you have the `PICO_SDK_PATH` environment variable set to the path to your pico-sdk folder.
+2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration.
+
+   - Default value is `Pico`
+
+3. Create a build directory, configure the build and execute the build.
+
+   ```console
+   mkdir build
+   cd build
+   cmake -G "NMake Makefiles" ..
+   nmake
+   ```
+
+4. Your UF2 file should be in the build directory.
+
+</TabItem>
+<TabItem value="Linux" label="Linux" default>
+
+Start in the GP2040-CE folder
+
+1. Ensure you have the `PICO_SDK_PATH` environment variable set to the path to your pico-sdk folder.
+2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration.
+   - Default value is `Pico`
+3. Create a build directory, configure the build and execute the build.
+
+   ```bash
+   mkdir build
+   cd build
+   cmake ..
+   make
+   ```
+
+4. Your UF2 file should be in the build directory.
+
+</TabItem>
+<TabItem value="macOS" label="macOS" default>
+
+Start in the GP2040-CE folder
+
+1. Ensure you have the `PICO_SDK_PATH` environment variable set to the path to your pico-sdk folder:
+
+   ```bash
+   export PICO_SDK_PATH=~/pico/pico-sdk
+   ```
+
+2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration:
+
+   ```bash
+   export GP2040_BOARDCONFIG=Pico
+   ```
+
+   - Default value is `Pico`
+
+3. Create a build directory, configure the build and execute the build:
+
+   ```bash
+   mkdir build
+   cd build
+   cmake ..
+   make
+   ```
+
+4. Your UF2 file should be in the build directory.
+
+</TabItem>
+</Tabs>

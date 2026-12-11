@@ -4,7 +4,7 @@
 const lightCodeTheme = require("prism-react-renderer").themes.github;
 const darkCodeTheme = require("prism-react-renderer").themes.dracula;
 
-const releaseVersion = "0.7.12";
+const releaseVersion = "0.8.0";
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -78,29 +78,34 @@ const config = {
         },
         items: [
           {
-            type: "docSidebar",
+            type: "doc",
             position: "right",
-            sidebarId: "docSidebar",
-            label: "Documentation",
-            docId: "introduction",
-          },
-          {
-            type: "docSidebar",
-            position: "right",
-            sidebarId: "webConfigSidebar",
-            label: "Web Config",
-            docId: "introduction",
-          },
-          {
-            to: "/development/contribution-guide",
-            label: "Contribute",
-            position: "right",
-            // activeBaseRegex: `/development/`,
-          },
-          {
-            position: "right",
-            to: "/downloads",
+            docId: "downloads",
             label: "Downloads",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "introduction",
+            label: "Get Started",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "web-configurator/web-configurator",
+            label: "Configuration",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "faq/faq-general",
+            label: "FAQ",
+          },
+          {
+            type: "doc",
+            position: "right",
+            docId: "development/contribution-guide",
+            label: "Contribute",
           },
           // {
           //   type: "docsVersionDropdown",
@@ -134,27 +139,9 @@ const config = {
       image: "img/gp2040-ce-social-card.png",
       metadata: [{ name: "twitter:card", content: "summary" }],
     }),
-  plugins: [
-    [
-      "docusaurus-plugin-remote-content",
-      {
-        // options here
-        name: "README", // used by CLI, must be path safe
-        sourceBaseUrl:
-          "https://raw.githubusercontent.com/OpenStickCommunity/GP2040-CE/main/", // the base url for the markdown (gets prepended to all of the documents when fetching)
-        outDir: "/docs", // the base directory to output to.
-        documents: ["README.md"], // the file names to download
-        performCleanup: true,
-        modifyContent(filename, content) {
-          if (filename.includes("README")) {
-            return content; // <-- this last part adds in the rest of the content, which would otherwise be discarded
-          }
+  clientModules: [require.resolve("./src/clientModules/legacyDocsifyRedirect.js")],
 
-          // we don't want to modify this item, since it doesn't contain "README" in the name
-          return undefined;
-        },
-      },
-    ],
+  plugins: [
     [
       "@docusaurus/plugin-client-redirects",
       {
@@ -164,17 +151,146 @@ const config = {
             to: "/faq/faq-console-compatibility",
             from: ["/faq/faq-ps4-ps5-compatibility"],
           },
+          {
+            to: "/socd-cleaning",
+            from: ["/add-ons/socd-selection-slider"],
+          },
+          {
+            // Web Configuration links its section titles to these slugs
+            to: "/add-ons/hall-effect-trigger",
+            from: ["/add-ons/he-trigger"],
+          },
+          {
+            to: "/add-ons/keyboard-mouse-host",
+            from: ["/add-ons/keyboard-host"],
+          },
+          {
+            // Input history moved to Display Configuration in v0.8.0
+            to: "/web-configurator/display-configuration#input-history-layout",
+            from: ["/add-ons/input-history"],
+          },
+          {
+            // RGB LED wiring was merged into the wiring page in v0.8.0
+            to: "/controller-build/wiring",
+            from: ["/controller-build/rgb-led-wiring"],
+          },
+          // Web Configurator pages moved up from web-configurator/menu-pages in v0.8.0
+          {
+            to: "/web-configurator/home",
+            from: ["/web-configurator/menu-pages/home"],
+          },
+          {
+            to: "/web-configurator/settings",
+            from: ["/web-configurator/menu-pages/settings"],
+          },
+          {
+            to: "/web-configurator/gpio-pin-mapping",
+            from: ["/web-configurator/menu-pages/gpio-pin-mapping"],
+          },
+          {
+            to: "/web-configurator/peripheral-mapping",
+            from: ["/web-configurator/menu-pages/peripheral-mapping"],
+          },
+          {
+            to: "/web-configurator/led-configuration",
+            from: ["/web-configurator/menu-pages/led-configuration"],
+          },
+          {
+            to: "/web-configurator/led-configuration",
+            from: [
+              "/web-configurator/menu-pages/custom-led-theme",
+              "/web-configurator/custom-led-theme",
+            ],
+          },
+          {
+            to: "/web-configurator/display-configuration",
+            from: ["/web-configurator/menu-pages/display-configuration"],
+          },
+          {
+            to: "/web-configurator/add-ons-configuration",
+            from: ["/web-configurator/menu-pages/add-ons-configuration"],
+          },
+          {
+            to: "/web-configurator/macros",
+            from: ["/web-configurator/menu-pages/macros"],
+          },
+          {
+            to: "/web-configurator/data-backup-restoration",
+            from: ["/web-configurator/menu-pages/data-backup-restoration"],
+          },
+          {
+            to: "/web-configurator/reset-settings",
+            from: ["/web-configurator/menu-pages/reset-settings"],
+          },
+          // Older pages from earlier versions of this site
+          {
+            // Danger Zone was renamed Reset Settings
+            to: "/web-configurator/reset-settings",
+            from: ["/web-configurator/menu-pages/danger-zone"],
+          },
+          {
+            to: "/web-configurator/gpio-pin-mapping",
+            from: ["/web-configurator/menu-pages/pin-mapping"],
+          },
+          {
+            // Keyboard mapping is now part of the Settings page
+            to: "/web-configurator/settings",
+            from: ["/web-configurator/menu-pages/keyboard-mapping"],
+          },
+          {
+            // PS4 mode and the passthrough add-ons are now covered on Console Compatibility
+            to: "/faq/faq-console-compatibility",
+            from: [
+              "/add-ons/ps4-mode",
+              "/add-ons/ps-passthrough",
+              "/add-ons/xbox-one-passthrough",
+            ],
+          },
+          {
+            // Extra buttons are now set on the GPIO Pin Mapping page
+            to: "/web-configurator/gpio-pin-mapping",
+            from: ["/add-ons/extra-button"],
+          },
+          {
+            // The joystick selection slider was replaced by the D-pad mode pin actions
+            to: "/direction-modes",
+            from: ["/add-ons/joystick-selection-slider"],
+          },
+          {
+            // The Player Number add-on was removed
+            to: "/add-ons",
+            from: ["/add-ons/player-number"],
+          },
+          {
+            to: "/downloads",
+            from: ["/downloads/download-page"],
+          },
+          {
+            to: "/development/build-environment",
+            from: ["/development/firmware-development"],
+          },
+          {
+            to: "/development/documentation-style-guide",
+            from: ["/development/documentation-versioning"],
+          },
+          {
+            to: "/controller-build/usb-host",
+            from: ["/add-ons/usb-host-based-add-ons"],
+          },
+          // Pages from the first Docusaurus version, when the site was in the firmware repository
+          {
+            to: "/web-configurator/macros",
+            from: ["/macros"],
+          },
+          {
+            to: "/web-configurator/display-configuration#custom-splash-screen",
+            from: ["/community-splash-screens"],
+          },
+          {
+            to: "/web-configurator/gpio-pin-mapping#profiles",
+            from: ["/web-configurator/menu-pages/profile-mapping"],
+          },
         ],
-      },
-    ],
-    [
-      "content-docs",
-      {
-        id: "development",
-        path: "development",
-        routeBasePath: "development",
-        editCurrentVersion: true,
-        sidebarPath: "./sidebarsDevelopment.json",
       },
     ],
   ],

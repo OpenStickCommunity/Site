@@ -2,9 +2,9 @@
 title: Troubleshooting
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "FAQ related to user-side troubleshooting of common issues"
+# pagination_next: null
+# pagination_prev: null
+description: "Fixes for common GP2040-CE problems with buttons, connections, the Web Configurator, consoles and LEDs."
 ---
 
 import InputLabelSelector, {
@@ -12,175 +12,172 @@ import InputLabelSelector, {
 } from "@site/src/components/LabelSelector.tsx";
 import HotkeyNote from "../snippets/_hotkey-note.mdx";
 
-Select the button labels to be displayed in the usage guide:
+# Troubleshooting
+
+Fixes for the most common problems. If yours is not here, see [Getting Help](../getting-help-support.mdx).
+
+Select the button labels to be displayed on this page:
 
 <InputLabelSelector />
 
 ## Input Issues
 
-### Why are my buttons out of order?
+<a id="configuration-issues"></a>
 
-There are many different reasons why this could be the case.
+### Why are my buttons in the wrong order?
 
-#### Incorrect Mapping in Steam
+<a id="why-are-my-buttons-out-of-order"></a>
+<a id="incorrect-mapping-in-steam"></a>
+<a id="incorrect-input-mode"></a>
+<a id="incorrect-button-wiring"></a>
+<a id="incorrect-firmware"></a>
 
-Verify that your controller settings in Steam are correctly set, both global settings and the per-game settings. See [Steam Support](https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_players) for more information on how to resolve this issue.
+Check these, in order:
 
-#### Incorrect Input Mode
+1. **Input mode.** Different input modes can put buttons in different places, for example Switch and XInput. See [Input Modes](../usage.mdx#input-modes).
+2. **Steam.** Check your controller settings in Steam, both the global settings and the settings for the game. See [Steam Support](https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_players).
+3. **Pin Mapping.** Check that each pin is set to the right button in [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
+4. **Firmware.** If you bought your controller, check that you installed the firmware for your device. See [Incorrect firmware for a supported device](#incorrect-firmware-for-a-supported-device).
 
-Verify that you are using the correct input mode as different modes may swap the mapping of inputs (e.g. Switch vs XInput, PS3/PS4, etc). See [GP2040-CE Usage](../usage.mdx#input-modes) for more information on how to change input modes.
+### Why does a button not work when I press it?
 
-#### Incorrect Button Wiring
+<a id="why-does-my-button-not-register-when-i-press-it"></a>
 
-Verify that your buttons are correctly connected to the controller board according to the GPIO pin mapping provided by the vendor of your controller board.
+Check its wiring first. One side of the button goes to a GPIO pin and the other to ground. To test the wiring, touch the two wires together and check that the press shows up. See [Testing your wiring](../controller-build/wiring.mdx#testing-your-wiring).
 
-#### Incorrect Firmware
+If the wiring is fine, try a different button.
 
-Firmware is built to assume a specific GPIO pin out and there may be a mismatch between what the firmware expects and what you expect the controls to be. You can either update the GPIO pin mappings in the [Web Configurator](../web-configurator/menu-pages/02-gpio-pin-mapping.mdx) or install the correct firmware onto this device.
+### Why is a button pressed when I am not touching it?
 
-See [Incorrect Firmware](#incorrect-firmware-for-a-supported-device) below for more information on how to resolve this issue.
+<a id="why-do-i-keep-getting-an-input-even-though-the-button-is-not-being-pressed"></a>
 
-### Why does my button not register when I press it?
+Its GPIO pin is touching ground somewhere, so check its wiring for a short. If the wiring is fine, try a different button.
 
-Check your wiring. The button should have two terminals where one side goes to the GPIO pin and the other to ground. Test whether wiring is working properly by touching the wires together and verifying that an input is received.
+If you use optical or other active-high switches, turn on `Invert Pins` in Pin Mapping for their pins.
 
-There might also be an issue with your button. Try using different buttons.
+### Why are Up and Down, or Left and Right, swapped?
 
-### Why do I keep getting an input even though the button is not being pressed?
+<a id="updown-or-leftright-have-been-swapped-how-do-i-fix-this"></a>
 
-Check your wiring. There may be an unintended short where the signal wire is in contact with ground (GND) or a wire connected to GND.
-
-There might also be an issue with your button. Try using different buttons.
-
-### Up/Down or Left/Right have been swapped. How do I fix this?
-
-You've likely activated [Invert Y-Axis](../hotkeys.mdx#invert-y-axis) or [Invert X-Axis](../hotkeys.mdx#invert-x-axis) hotkey on your controller. Activate the hotkey again to disable the feature.
-
-<HotkeyNote />
-
-### My SOCD cleaning changed. How do I get it back to X cleaning mode?
-
-You've likely activated one of the following SOCD cleaning mode hotkeys on your controller. Activate the hotkey again to disable the feature.
-
-- [SOCD Up Priority](../hotkeys.mdx#socd-up-priority)
-- [SOCD Neutral](../hotkeys.mdx#socd-neutral)
-- [SOCD Last Win](../hotkeys.mdx#socd-last-win)
-- [SOCD First Win](../hotkeys.mdx#socd-first-win)
-- [SOCD Cleaning Off](../hotkeys.mdx#socd-cleaning-off)
+You have likely turned on [Invert Y-Axis or Invert X-Axis](../direction-modes.mdx#invert-axis) with a hotkey. Press the same hotkey again to turn it off.
 
 <HotkeyNote />
 
-### Why is my DPad stuck outputting directions on the Left/Right Analog Joystick?
+### Why did my SOCD cleaning change?
 
-You've likely activated [DPad Left Analog](../hotkeys.mdx#dpad-left-analog) or [DPad Right Analog](../hotkeys.mdx#dpad-right-analog) hotkey on your controller. Activate the hotkey again to disable the feature.
+<a id="my-socd-cleaning-changed-how-do-i-get-it-back-to-x-cleaning-mode"></a>
+
+You have likely changed the SOCD cleaning mode with a hotkey. Press the hotkey for the mode you want, or change it in the Web Configurator. See [SOCD Cleaning](../socd-cleaning.mdx).
+
+<HotkeyNote />
+
+### Why does my D-pad move the left or right stick?
+
+<a id="why-is-my-dpad-stuck-outputting-directions-on-the-leftright-analog-joystick"></a>
+
+You have likely changed the [D-Pad Mode](../direction-modes.mdx#d-pad-mode) to Left Analog or Right Analog with a hotkey. Press the hotkey for D-Pad to change it back.
 
 <HotkeyNote />
 
 ## Connection Issues
 
-### Why is the controller connected to the PC/Console not being recognized?
+### Why is my controller not recognized by my PC or console?
 
-There are a number of reasons this could be happening. Check for the following issues.
+<a id="why-is-the-controller-connected-to-the-pcconsole-not-being-recognized"></a>
+<a id="keyboard-mode"></a>
+<a id="web-configurator"></a>
 
-#### Keyboard Mode
+- **Keyboard mode.** In `Keyboard` mode, your controller shows up as a keyboard, not a gamepad. Change the [input mode](../usage.mdx#input-modes).
+- **Web Config mode.** In Web Config mode, your controller shows up as a network device, not a gamepad. Check that you are not holding <Hotkey buttons={["S2"]}/> while plugging in.
+- **Wrong input mode for the console.** See [Console Compatibility](./faq-console-compatibility.mdx).
 
-Check that the input mode of the device is not in keyboard mode. This will cause your computer to only recognize your controller as a keyboard and not as a gamepad.
+### Why does my controller not connect with a USB-C to USB-C cable?
 
-#### Web Configurator
+<a id="why-does-my-controller-not-connect-to-the-pcconsole-when-using-a-usb-type-c-c"></a>
 
-When booting into the Web Configurator, the controller initializes as a RNDIS device and will not be recognized by the PC/Console as a controller. Check that the controller is not booting into the Web Configurator and <Hotkey buttons={["S2"]}/> is not being activated while booting.
+Some controllers do not support every USB-C cable or both ways round. Try turning the USB-C plug over. If that does not work, try a USB 2.0 USB-C to USB-C cable, or a USB-C to USB-A cable.
 
-### Why does my controller not connect to the PC/console when using a USB Type C-C?
+### Why does my controller stop working after about 8 minutes on PS4 or PS5?
 
-Depending on how your device hardware is designed, it may not be set up to use a reversible USB Type C. Try reversing the cable. If that does not work, try using a USB 2.0 Type C-C cable or a USB 2.0 Type C-A cable with an adapter.
+<a id="why-does-my-controller-stop-responding-on-playstation-4-or-playstation-5"></a>
 
-### Why does my controller stop responding on Playstation 4 or Playstation 5?
+Your controller is not authenticating with the console. Check that you are using `PS4` mode with key files or an authentication device, or `PS5` mode with an authentication device. See [Console Compatibility](./faq-console-compatibility.mdx#playstation-4-and-playstation-5).
 
-Regarding PS4 disconnection issues, verify that you have the [PS4 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) with uploaded key files or USB Host with a valid passthrough authentication device.
+### Why can't I open the Web Configurator?
 
-Regarding PS5 disconnection issues. verify that you have the [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings) with USB Host using a valid passthrough authentication device.
+<a id="why-cant-i-access-the-web-configurator"></a>
+<a id="i-cannot-get-to-webconfig-using-the-shortcuts-how-do-i-get-to-the-web-configurator"></a>
 
-For more information, refer to the [PS4/PS5 Compatibility FAQ](../faq/faq-console-compatibility.mdx).
+#### Your controller is not in Web Config mode
 
-### Why can't I access the Web Configurator?
+<a id="controller-is-not-booting-into-web-configurator-mode"></a>
 
-#### Controller is not booting into Web Configurator Mode
+Check that your controller has started in Web Config mode. There are two ways to start it:
 
-If the Web Configurator page is timing out, verify that the controller is booting into Web Configurator Mode.
+- Hold <Hotkey buttons={["S2"]} /> while plugging in.
+- Hold <Hotkey buttons={["S2", "B3", "B4"]} /> for 4 seconds while it is running.
 
-:::info How to get into Webconfig Mode
+If neither works, check that you are pressing the right buttons with a site like [Gamepad Tester](https://gamepad-tester.com/), or with the Steam Input overlay.
 
-- Holding <Hotkey buttons={["S2"]} /> while plugging in
-- Holding <Hotkey buttons={["S2", "B3", "B4"]} /> for 5 seconds.
+#### Another device on your network uses 192.168.7.1
 
-:::
+<a id="another-device-on-your-network-has-the-ipv4-address-of-19216871"></a>
 
-Test that you are holding correct buttons, using a using the website like [Gamepad Tester](https://gamepad-tester.com/), or in another application such as the Steam Input Overlay. to verify that you are pressing the correct button.
+The Web Configurator is at `192.168.7.1`. If another device on your network, such as a router or a smart home device, uses the same address, your computer cannot reach the Web Configurator. Disconnect your computer from your network, for example by unplugging its network cable or turning off Wi-Fi, then try again.
 
-#### Another device on your network has the IPV4 address of 192.168.7.1
+#### The buttons do not work at all
 
-If another device (e.g. router, managed switch/hub, IoT device, etc.) is on the network and has the same IP address, the web configurator will not be able to access the Web Configurator due to IP conflicts.
+You can start Web Config mode without any buttons. **Without nuking your device**, flash this [firmware file](/assets/force_webconfig.uf2) using the [Firmware Installation](../installation.mdx) steps. Your controller restarts in Web Config mode.
 
-Disconnect your computer from your local network (e.g. unplug the ethernet cable) and then attempt to access the Web Configurator again.
+## Console Issues
 
-## Configuration Issues
+### Why does PS4 or PS5 mode not work?
 
-### Why does PS4 or PS5 Input Mode not work on my device?
+<a id="why-does-ps4-or-ps5-input-mode-not-work-on-my-device"></a>
+<a id="did-not-press-a1-after-connecting-the-controller"></a>
+<a id="the-controller-mode-is-incorrectly-configured"></a>
+<a id="usb-host-port-not-configured-correctly"></a>
+<a id="incompatible-controllerdongle-is-being-used"></a>
 
-#### Did not press A1 after connecting the controller.
+- **You did not press <Hotkey buttons={["A1"]} />.** After plugging in, press <Hotkey buttons={["A1"]} /> once so the console registers your controller.
+- **Authentication is not set.** In the Web Configurator, set `Uploaded Key Files` or `Host USB` for PS4 mode, or `Host USB` for PS5 mode. See [Additional PS4 Settings](../web-configurator/01-settings.mdx#additional-ps4-settings) or [Additional PS5 Settings](../web-configurator/01-settings.mdx#additional-ps5-settings).
+- **The USB host port is not set up.** Check `USB Host` in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx). If you bought your controller, the vendor can tell you which pins to use.
+- **The authentication device does not work.** Not every device works, and not every device works on PS5. See [Which devices work on PlayStation?](./faq-console-compatibility.mdx#which-devices-work-on-playstation)
 
-After connecting a controller that is correctly configured for PS4 or PS5 Input Mode, you need to press <Hotkey buttons={["A1"]} /> in order to have the PS4 or PS5 register the controller. Once you have done so, the console should now properly receive inputs from the controller.
-
-#### The controller mode is incorrectly configured.
-
-Ensure that, under the `Settings` section, you have uploaded key files for PS4 or selected Host USB for PS4 and PS5.
-
-For more information, refer to the [PS4 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps4-settings) or [PS5 Input Mode](../web-configurator/menu-pages/01-settings.mdx#additional-ps5-settings) documentation.
-
-#### USB Host Port not configured correctly
-
-Verify that your USB host port is correctly configured in the Web Configurator under [Peripheral Mapping](/docs/web-configurator/menu-pages/03-peripheral-mapping.mdx#usb-host). The specific pins for Data+ and Data- may differ between devices and device manufacturers so check with the documentation provided by the vendor.
-
-#### Incompatible Controller/Dongle is being used
-
-Only compatible devices will allow the use of a GP2040-CE controller with PS Passthrough to work on PS4 and not all devices will work with PS5.
-
-For more information, refer to the [PS4/PS5 Compatibility FAQ](../faq/faq-console-compatibility.mdx).
-
-### I cannot get to WebConfig using the shortcuts. How do I get to the Web Configurator?
-
-**_Without flash nuking your device_**, flash this [firmware file](/assets/force_webconfig.uf2) using the [firmware installation](../installation.mdx) instructions. This will force your device to reboot into Web Configurator mode.
+## LED Issues
 
 ### Why are my RGB LEDs the wrong color?
 
-Verify that the `LED Format` is correctly set as different LEDs may have a different order to the Red, Green, and Blue data being sent.
+Check `LED Format` in [LED Configuration](../web-configurator/05-led-configuration.mdx). Different LEDs expect red, green and blue in a different order.
 
-For more information, refer to the [RGB LED Button Order](../web-configurator/menu-pages/05-led-configuration.mdx#rgb-led-button-order) section of the Web Configurator menu.
+### Why are my RGB LEDs in the wrong order?
 
-### Why are my RGB LEDs out of order?
+<a id="why-are-my-rgb-leds-out-of-order"></a>
 
-The order of RGB LEDs can be set in the Web Configurator and the correct configuration is determined by the hardware, how the user wires up the LED chain or the device designer set the LED chain on the board.
+The order depends on how the LEDs are chained together. Set each light's `Index of the first LED` in the [layout editor](../web-configurator/05-led-configuration.mdx#layout-editor).
 
-For more information, refer to the [RGB LED Button Order](../web-configurator/menu-pages/05-led-configuration.mdx#rgb-led-button-order) section of the Web Configurator menu.
+## Firmware Issues
 
-### When I updated my device, why did my controller stop working?
+### Why did my controller stop working after an update?
 
-If you updated your device and suddenly your inputs aren't correct and your OLED Display or RGB LED stopped working, it's likely that the incorrect compiled firmware was flashed onto your device or your device is not supported and thus the precompiled builds on the [Downloads](/downloads) page may not work for your device.
+<a id="when-i-updated-my-device-why-did-my-controller-stop-working"></a>
 
-#### Incorrect Firmware for a Supported Device
+If your buttons are wrong, or your display or RGB LEDs stopped working after an update, you most likely installed the wrong firmware. Your device may also not be on the [Downloads](/downloads) page.
 
-If your device is supported and the incorrect firmware was flashed, follow the [firmware installation](../installation.mdx) instructions and reflash the correct firmware, verifying that the name of the firmware file matches your device.
+#### Incorrect firmware for a supported device
 
-#### Unsupported Devices
+If your device is on the Downloads page, follow the [Firmware Installation](../installation.mdx) steps again with the firmware file for your device. Check that the file name matches your device.
 
-If your device is not supported, please speak with the vendor you purchased the device from for the proper firmware file to flash onto your device using the [firmware installation](../installation.mdx) instructions.
+#### Unsupported devices
 
-If your vendor is incapable of supporting their device, you will need to perform some investigative work to properly set up your device.
+If your device is not on the Downloads page, ask the vendor you bought it from for the right firmware file. See [Getting Help](../getting-help-support.mdx).
 
-1. Flash the compiled **Pico** GP2040 firmware from the downloads page using the [firmware installation](../installation.mdx) instructions.
-2. Repeat those steps **_without flash nuking your device_**, flashing this [firmware file](/assets/force_webconfig.uf2). This will force your device to boot into Web Configurator mode on boot.
-3. Go to Configuration>GPIO Pin Mapping
-4. For each gamepad input, use the “Press Button to Map” feature to map the input to a GPIO Pin connected to that button. Repeat for all inputs
-5. For any additional features (e.g. RGB LED, OLED display, USB Host Port, etc.), you will need to determine what GPIO pin is associated. This can be done by tracing physical copper paths on the PCB to the button/component.
+If the vendor cannot help, you can work out the pins yourself:
 
-No further assistance can be supplied as this last step is entirely determined by the manufacturer and how they designed the PCB, which is unsupported.
+1. Install the **Pico** firmware from the [Downloads](/downloads) page, using the [Firmware Installation](../installation.mdx) steps.
+2. **Without nuking your device**, flash the [force Web Config firmware file](/assets/force_webconfig.uf2) the same way. Your controller restarts in Web Config mode.
+3. In the Web Configurator, open [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
+4. Click `GPIO Pin viewer`, press a button and note the GPIO pin it shows. Repeat for each button, then set each pin to its button.
+5. For extras such as RGB LEDs, a display or a USB host port, you need to find which GPIO pin each one uses. You can do this by following the tracks on the board from the part to the RP2040.
+
+We cannot help any further with unsupported devices, as this depends entirely on how the device was designed.

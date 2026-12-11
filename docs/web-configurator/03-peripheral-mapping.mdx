@@ -1,0 +1,105 @@
+---
+title: Peripheral Mapping
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Set up the I2C, SPI and USB host pins in GP2040-CE for displays, add-ons and authentication devices."
+---
+
+import I2CTable from "../snippets/_i2c-block-table.mdx";
+import SPITable from "../snippets/_spi-block-table.mdx";
+
+# Peripheral Mapping
+
+![GP2040-CE Web Configurator Peripheral Mapping page](../assets/images/gpc-peripheral-mapping.png)
+
+The Peripheral Mapping page is where you set up the pins for things you connect to your controller, such as a display, an add-on board or a USB host port. There are three kinds of connection: I2C, SPI and USB host. Each one needs to be turned on and given its pins here before anything that uses it will work.
+
+To open it, click `Configuration` in the menu bar, then `Peripheral Mapping`.
+
+Most controllers come with these already set up for their board, so you only need this page if you are adding something or building your own controller.
+
+| Connection | Currently used by |
+| :--------- | :---------------- |
+| [I2C](#i2c) | [Displays](./07-display-configuration.mdx), [I2C Analog ADS1219](../add-ons/i2c-analog-ads1219.mdx), [I2C Analog ADS1115](../add-ons/i2c-analog-ads1115.mdx), [PCF8575 IO Expander](../add-ons/pcf8575-io-expander.mdx) and [Wii Extensions](../add-ons/wii-extensions.mdx). |
+| [SPI](#spi) | [SPI Analog ADS1256](../add-ons/i2c-analog-ads1256-spi.mdx). |
+| [USB Host](#usb-host) | Authentication devices for [PS4](./01-settings.mdx#additional-ps4-settings), [PS5](./01-settings.mdx#additional-ps5-settings) and [Xbox One](./01-settings.mdx#additional-xbox-one-settings) modes, [Gamepad USB Host](../add-ons/gamepad-usb-host.mdx) and [Keyboard/Mouse Host](../add-ons/keyboard-mouse-host.mdx). |
+
+If a feature needs a connection that is not turned on, Web Configuration tells you to turn it on here first.
+
+Click `Save` to keep your changes. Click the (i) next to `I²C` or `SPI` to see which pins each block can use.
+
+## Choosing pins
+
+Each pin box only lists the pins that block can use, so you cannot pick a pin that will not work. A pin that is already in use by something else, such as a button, shows `in use` after its number. A pin can only do one job, so pick a free pin or move the other thing first.
+
+The tables below show the pins on an RP2040 board. RP2350B boards, which have more pins, also list the extra pins they can use.
+
+## I2C
+
+![I2C settings](../assets/images/gpc-peripheral-mapping-i2c.png)
+
+I2C is a two-wire connection used by displays and many add-on boards. There are two I2C blocks, `I2C0` and `I2C1`, and each has its own settings. Most setups only need one.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `I2C0`, `I2C1` | Turns that I2C block on or off. Its pins can only be chosen while it is on. |
+| `SDA` | The pin for the data line. |
+| `SCL` | The pin for the clock line. |
+| `Speed` | How fast the I2C block talks to its devices: `Normal - 100000`, `Fast - 400000` or `Fast Plus - 1000000`. `Fast` is the default and works for most devices. |
+
+This table shows which pins on an RP2040 can be used as `SDA` and `SCL` for each I2C block. The pins in each row belong to the same block, such as GP00 and GP01 for `I2C0`.
+
+<I2CTable />
+
+:::caution
+
+`SDA` and `SCL` must both be from the same block in the table above. If they do not match, your I2C devices will not work.
+
+:::
+
+## SPI
+
+![SPI settings](../assets/images/gpc-peripheral-mapping-spi.png)
+
+SPI is a four-wire connection used by some add-on boards, such as the ADS1256. There are two SPI blocks, `SPI0` and `SPI1`, and each has its own settings.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `SPI0`, `SPI1` | Turns that SPI block on or off. Its pins can only be chosen while it is on. |
+| `RX` | The pin your controller receives data on (MISO). |
+| `CS` | The chip select pin. |
+| `SCK` | The pin for the clock line. |
+| `TX` | The pin your controller sends data on (MOSI). |
+
+This table shows which pins on an RP2040 can be used for each SPI block. The pins in each row belong to the same block, such as GP00, GP01, GP02 and GP03 for `SPI0`.
+
+<SPITable />
+
+:::caution
+
+The pins must all be from the same block in the table above. If they do not match, your SPI devices will not work.
+
+:::
+
+## USB Host
+
+![USB Host settings](../assets/images/gpc-peripheral-mapping-usb-host.png)
+
+The USB host port lets you plug USB devices into your controller, such as an authentication device, a keyboard or another controller. You can use almost any pins for it, as long as they are free.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `USB0` | Turns the USB host port on or off. |
+| `D+` | The pin for the D+ data line. |
+| `D-` | The pin for the D- data line. It must be the pin right next to `D+`, either one higher or one lower, such as `D+` on 28 and `D-` on 29. |
+| `Enable 5V` | The pin that turns on 5V power to the port. Leave this `Unset` unless your board has a pin for it. |
+
+:::note Enable 5V
+
+Most boards do not need `Enable 5V`. It is only for a small number of boards that can turn the 5V power to the USB host port on and off, such as the Adafruit RP2040 Feather USB Host.
+
+:::
+
+To wire up a USB host port, see [Adding a USB Host Port](../controller-build/usb-host.mdx). To use more than one USB device at once, see [Using a USB hub](../controller-build/usb-host.mdx#using-a-usb-hub).

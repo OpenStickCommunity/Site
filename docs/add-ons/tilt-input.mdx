@@ -1,45 +1,70 @@
 ---
+sidebar_position: 10
 title: Tilt Input
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to allow analog directional inputs on Left and Right analog joystick at a percentage of maximum magnitude"
+# pagination_next: null
+# pagination_prev: null
+description: "Send part-way analog stick movements from buttons with the GP2040-CE Tilt Input add-on."
 ---
 
 # Tilt Input
 
-Purpose: The Tilt Input add-on allows users to send analog inputs from the Left and Right analog joysticks that are some percent of the maximum directional input (e.g. send 65% of a Down-Right input on the Right analog joystick).
+![Tilt Input add-on](../assets/images/gpc-add-ons-tilt.png)
 
-![GP2040-CE Configuration - Add-Ons Tilt Input](../assets/images/gpc-add-ons-tilt.png)
+The Tilt Input add-on lets buttons move the left and right analog sticks, and lets you hold a tilt button to move them only part of the way. For example, holding `Analog Stick Tilt 1` with `Left Analog Stick X+` can push the left stick 35% of the way to the right instead of all the way. This is useful in games where a light push walks and a full push runs.
 
-## Web Configurator Options
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Tilt Input` and turn on `Enabled`. Click `Save` at the bottom of the page. Then set up the pins in [GPIO Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx#actions).
 
-- `Tilt 1 Factor Left X` - The percentage of the X-axis input for the Left analog joystick sent when `Tilt 1 Pin` is activated. (Min. 0, Max 100)
-- `Tilt 1 Factor Left Y` - The percentage of the Y-axis input for the Left analog joystick sent when `Tilt 1 Pin` is activated. (Min. 0, Max 100)
-- `Tilt 1 Factor Right X` - The percentage of the X-axis input for the Right analog joystick sent when `Tilt 1 Pin` is activated. (Min. 0, Max 100)
-- `Tilt 1 Factor Right Y` - The percentage of the Y-axis input for the Right analog joystick sent when `Tilt 1 Pin` is activated. (Min. 0, Max 100)
-- `Tilt 2 Factor Left X` - The percentage of the X-axis input for the Left analog joystick sent when `Tilt 2 Pin` is activated. (Min. 0, Max 100)
-- `Tilt 2 Factor Left Y` - The percentage of the Y-axis input for the Left analog joystick sent when `Tilt 2 Pin` is activated. (Min. 0, Max 100)
-- `Tilt 2 Factor Right X` - The percentage of the X-axis input for the Right analog joystick sent when `Tilt 2 Pin` is activated. (Min. 0, Max 100)
-- `Tilt 2 Factor Right Y` - The percentage of the Y-axis input for the Right analog joystick sent when `Tilt 2 Pin` is activated. (Min. 0, Max 100)
-- `Tilt SOCD Mode` - Choose the default SOCD Cleaning Mode (Neutral, Last Win, First Win).
+## Pins
 
-Please note that the Tilt pins are set on the main GPIO pin mapping page.
+Set these actions on pins in GPIO Pin Mapping. You only need the ones you will use, but Tilt Input does nothing until at least one tilt button is set.
 
-## Hardware
+| Action | What it does |
+| :----- | :----------- |
+| `Left Analog Stick X-`, `X+`, `Y-`, `Y+` | Pushes the left stick left, right, up or down. |
+| `Right Analog Stick X-`, `X+`, `Y-`, `Y+` | Pushes the right stick left, right, up or down. |
+| `Analog Stick Tilt 1` | While held, the sticks only move as far as the `Tilt 1` settings. |
+| `Analog Stick Tilt 2` | While held, the sticks only move as far as the `Tilt 2` settings. |
 
-### Requirements
+## Settings {#web-configurator-options}
 
-This add-on requires additional buttons or switches as this add-on entirely prevents the primary DPad from being set as the Left analog or Right analog joystick.
+Each setting is how far that stick and direction moves while the tilt button is held, as a percentage of a full push. `100` is a full push and `0` does not move at all.
 
-### Installation
+| Setting | What it does | Default |
+| :------ | :----------- | :------ |
+| `Tilt 1 Left X Axis %` | How far the left stick moves left and right with `Tilt 1`. | 35 |
+| `Tilt 1 Left Y Axis %` | How far the left stick moves up and down with `Tilt 1`. | 35 |
+| `Tilt 1 Right X Axis %` | How far the right stick moves left and right with `Tilt 1`. | 35 |
+| `Tilt 1 Right Y Axis %` | How far the right stick moves up and down with `Tilt 1`. | 35 |
+| `Tilt 2 Left X Axis %` | How far the left stick moves left and right with `Tilt 2`. | 65 |
+| `Tilt 2 Left Y Axis %` | How far the left stick moves up and down with `Tilt 2`. | 65 |
+| `Tilt 2 Right X Axis %` | How far the right stick moves left and right with `Tilt 2`. | 65 |
+| `Tilt 2 Right Y Axis %` | How far the right stick moves up and down with `Tilt 2`. | 65 |
+| `Tilt SOCD Mode` | What happens when you press opposite directions on the same stick at once: `Up Priority`, `Neutral` or `Last Win`. The default is `Neutral`.<br />See [SOCD Cleaning](../socd-cleaning.mdx). | `Neutral` |
 
-For each button, connect one side of the button to their respective GPIO pin as assigned in the Web Configurator. Connect the other side of the buttons to GND.
+## Holding both tilt buttons
 
-## Miscellaneous Notes
+If you hold `Analog Stick Tilt 1` and `Analog Stick Tilt 2` together:
 
-- Because this add-on disables the DPad from being set as Left analog and Right analog, using the hotkeys `DPad Left Analog` and `DPad Right Analog` deactivates the DPad and using the `DPad Digital` will reactivate the DPad once more.
-- Not all Tilt analog pins are required to be set, but not setting the pins will prevent you from using that input without using the Web Configurator to remap the inputs.
-- Additionally, pressing Tilt 1 and Tilt 2 simultaneously while inputting Right analog joystick directions allows the Right analog joystick to function as the D-Pad directions.
-- Pressing Tilt 1 and Tilt 2 simultaneously while inputting Left analog joystick will prioritize Tilt 1 and ignore Tilt 2.
+- The right stick directions press the D-pad instead.
+- The left stick uses the `Tilt 1` settings.
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+A button for each stick direction and tilt button you want, each on its own free GPIO pin. Connect one side of each button to its pin and the other side to ground.
+
+## Notes {#miscellaneous-notes}
+
+Tilt Input takes over the analog sticks, so your normal directions cannot be set to send the left or right stick while it is on. Use the `Left Analog Stick` and `Right Analog Stick` actions instead.
+
+:::warning Smash players
+
+Tilt Input was not designed around Smash.
+
+If you are a Smash player, we recommend a firmware that is more focused on Smash, such as [HayBox](https://github.com/JonnyHaystack/HayBox).
+
+:::

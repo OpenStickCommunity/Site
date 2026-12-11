@@ -2,157 +2,145 @@
 title: RGB LEDs
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "How to use addressable RGB LEDs to your controller. Hotkeys and animation themes."
+# pagination_next: null
+# pagination_prev: null
+description: "How RGB LED profiles, effects, brightness and hotkeys work in GP2040-CE."
 ---
 
 import InputLabelSelector, {
   Hotkey,
 } from "@site/src/components/LabelSelector.tsx";
-import { ColorBlock } from "@site/src/components/LEDColors";
 
 # RGB LEDs
 
-Select the button labels to be displayed in the usage guide:
+GP2040-CE lets you connect RGB LEDs to your buttons, your case, your player LEDs and even your turbo LED. We support addressable RGB LEDs such as the WS2812B. With LED profiles and layouts you can choose how your LEDs look, how they react when you press a button and which animations they play. Hotkeys let you change the brightness, the animation speed and the LED profile, which switches the colors and animations.
+
+Select the button labels to be displayed on this page:
 
 <InputLabelSelector />
 
-## Hardware Requirements
+## Setting up
 
-GP2040-CE requires that addressable RGB LEDs be used for nearly all LED functions.
+<a id="hardware-requirements"></a>
 
-The exception to this are [Player LEDs](./web-configurator/menu-pages/05-led-configuration.mdx), which can use pulse width modulation (PWM) to vary
-the brightness of the LEDs.
+If you bought your controller, your LEDs should already be set up by its maker. You can still change the colors, animations and brightness in [LED Configuration](./web-configurator/05-led-configuration.mdx).
 
-## RGB LED Hotkeys
+If you want to build your own LED layout from scratch, see [Set Up RGB LEDs From Scratch](./web-configurator/led-setup-from-scratch.mdx).
 
-| Hotkey                                 | Description                |
-| -------------------------------------- | -------------------------- |
-| <Hotkey buttons={["S1", "S2", "B3"]}/> | Next Animation             |
-| <Hotkey buttons={["S1", "S2", "B1"]}/> | Previous Animation         |
-| <Hotkey buttons={["S1", "S2", "B4"]}/> | Brightness Up              |
-| <Hotkey buttons={["S1", "S2", "B2"]}/> | Brightness Down            |
-| <Hotkey buttons={["S1", "S2", "R1"]}/> | LED Parameter Up           |
-| <Hotkey buttons={["S1", "S2", "R2"]}/> | LED Parameter Down         |
-| <Hotkey buttons={["S1", "S2", "L1"]}/> | Pressed Parameter Up       |
-| <Hotkey buttons={["S1", "S2", "L2"]}/> | Pressed Parameter Down     |
-| <Hotkey buttons={["S1", "S2", "L3"]}/> | Decrease LED Fade Duration |
-| <Hotkey buttons={["S1", "S2", "R3"]}/> | Increase LED Fade Duration |
+If you make or sell controllers and want to build your LED layout into your own board config, see [LED Layouts in Board Configs](./web-configurator/led-board-config.mdx).
 
-:::note
+Each light can be one of these types:
 
-The `LED Parameter` hotkeys may affect color, speed or theme depending on the current RGB LED animation.
+| Light type | What it is                                                                     |
+| :--------- | :----------------------------------------------------------------------------- |
+| Button     | A lit button. It lights up when you press the button on its GPIO pin.          |
+| Case       | A light on the case, such as an underglow strip. It is not tied to a button.   |
+| Player     | Shows your player number, for example in XInput mode.                          |
+| Turbo      | Shows when turbo is on.                                                        |
 
-The `Pressed Parameter` options will change the colors/effects for the on-press animations.
+:::note Hall Effect buttons
+
+A button light can also follow a Hall Effect sensor instead of a GPIO pin, for Hall Effect buttons.
 
 :::
 
-### RGB LED Animations
+## LED profiles
 
-Using these hotkeys will cycle through the animation modes. The following animations are available:
+<a id="rgb-led-static-themes"></a>
+<a id="rgb-led-fade-duration"></a>
 
-| Name          | Description                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Rainbow Chase | A fading, rainbow cycling lines travels across the LED chain                                                                   |
-| Static Theme  | Set the LEDs to a pre-defined static theme                                                                                     |
-| Custom Theme  | Set the LEDs to a custom theme set up in [WebConfig - Custom LED Theme](./web-configurator/menu-pages/06-custom-led-theme.mdx) |
-| Static Color  | Sets all LEDs to the same color                                                                                                |
-| Rainbow Cycle | All LEDs cycle through the color wheel displaying the same color                                                               |
+An LED profile is a complete look for your LEDs. There are 4 LED profiles and each one has its own:
 
-### RGB LED Brightness
+- **Idle animation:** what the buttons do when you are not pressing them.
+- **Pressed animation:** what a button does when you press it.
+- **Case animation:** what the case lights do.
+- **Colors:** an idle color and a pressed color for each button, a color for each case light and special colors used by some animations.
+- **Speeds:** a speed from 1 to 10 for each of the three animations.
+- **Fade and hold times:** how long a pressed button stays lit and how long it takes to fade back.
 
-These hotkeys will increase or decrease the brightness of the controller LEDs based on the `Brightness Steps` and
-`Max Brightness` settings in [LED Configuration](/docs/web-configurator/menu-pages/05-led-configuration.mdx#rgb-led-configuration).
+You can turn off a profile you do not use, so the hotkeys skip it. After the last profile, the hotkeys go to `LED Profile OFF`, which turns all the LEDs off.
 
-### RGB LED Parameter
+Here are some ideas for how you could set up your profiles:
 
-Depending on the specific animation, changing the LED parameter will result in different behavior.
+| Profile | How it could look |
+| :------ | :---------------- |
+| Show&nbsp;off | `Rainbow Rotate` on the buttons and a chase around the case, with a `Burst` on every press. Great for showing off your controller. |
+| Neo&nbsp;Geo | Only the directions and the 4 buttons Neo Geo games use are lit, each in its own color. Every other button is set to `Black`, so it stays off. |
+| Street&nbsp;Fighter | The directions and the 6 attack buttons lit in a calm `Static Color`, with a bright pressed color so you can see each press. |
 
-| Name          | LED Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rainbow Chase | Adjust animation speed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Static Theme  | Cycle through themes, see [RGB LED Static Themes](#rgb-led-static-themes) for details.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Static Color  | Cycle through colors: Black<ColorBlock color="black" />, White<ColorBlock color="white" />, Red<ColorBlock color="red" />, Orange<ColorBlock color="orange" />, Yellow<ColorBlock color="yellow" />, Lime Green<ColorBlock color="limegreen" />, Green<ColorBlock color="green" />, Seafoam<ColorBlock color="seafoam" />, Aqua<ColorBlock color="aqua" />, Sky Blue<ColorBlock color="sky blue" />, Blue<ColorBlock color="blue" />, Purple<ColorBlock color="purple" />, Pink<ColorBlock color="pink" />, Magenta<ColorBlock color="magenta" /> |
-| Rainbow Cycle | Adjust animation speed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+:::note LED profiles and input profiles
 
-:::note Custom LED Theme
-
-When using a custom LED theme, these hotkeys will not affect the settings in any other animation mode.
+LED profiles are separate from [input profiles](./hotkeys.mdx#profiles). Changing one does not change the other.
 
 :::
 
-### RGB LED Pressed Parameter
+## Animations
 
-Changes the color the LED changes to when the button is pressed
+<a id="rgb-led-animations"></a>
 
-Cycle through colors: Black<ColorBlock color="black" />, White<ColorBlock color="white" />, Red<ColorBlock color="red" />,
-Orange<ColorBlock color="orange" />, Yellow<ColorBlock color="yellow" />, Lime Green<ColorBlock color="limegreen" />,
-Green<ColorBlock color="green" />, Seafoam<ColorBlock color="seafoam" />, Aqua<ColorBlock color="aqua" />,
-Sky Blue<ColorBlock color="sky blue" />, Blue<ColorBlock color="blue" />, Purple<ColorBlock color="purple" />,
-Pink<ColorBlock color="pink" />, Magenta<ColorBlock color="magenta" />
+Each LED profile can run up to three animations at the same time. The idle animation plays on your buttons, the pressed animation plays over the top whenever you press a button and the case animation plays on your case lights if you have any. By default, most buttons go straight back to the idle animation when you let go.
 
-:::note Custom LED Theme
+Animations that move, such as chases, rainbows and bursts, follow your LED layout. They use where each light sits on your controller, so a chase around the case really goes around the case.
 
-When using a custom LED theme, these hotkeys will not affect the settings in any other animation mode.
+### Idle and case animations
+
+| Animation                                  | What it does                                                                                |
+| :----------------------------------------- | :------------------------------------------------------------------------------------------ |
+| Static Color                               | Each light shows its own color.                                                            |
+| Rainbow Synced                             | All the lights change through the rainbow together.                                         |
+| Rainbow Rotate                             | A rainbow moves across the layout from the top left.                                        |
+| Chase                                      | A light in the special color moves through the lights, in the order they are listed.       |
+| Chase Grid                                 | A light in the special color moves through the layout row by row.                          |
+| Chase Circle Clockwise and Anti Clockwise  | A light moves around the layout in a circle.                                                |
+| Chase Left to Right, Right to Left, Top to Bottom, Bottom to Top | A line of light moves across the layout.                              |
+| Chase Ping Pong, Grid Ping Pong, Circle Ping Pong, Horizontal Ping Pong, Vertical Ping Pong | The same chases, but they bounce back and forth. |
+| Chase Random                               | Picks a different chase each time.                                                          |
+| Jiggle Static                              | Each light shimmers between its color and a dimmer version of it.                          |
+| Jiggle Two Static                          | Each light shimmers between its color and the special color, or the rainbow.              |
+| Rain/Matrix                                | Drops of the special color fall down the layout.                                           |
+
+### Pressed animations
+
+| Animation    | What it does                                                                 |
+| :----------- | :--------------------------------------------------------------------------- |
+| Static Color | The button lights up in its pressed color.                                  |
+| Random       | The button lights up in a random color each time you press it.              |
+| Jiggle Static | The button shimmers in its pressed color.                                  |
+| Jiggle Two Static | The button shimmers between its pressed color and the special color.  |
+| Burst        | A burst of color spreads out from the button across the layout, like a ripple. |
+| Small Burst  | A smaller burst that stays close to the button, like a small ripple. |
+
+You can choose to include the case lights in pressed animations, so a burst also spreads across the case.
+
+## RGB LED hotkeys
+
+<a id="rgb-led-brightness"></a>
+<a id="rgb-led-parameter"></a>
+<a id="rgb-led-pressed-parameter"></a>
+<a id="case-rgb-led-hotkeys"></a>
+
+These hotkeys work whenever RGB LEDs are set up. They cannot be changed.
+
+| Hotkey                                  | What it does                                   |
+| :-------------------------------------- | :--------------------------------------------- |
+| <Hotkey buttons={["S1", "S2", "B3"]} /> | Next LED profile                               |
+| <Hotkey buttons={["S1", "S2", "B1"]} /> | Previous LED profile                           |
+| <Hotkey buttons={["S1", "S2", "B4"]} /> | Brightness up                                  |
+| <Hotkey buttons={["S1", "S2", "B2"]} /> | Brightness down                                |
+| <Hotkey buttons={["S1", "S2", "R1"]} /> | Change the idle animation speed                |
+| <Hotkey buttons={["S1", "S2", "L1"]} /> | Change the pressed animation speed             |
+| <Hotkey buttons={["S1", "S2", "R2"]} /> | Change the case animation speed                |
+
+- **Brightness** has 10 steps, from off to the `Max Brightness` set in LED Configuration. It is shared by all LED profiles.
+- **Speed** goes up one step each press, from 1 to 10, then back to 1. It changes the speed for the current LED profile only.
+- If you have a display, it shows what changed, such as `LED Profile #2` or `LED Idle Rate: 5/10`.
+
+Changes made with these hotkeys are saved on their own about 1 second after each change.
+
+:::note PS4 and PS5 mode
+
+In PS4 or PS5 mode with an authentication device on the USB host port, LED changes are not saved on their own. Use the [Save Config](./hotkeys.mdx#restart-and-save) hotkey to keep them.
+
+You can also switch to XInput mode, make your LED changes there so they save on their own, then switch back to PS4 or PS5 mode.
 
 :::
-
-### RGB LED Fade Duration
-
-Using these hotkeys will affect the duration for the fade animation on the LED after a button press.
-
-:::note
-
-This duration is shared across all themes and buttons and cannot be set individually per theme nor per button.
-
-:::
-
-| Parameter        | Description |
-| ---------------- | ----------- |
-| Default Duration | 500ms       |
-| Duration Range   | 0ms - 500ms |
-| Hotkey Increment | 500ms       |
-
-:::tip
-
-If you want to disable the Fade animation, set the duration to 0ms.
-
-:::
-
-## RGB LED Static Themes
-
-| Name                     | Preview                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------- |
-| **Static Rainbow**       | ![Static Rainbow](./assets/images/led-themes/static-rainbow.png)                |
-| **Xbox**                 | ![Xbox](./assets/images/led-themes/xbox.png)                                    |
-| **Xbox (All)**           | ![Xbox (All)](./assets/images/led-themes/xbox-all.png)                          |
-| **Super Famicom**        | ![Super Famicom](./assets/images/led-themes/super-famicom.png)                  |
-| **Super Famicom (All)**  | ![Super Famicom (All)](./assets/images/led-themes/super-famicom-all.png)        |
-| **PlayStation**          | ![Xbox](./assets/images/led-themes/playstation.png)                             |
-| **PlayStation (All)**    | ![Xbox (All)](./assets/images/led-themes/playstation-all.png)                   |
-| **Neo Geo Straight**     | ![Neo Geo Classic](./assets/images/led-themes/neogeo-straight.png)              |
-| **Neo Geo Curved**       | ![Neo Geo Curved](./assets/images/led-themes/neogeo-curved.png)                 |
-| **Neo Geo Modern**       | ![Neo Geo Modern](./assets/images/led-themes/neogeo-modern.png)                 |
-| **Six Button Fighter**   | ![Six Button Fighter](./assets/images/led-themes/six-button-fighter.png)        |
-| **Six Button Fighter +** | ![Six Button Fighter +](./assets/images/led-themes/six-button-fighter-plus.png) |
-| **Street Fighter 2**     | ![Street Fighter 2](./assets/images/led-themes/street-fighter-2.png)            |
-| **Tekken**               | ![Tekken](./assets/images/led-themes/tekken.png)                                |
-| **Guilty Gear Type-A**   | ![Guilty Gear Type-A](./assets/images/led-themes/guilty-gear-type-a.png)        |
-| **Guilty Gear Type-B**   | ![Guilty Gear Type-B](./assets/images/led-themes/guilty-gear-type-b.png)        |
-| **Guilty Gear Type-C**   | ![Guilty Gear Type-C](./assets/images/led-themes/guilty-gear-type-c.png)        |
-| **Guilty Gear Type-D**   | ![Guilty Gear Type-D](./assets/images/led-themes/guilty-gear-type-d.png)        |
-| **Guilty Gear Type-E**   | ![Guilty Gear Type-E](./assets/images/led-themes/guilty-gear-type-e.png)        |
-| **Fightboard**           | ![Fightboard](./assets/images/led-themes/fightboard.png)                        |
-
-## Case RGB LED Hotkeys
-
-| Hotkey                                 | Description                                        |
-| -------------------------------------- | -------------------------------------------------- |
-| <Hotkey buttons={["S2", "B3", "B1"]}/> | Cycle between `Ambient`, `Linked`, and `Off` mode. |
-| <Hotkey buttons={["S2", "B4"]}/>       | Increase brightness of case LEDs                   |
-| <Hotkey buttons={["S2", "B2"]}/>       | Decrease brightness of case LEDs                   |
-| <Hotkey buttons={["S2", "R1"]}/>       | Next color for static colors in case LEDs          |
-| <Hotkey buttons={["S2", "R2"]}/>       | Previous color for static colors in case LEDs      |
-| <Hotkey buttons={["S2", "L1"]}/>       | Next Effect in Ambient mode                        |
-| <Hotkey buttons={["S2", "L2"]}/>       | Previous Effect in Ambient mode                    |

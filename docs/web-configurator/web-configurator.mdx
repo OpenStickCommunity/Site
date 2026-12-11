@@ -1,89 +1,101 @@
 ---
-title: GP2040-CE Web Configurator
+title: Accessing Web Configuration
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "GP2040-CE's Web-Based Configuration Application: Just hold S2 on boot or hold S2+B3+B4 while already plugged in. Then go to http://192.168.7.1 to access the Web Configurator."
+# pagination_next: null
+# pagination_prev: null
+description: "How to open Web Configuration on your GP2040-CE controller, which devices work and what to try if it will not open."
 ---
 
 import InputLabelSelector, {
   Hotkey,
 } from "@site/src/components/LabelSelector.tsx";
+import OledScreen from "@site/src/components/OledScreen.tsx";
 
-# GP2040-CE Web Configurator
+# Accessing Web Configuration
 
-Select the button labels to be displayed in the usage guide:
+To access Web Configuration, start your controller in Web Config mode and open it in your browser. If you are new to it, see [What is Web Configuration?](./what-is-web-configuration.mdx) first.
+
+Select the button labels to be displayed on this page:
 
 <InputLabelSelector />
-<br />
 
-GP2040-CE contains a built-in web-based configuration application which can be started by holding <Hotkey buttons={["S2"]}/> when plugging your controller into a PC or by holding <Hotkey buttons={["S2", "B3", "B4"]}/> for five seconds while the controller is plugged in. Then access [http://192.168.7.1](http://192.168.7.1) in a web browser to begin configuration.
+## Which devices work
 
-### Supported
+<a id="supported"></a>
+<a id="not-fully-supported"></a>
 
-- Windows
-- Mac
-- Linux
-- SteamOS
-- iPadOS
-
-### Not fully supported
-
-- Android
-- iOS
+| Device                              | Does it work?                        |
+| :---------------------------------- | :----------------------------------- |
+| Windows, macOS, Linux and SteamOS   | Yes                                  |
+| iPad                                | iPads with a USB-C port may work     |
+| iPhone                              | iPhones with a USB-C port may work   |
+| Android phones and tablets          | Some work and some do not            |
 
 :::note
 
-Not all Android and iOS devices are supported for web-config. In our testing some Android devices will work and others will not. Most USB-C based iOS devices will work. We do not keep a list of which devices do and do not work.
+We do not keep a list of which phones and tablets work.
 
 :::
 
-## Trouble accessing web-config on a Windows PC
+## Opening Web Configuration
 
-If your Windows PC cannot access the built-in web-config of your GP2040-CE controller, try the following steps:
+1. Start your controller in Web Config mode in one of these three ways:
+   - Hold <Hotkey buttons={["S2"]} /> while plugging it in.
+   - While it is plugged in and working as a controller, hold <Hotkey buttons={["S2", "B3", "B4"]} /> for 4 seconds.
+   - If you have set up the [Mini Menu](../mini-menu.mdx#reboot), choose `Web Config` under the Reboot menu.
+2. Open a web browser on the same computer, phone or tablet, and go to [http://192.168.7.1](http://192.168.7.1). You can also try [http://gp2040-ce.local](http://gp2040-ce.local).
 
-1 - **Ensure you are in web-config mode**
+In Web Config mode, the controller does not work as a controller. To go back, click `Reboot` then `Controller` in the Web Configurator or unplug the controller and plug it back in. See [Web Config Mode](../usage.mdx#webconfig-mode) for more.
 
-- Ensure your controller is in Web-Config mode.
-- Verify the USB cable is securely connected and supports data transfer (some cables are power-only).
+:::note Advanced: locked out of Web Configuration?
 
-2 - **Try a Different Browser**
-
-- Some browsers may block local device access. Try Chrome, Firefox, or Edge.
-- Disable browser extensions (like ad-blockers) temporarily.
-
-3 - **Check the URL**
-
-- The web-config URL is http://192.168.7.1.
-
-4 - **Disable Firewall/Antivirus Temporarily**
-
-- Security software may block communication. Test with protections temporarily disabled.
-
-5 - **Try Another USB Port/PC**
-
-- Test on a different port or on a different computer.
-
-6 - **Try restarting your computer**
-
-- Try restarting your computer.
-
-:::warning
-
-In addition to the above there may be issues with drivers installed on your PC. Due to the risk of causing system issues the GP2040-CE team will not assist in driver based issues or recommend drivers be installed / uninstalled.
+If none of the ways above work, for example because your buttons do not work, you can still start Web Config mode without any buttons. Put the device into [BOOTSEL mode](../installation.mdx#getting-into-bootsel-mode) (the same way you would install the firmware), then copy the [force Web Config file](/assets/force_webconfig.uf2) onto the drive. **Do not nuke your device first.** Your controller restarts in Web Config mode.
 
 :::
 
-:::note
+## Troubleshooting access to Web Configuration
 
-Linux distributions may need some extra steps to access the web configurator; see [Linux Setup](#linux-setup).
+<a id="trouble-accessing-web-config-on-a-windows-pc"></a>
+
+These steps assume you are opening Web Configuration on a computer. We do not offer troubleshooting steps for phones or tablets.
+
+### Basic troubleshooting: check the screen
+
+If your controller has a display, it shows whether it is in Web Config mode. In Web Config mode, it shows `[Web Config Mode]`, your firmware version and the address to open. If it shows your buttons instead, it is working as a controller, so try to start it in Web Config mode again.
+
+The screen on the left is in Web Config mode, and the screen on the right is not.
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-mode.png").default} alt="Screen reading Web Config Mode and http://192.168.7.1" caption="In Web Config mode" />
+<OledScreen src={require("../assets/images/oled/oled-gamepad-mode.png").default} alt="Button screen with XINPUT in the status bar" caption="Not in Web Config mode" />
+
+<div style={{ height: "1.5rem" }} />
+
+### Full troubleshooting
+
+If you still cannot open Web Configuration, work through these steps in order:
+
+1. **Check the cable.** Some USB cables only carry power, not data. Try a cable you know works for data.
+2. **Check the address.** Go to [http://192.168.7.1](http://192.168.7.1). If you type it, type it in full, with `http://` and not `https://`.
+3. **Check that nothing else on your network uses 192.168.7.1.** If a router or smart home device on your network has the same address, your computer cannot reach the controller. Disconnect your computer from your network, for example by unplugging its network cable or turning off Wi-Fi, then try again.
+4. **Try a different browser.** Chrome, Firefox and Edge all work. You may need to turn off browser extensions, such as ad blockers, while you use Web Configuration. We do not recommend leaving them turned off afterwards.
+5. **Check your firewall or antivirus.** Some security software blocks the connection to your controller. You may need to turn it off while you use Web Configuration. We do not recommend leaving it turned off afterwards.
+6. **Try a different USB port or a different computer.**
+7. **Restart your computer.**
+
+If none of these work, we recommend contacting the vendor you bought the device from for more help. If you built your own controller, see [Getting Help](../getting-help-support.mdx).
+
+:::warning Drivers on Windows
+
+Problems can also come from drivers installed on your PC. Changing drivers can cause other problems on your system, so the GP2040-CE team does not offer help with driver problems and does not recommend installing or removing drivers.
 
 :::
 
-## Linux Setup
+## Linux setup
 
-When you plug in your controller while holding <Hotkey buttons={["S2"]}/>, you should see it connect in the kernel logs if you run `dmesg`:
+Some Linux distributions need an extra step or two before you can open the Web Configurator.
+
+When you plug in your controller in Web Config mode, run `dmesg`. You should see it connect, like this:
 
 ```sh
 [   72.291060] usb 1-3: new full-speed USB device number 12 using xhci_hcd
@@ -96,17 +108,21 @@ When you plug in your controller while holding <Hotkey buttons={["S2"]}/>, you s
 [   72.498630] rndis_host 1-3:1.0 enp6s0f1u3: renamed from usb0
 ```
 
-In the above example, **enp6s0f1u3** is the virtual Ethernet interface for your controller. If you don't see the first `rndis_host` line, make sure `CONFIG_USB_NET_RNDIS_HOST` is compiled in your kernel or as a module.
+In this example, `enp6s0f1u3` is the network connection to your controller. If you do not see a `rndis_host` line, check that `CONFIG_USB_NET_RNDIS_HOST` is built into your kernel or loaded as a module.
 
-The web configurator is automatically running, you just need to be able to reach it. Some configurations automatically set up the route, so try [http://192.168.7.1](http://192.168.7.1) in your browser now. If it doesn't load, try configuring an IP for the interface manually via: `sudo ifconfig enp6s0f1u3 192.168.7.2`.
+Many systems set up the connection on their own, so try [http://192.168.7.1](http://192.168.7.1) first. If it does not load, give the connection an address yourself, using the name from your own `dmesg` output:
 
-Whether or not you had to add an IP manually, you should end up with a route something like this:
+```sh
+sudo ifconfig enp6s0f1u3 192.168.7.2
+```
+
+Either way, `ip route` should then show a line for `192.168.7.0/24` on that connection:
 
 ```sh
 % ip route
 default via 10.0.5.1 dev enp5s0 proto dhcp src 10.0.5.38 metric 2
 10.0.5.0/24 dev enp5s0 proto dhcp scope link src 10.0.5.38 metric 2
-192.168.7.0/24 dev enp6s0f1u3 proto kernel scope link src 192.168.7.2     <---
+192.168.7.0/24 dev enp6s0f1u3 proto kernel scope link src 192.168.7.2
 ```
 
-Then the configurator should be reachable in your browser.
+The Web Configurator should now open in your browser.

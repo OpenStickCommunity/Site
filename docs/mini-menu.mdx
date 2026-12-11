@@ -2,73 +2,209 @@
 title: Mini Menu
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Onboard OLED Mini Menu"
+# pagination_next: null
+# pagination_prev: null
+description: "Change common settings from the controller's OLED display, without opening the Web Configurator."
 ---
 
 import InputLabelSelector, {
   Hotkey,
 } from "@site/src/components/LabelSelector.tsx";
+import OledScreen from "@site/src/components/OledScreen";
 
 # GP2040-CE Mini Menu
 
-Select the button labels to be displayed in the usage guide:
+The Mini Menu is a menu on the controller's OLED display. Use it to change common settings, like the input mode, SOCD mode or profile, without opening the [Web Configurator](./web-configurator/web-configurator.mdx).
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-page-1.png").default} alt="GP2040-CE Mini Menu, page 1 of 3: Input Mode, D-Pad Mode, SOCD Mode, Profile" caption="The Mini Menu" />
+
+Select the button labels to be displayed in this guide:
 
 <InputLabelSelector />
 <br />
 
 :::note
 
-In order to use the Mini Menu you must have a connected OLED display. Most devices will need special configuration in web-config to allow use of the Mini Menu.
+The Mini Menu needs an OLED display. Most controllers also need a button set up to open it. See [Setting up the Mini Menu](#setting-up-the-mini-menu) below.
+
+The Mini Menu does not open in Web Config mode.
 
 :::
 
 ## Setting up the Mini Menu
 
-In order to set up the Mini Menu you will need either spare GPIO pins for dedicated Mini Menu controls or the ability to add controls via hotkeys.
+The Mini Menu has 7 controls:
 
-There are 7 total inputs that you can assign for the Mini Menu:
+| Control       | What it does                                                                                                                   |
+| :------------ | :----------------------------------------------------------------------------------------------------------------------------- |
+| `Menu Toggle` | Opens the Mini Menu, and closes it again.                                                                                      |
+| `Menu Up`     | Moves up. From the top of a list, goes to the bottom.                                                                          |
+| `Menu Down`   | Moves down. From the bottom of a list, goes to the top.                                                                        |
+| `Menu Left`   | Jumps back one page.                                                                                                           |
+| `Menu Right`  | Jumps forward one page.                                                                                                        |
+| `Menu Select` | Opens the highlighted item, or picks it. A `Menu Select` button set in Pin Mapping also opens the Mini Menu when it is closed. |
+| `Menu Back`   | Goes back one level. On the main menu, closes the Mini Menu.                                                                   |
 
-- `Menu Up` - Will navigate `up` in the Mini Menu.
-- `Menu Down` - Will navigate `down` in the Mini Menu.
-- `Menu Left` - Will navigate `left` in the Mini Menu.
-- `Menu Right` - Will navigate `right` in the Mini Menu.
-- `Menu Select` - Will `select` or move forward in the Mini Menu.
-- `Menu Back` - Will move `back` in the Mini Menu.
-- `Menu Toggle` - Will `toggle` the Mini Menu on or off.
+There are three ways to set these up. You can mix them.
 
-On most builds it is recommended to add a `FN` button and have a function layer for navigating the Mini Menu.
+### Option 1: Menu Toggle on one button, gamepad buttons for the rest (easiest)
+
+This needs only one spare button.
+
+1. In the Web Configurator, go to [Pin Mapping](./web-configurator/02-gpio-pin-mapping.mdx) and set a spare button to `Menu Toggle`.
+
+   ![GP2040-CE Mini Menu Pins](./assets/images/gpc-mini-menu-pins.png)
+
+2. Go to [Settings](./web-configurator/01-settings.mdx), and under Gamepad Settings turn on `Use Gamepad Input for Display Mini Menu`.
+
+   ![GP2040-CE Mini Menu Gamepad Setting](./assets/images/gpc-mini-menu-gamepad.png)
+
+The Mini Menu then uses your normal buttons:
+
+| Mini Menu control                     | Button                                                                                                             |
+| :------------------------------------ | :----------------------------------------------------------------------------------------------------------------- |
+| `Menu Up` / `Down` / `Left` / `Right` | <Hotkey buttons={["Up"]}/> <Hotkey buttons={["Down"]}/> <Hotkey buttons={["Left"]}/> <Hotkey buttons={["Right"]}/> |
+| `Menu Select`                         | <Hotkey buttons={["B1"]}/>                                                                                         |
+| `Menu Back`                           | <Hotkey buttons={["B2"]}/>                                                                                         |
+
+:::caution
+
+With `Use Gamepad Input for Display Mini Menu` on, the buttons you press in the Mini Menu are also sent to your PC or console.
+
+:::
+
+### Option 2: Dedicated buttons
+
+If your controller has spare buttons, set any of them to the `Menu` actions in [Pin Mapping](./web-configurator/02-gpio-pin-mapping.mdx). A Mini Menu button only works in the menu and is never sent to your PC or console.
+
+Hall effect inputs can be set to the `Menu` actions too, in the [Hall Effect Trigger](./add-ons/hall-effect-trigger.mdx) add-on.
+
+### Option 3: Hotkeys
+
+Each Mini Menu control is also a hotkey action, from `Menu Up` to `Menu Toggle`. Set them in [Settings > Hotkey Settings](./web-configurator/01-settings.mdx#hotkey-settings). This works well with an `FN` button: hold `FN` and use the buttons you already have to move around the menu.
 
 ![GP2040-CE Mini Menu](./assets/images/gpc-mini-menu.png)
 
-Alternatively, the following configuration requires assigning `Menu Toggle` to a pin and using the Gamepad Settings to enable gamepad input on the Mini Menu.
+## Using the Mini Menu
 
-![GP2040-CE Mini Menu Pins](./assets/images/gpc-mini-menu-pins.png)
+- Press `Menu Toggle` to open the Mini Menu.
+- Move with `Menu Up` and `Menu Down`. `Page: 1/3` at the bottom shows when a list has more pages. `Menu Left` and `Menu Right` jump a page at a time.
+- Press `Menu Select` to open an item. The `*` marks the setting you have now.
+- Pick a new value with `Menu Select`. The Mini Menu goes back to the main menu, with the cursor on the item you just changed. `Status Bar` and `Macros` are different: you stay in the list, so you can change several items.
+- Press `Menu Back` to go back one level without changing anything.
 
-After assigning `Menu Toggle` to a pin, go to the Gamepad Settings, and enable the `Use Gamepad Input for Display Mini Menu`. Please note the inputs for mini menu will also output to your controller when this option is selected.
-
-![GP2040-CE Mini Menu Gamepad Setting](./assets/images/gpc-mini-menu-gamepad.png)
-
-With the `Menu Toggle` and `Use Gamepad Input for Display Mini Menu` options set, the Mini Menu will now only require a single pin assignment to operate. In this mode, you can use <Hotkey buttons={["B1"]}/> for `Menu Select`, <Hotkey buttons={["B2"]}/> for `Menu Back`, and Directional for `Menu Up`, `Menu Down`, `Menu Left`, and `Menu Right`.
+Changes are not saved straight away. They are saved when you leave the Mini Menu and choose to save. See [Saving your changes](#saving-your-changes).
 
 ## Options in the Mini Menu
 
-- `Input Mode` - Allows you to change `input mode` to any of our supported modes.
-- `D-Pad Mode` - Allows you to change the `D-Pad mode` between `D-Pad`, `Left Analog` and `Right Analog`.
-- `SOCD Mode` - Allows you to change the `SOCD mode` between `Up Priority`, `Neutral`, `Last Win`, `First Win` and, where possible, `Off`.
-- `Profile` - Allows you to choose a profile if you have multiple `profiles` set.
-- `Focus Mode` - Allows you to enable or disable `Focus Mode`.
-- `Turbo` - Allows you to enable or disable `Turbo`.
-- `Exit` - Allows you to `Save & Exit` or just `Exit` the Mini Menu. Choosing to `Exit` will not save any changes made.
+The main menu has 3 pages.
 
-:::note
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-page-1.png").default} alt="Mini Menu page 1: Input Mode, D-Pad Mode, SOCD Mode, Profile" caption="Page 1" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-page-2.png").default} alt="Mini Menu page 2: 4-Way Mode, Invert Axis, Turbo, Screensaver" caption="Page 2" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-page-3.png").default} alt="Mini Menu page 3: Status Bar, Reboot, Exit" caption="Page 3" />
 
-Please note that accidentally hitting the assigned `Menu Back` button while still in the Mini Menu and having made unsaved changes will bring up a new screen.
+Some items only show up when you use the feature they control. Your Mini Menu may have more items than the pictures here.
 
-You will be warned that:
-"Config has changed. Would you like to save"
+| Item           | What it changes                                                                                                            |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------- |
+| Input Mode     | The [input mode](./usage.mdx#input-modes), and the Switch Pro Controller type                                              |
+| D-Pad Mode     | D-Pad, Left Analog or Right Analog                                                                                         |
+| SOCD Mode      | The SOCD cleaning mode                                                                                                     |
+| Profile        | Which [profile](./web-configurator/02-gpio-pin-mapping.mdx) is active                                           |
+| 4-Way Mode     | 4-way joystick mode on or off                                                                                              |
+| DDI 4-Way Mode | 4-way mode for the [Dual Directional Input](./add-ons/dual-direction-input.mdx) add-on. Only shown when that add-on is on. |
+| Invert Axis    | Inverts the X axis, the Y axis or both                                                                                    |
+| Focus Mode     | [Focus Mode](./add-ons/focus-mode.mdx) on or off. Only shown when that add-on is on.                                       |
+| Macros         | Turns each [macro](./web-configurator/09-macros.mdx) on or off. Only shown when you have macros.                |
+| Turbo          | Turns the [Turbo](./add-ons/turbo.mdx) add-on on or off, and sets its speed                                                |
+| Screensaver    | How long before the screensaver starts                                                                                     |
+| Status Bar     | What the status bar at the top of the screen shows                                                                         |
+| Reboot         | Restarts the controller as a gamepad, or into Web Config or BOOTSEL mode                                                   |
+| Exit           | Leave the Mini Menu, with or without saving                                                                                |
 
-You can choose `Yes` or `No`.
+### Input Mode
 
-:::
+Input modes are grouped the same way as in the Web Configurator: `Generics`, `Sony`, `Nintendo`, `Microsoft` and `Mini/Classic`. Open a group, then pick a mode.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-input-mode.png").default} alt="Input Mode menu: Generics, Sony, Nintendo, Microsoft" caption="Input Mode groups" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-input-mode-nintendo.png").default} alt="Nintendo group: Nintendo Switch, Nintendo Switch Pro, Nintendo Switch 2 Pro" caption="The Nintendo group" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-switch-pro-types.png").default} alt="Nintendo Switch Pro Controller types: Pro Controller, NSO SNES, NSO Super Famicom, NSO N64" caption="Switch Pro Controller types" />
+
+`Nintendo Switch Pro` and `Nintendo Switch 2 Pro` open one more list, where you pick which controller to show up as:
+
+- **Nintendo Switch Pro:** Pro Controller, NSO SNES, NSO Super Famicom, NSO N64, NSO Genesis, NSO Mega Drive, NSO NES, NSO Famicom I, NSO Famicom II, Joy-Con (L), Joy-Con (R), Joy-Con (L + R)
+- **Nintendo Switch 2 Pro:** Pro Controller, GameCube, Joy-Con 2 (L), Joy-Con 2 (R)
+
+Long names scroll when they are highlighted.
+
+### SOCD Mode
+
+Pick `Up Priority`, `Neutral`, `Last Win`, `First Win` or `Off`. If you have set up custom SOCD modes in the Web Configurator, they are listed here too, by their names.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-socd-mode.png").default} alt="SOCD Mode menu: Up Priority, Neutral (current), Last Win, First Win" caption="SOCD Mode" />
+
+### Profile
+
+Lists your profiles by name. Profiles without a name show as `Profile #1`, `Profile #2` and so on. Profiles that are turned off in the Web Configurator are not listed.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-profile-default.png").default} alt="Profile menu with default names: Profile #1 (current), Profile #2, Profile #3, Profile #4, page 1 of 2" caption="Default profile names" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-profile-custom.png").default} alt="Profile menu with custom names: Fighting (current), SHMUP, Profile #3, Rhythm" caption="Custom profile names" />
+
+### Macros
+
+Turns each of your [macros](./web-configurator/09-macros.mdx) on or off. Macros that are on have a `*`. `Menu Select` turns a macro on or off, and you stay in the list so you can change several. Macros without a name show as `Macro 1`, `Macro 2` and so on.
+
+This item only shows up when you have set up at least one macro.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-macros-default.png").default} alt="Macros menu with default names: Macro 1 (on), Macro 2 (off), Macro 3 (on)" caption="Default macro names" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-macros-custom.png").default} alt="Macros menu with custom names: XP Farm (on), Gold Farm (off), Training Reset (on)" caption="Custom macro names" />
+
+### Turbo
+
+`Enabled` turns the Turbo add-on on or off. This needs a restart, so you will be asked to save and restart when you leave the Mini Menu.
+
+`Speed` sets how many shots per second turbo sends, from 2 to 30. It only shows up while Turbo is on.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-turbo.png").default} alt="Turbo menu: Enabled, Speed" caption="Turbo" />
+
+### Screensaver
+
+Pick how long the display waits before the screensaver starts: `Off`, 1, 2, 5, 10, 15, 30 or 60 minutes. The new time is used as soon as you save and leave the Mini Menu.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-screensaver.png").default} alt="Screensaver menu: Off (current), 1 min, 2 min, 5 min" caption="Screensaver" />
+
+### Status Bar
+
+Pick what the status bar at the top of the button screen shows: `Input Mode`, `D-Pad Mode`, `SOCD Mode`, `Profile`, `Turbo` and `Macros`. Each item shown has a `*`. `Menu Select` turns an item on or off, and you stay in the list so you can change several.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-status-bar.png").default} alt="Status Bar menu: Input Mode, D-Pad Mode and SOCD Mode marked as shown, Profile not shown" caption="Status Bar" />
+
+### Reboot
+
+Restarts the controller. Pick where it restarts to:
+
+- `Gamepad` restarts it as a normal controller.
+- `Web Config` restarts it into [Web Config mode](./usage.mdx#webconfig-mode).
+- `BOOTSEL` restarts it into [BOOTSEL mode](./usage.mdx#bootsel-mode), ready for a firmware update.
+
+The controller restarts as soon as you pick one. Changes you have not saved are lost.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-reboot.png").default} alt="Reboot menu: Web Config, BOOTSEL" caption="Reboot" />
+
+## Saving your changes
+
+Changes you make in the Mini Menu are not saved until you leave it. There are two ways to leave:
+
+- **Exit:** open `Exit` from the main menu. `Save & Exit` saves your changes. `Exit` throws them away.
+- **Menu Back or Menu Toggle:** if you have changed anything, the Mini Menu asks if you want to save.
+
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-exit.png").default} alt="Exit menu: Save & Exit, Exit" caption="Exit" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-save-prompt.png").default} alt="Config has changed. Would you like to save? Yes, No" caption="Asks to save" />
+<OledScreen src={require("./assets/images/oled/oled-mini-menu-save-restart-prompt.png").default} alt="Config has changed. Would you like to save & restart? Yes, No" caption="Asks to save and restart" />
+
+When it asks:
+
+- Move between `Yes` and `No` with any direction.
+- `Yes` saves. If a change needs a restart, such as a new input mode, the controller restarts.
+- `No` throws away your changes and closes the Mini Menu.
+- `Menu Back` takes you back into the Mini Menu.

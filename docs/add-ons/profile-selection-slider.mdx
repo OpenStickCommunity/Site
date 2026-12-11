@@ -1,0 +1,61 @@
+---
+sidebar_position: 12
+title: Profile Selection Slider
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Change profile on your GP2040-CE controller with a slider or rotary switch."
+---
+
+import OledScreen from "@site/src/components/OledScreen";
+
+# Profile Selection Slider
+
+![Profile Selection Slider add-on set to 3 positions](../assets/images/gpc-add-ons-profile-slider.png)
+
+The Profile Selection Slider add-on lets you change [profile](../web-configurator/02-gpio-pin-mapping.mdx#profiles) with a slider or rotary switch. Each position of the switch is wired to its own pin and picks its own profile. Moving the switch changes profile straight away, with no hotkey needed.
+
+To turn it on:
+
+1. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Profile Selection Slider` and turn on `Enabled`.
+2. Set `Number of Slider Positions` and pick a profile for each position. Click `Save` at the bottom of the page.
+3. In [GPIO Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx#profile-selection-slider), set each position's pin to `Profile Slider Position 1`, `Profile Slider Position 2` and so on.
+
+## Settings {#web-configurator-options}
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Number of Slider Positions` | How many positions your switch has, from 2 to 8. |
+| `Default Profile` | The profile used when no position pin is connected, such as while the switch is between positions. |
+| `Profile for Position 1` and so on | The profile each position picks. There is one box for each position. |
+
+Two positions can pick the same profile.
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+A slider or rotary switch with one leg for each position and a common leg. Wire each position leg to its own free GPIO pin and the common leg to ground, the same as a button.
+
+| Example: 3-position slider | Pin action |
+| :------------------------- | :--------- |
+| Left | `Profile Slider Position 1` |
+| Middle | `Profile Slider Position 2` |
+| Right | `Profile Slider Position 3` |
+
+Many 3-position switches have no leg for the middle. Wire the two ends only and set `Default Profile` to the profile you want in the middle.
+
+## Notes {#miscellaneous-notes}
+
+:::caution Map the slider pins in every profile
+
+The slider reads its pins from the profile that is active. Set the slider pins to the same positions in every profile, or the slider stops working once you move to a profile without them. `Copy base profile` in GPIO Pin Mapping is an easy way to do this.
+
+:::
+
+- While the slider is on, it picks the profile. Changing profile with a hotkey or the [Mini Menu](../mini-menu.mdx) does not stick, because the slider puts back the profile for its position straight away.
+- If you have a [display](../web-configurator/07-display-configuration.mdx), it shows the new profile's name for a moment each time you move the slider.
+
+<OledScreen src={require("../assets/images/oled/oled-profile-banner-default.png").default} alt="Display showing Profile #2 across the top of the screen" caption="Moved to a profile with no name" />

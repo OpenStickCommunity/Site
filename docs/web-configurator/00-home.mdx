@@ -1,0 +1,164 @@
+---
+title: Web Configurator Home
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "The GP2040-CE Web Configurator home page: the menu bar, your firmware version and build, your memory stats and the controller's display in Web Config mode."
+---
+
+import InputLabelSelector, {
+  Hotkey,
+} from "@site/src/components/LabelSelector.tsx";
+import OledScreen from "@site/src/components/OledScreen.tsx";
+
+# Web Configurator Home
+
+![GP2040-CE Web Configurator Home page](../assets/images/gpc-home.png)
+
+This is the first page you see when you open Web Configuration. It shows the menu bar, which is on every page, and the system stats for your device.
+
+If your controller has a display, it shows that it is in Web Config mode, with your firmware version and the address to open. You can also use it to preview screens. See [The display in Web Config mode](#the-display-in-web-config-mode).
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-mode.png").default} alt="Screen reading Web Config Mode, the firmware version and http://192.168.7.1" caption="The display in Web Config mode" />
+
+<div style={{ height: "1.5rem" }} />
+
+## Menu bar
+
+![Menu bar of the Web Configurator](../assets/images/gpc-home-menu-bar.png)
+
+| Item | What it does |
+| :--- | :----------- |
+| GP2040-CE&nbsp;logo | Will always take you back to this Home page. |
+| Settings | Opens the [Settings](./01-settings.mdx) page for input modes, D-pad and SOCD modes, hotkeys and other general settings. |
+| Configuration | Opens a menu of the other settings pages: [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx), [Boot Mode Configuration](./boot-mode-configuration.mdx), [Peripheral Mapping](./03-peripheral-mapping.mdx), [LED Configuration](./05-led-configuration.mdx), [Display Configuration](./07-display-configuration.mdx), [Add-Ons Configuration](./08-add-ons-configuration.mdx), [Macros Configuration](./09-macros.mdx), [Data Backup and Restoration](./10-data-backup-restoration.mdx) and [Reset Settings](./11-reset-settings.mdx). |
+| Links | Links to this documentation site and to the GP2040-CE GitHub page. Both open in a new tab and need an internet connection. |
+| Button&nbsp;label&nbsp;menu | Changes the button names shown in Web Configuration, for example `GP2040`, `Arcade`, `XInput` or `PS4`. This only changes the labels you see on the pages. It does not change anything on your controller. |
+| Globe&nbsp;button | Changes the language of Web Configuration. Translations are submitted by the community, so they may contain errors or not be complete. If you choose another language, anything that has not been translated is shown in English. |
+| Moon&nbsp;button | Changes the color theme: `Light`, `Dark` or `Auto` (which follows your computer's setting). The icon changes to match the theme you pick. |
+| Reboot | Restarts your controller. Choose `USB (BOOTSEL)` to install firmware, `Web-config` to restart into Web Configuration, or `Controller` to use it as a controller again. |
+
+:::note
+
+The button labels, language and color theme are saved in your browser, not on the controller.
+
+:::
+
+## Version
+
+![Version section of the Web Configurator Home page](../assets/images/gpc-home-version.png)
+
+| Item | What it shows |
+| :--- | :------------ |
+| Device&nbsp;name | The name of your board configuration, with the name of the firmware file (`.uf2`) that is installed. |
+| Current | The version of GP2040-CE on your controller. |
+| Latest | The newest release on GitHub. This needs an internet connection. If a newer release than yours is available, a `Get Latest Version` button appears. |
+| Architecture | The chip the firmware was built for: `rp2040` for RP2040 boards, or `rp2350` (sometimes shown as `rp2350-arm-s`) for RP2350 boards. |
+| Build&nbsp;Type | How the firmware was built. Releases show `Release`. |
+| Build | The code commit the firmware was built from. |
+
+## Memory
+
+![Memory section of the Web Configurator Home page](../assets/images/gpc-home-memory.png)
+
+All memory figures are in KB.
+
+| Item | What it shows |
+| :--- | :------------ |
+| Flash | How much of the firmware's flash space the firmware itself uses out of the total it is built for. |
+| Heap | How much of the working memory (RAM) set aside for things created while the controller runs is in use out of the total available. |
+| Static&nbsp;Allocations | Working memory (RAM) that is reserved as soon as the controller starts for the firmware's fixed data and its stack. |
+| Board&nbsp;Flash | The size of the flash memory chip on your board. |
+
+The two bars under the figures show the same `Flash` and `Heap` numbers as a bar, so you can see at a glance how full each one is.
+
+:::info
+
+The `Flash` and `Heap` bars are not loading bars. They do not fill up or move while you wait. They only show how much of each is used.
+
+:::
+
+:::note
+
+GP2040-CE needs a device with at least 2 MB of flash, which is standard on the Raspberry Pi Pico.
+
+There have been a small number of reports of very low cost clone devices, from places like AliExpress, that only have 1 MB of flash. Avoid devices with only 1 MB of flash as they will not work with GP2040-CE.
+
+There is no advantage to a flash chip larger than 2 MB. GP2040-CE does not use the extra space.
+
+If you are making your own device, use a flash chip of at least 2 MB.
+
+:::
+
+## The display in Web Config mode
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-mode.png").default} alt="Screen reading Web Config Mode, the firmware version and http://192.168.7.1" caption="The display in Web Config mode" />
+
+<div style={{ height: "1.5rem" }} />
+
+If your controller has a display, you can use your controller's buttons to preview screens on it while Web Configuration is open. Press a button on the Web Config mode screen to open a preview, then press the button shown to go back.
+
+Select the button labels to be displayed in this section:
+
+<InputLabelSelector />
+
+<div style={{ height: "1rem" }} />
+
+| Press | Preview | Go back with |
+| :---- | :------ | :----------- |
+| <Hotkey buttons={["B1"]} /> | [Button layout](#button-layout) | <Hotkey buttons={["B1"]} /> |
+| <Hotkey buttons={["B2"]} /> | [Splash](#splash) | <Hotkey buttons={["B2"]} /> |
+| <Hotkey buttons={["R2"]} /> | [GPIO Pin Viewer](#gpio-pin-viewer) | <Hotkey buttons={["A2"]} /> |
+| <Hotkey buttons={["L2"]} /> | [Stats](#stats) | <Hotkey buttons={["B2"]} /> |
+
+### Button layout
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-buttons.png").default} alt="Button layout preview with CONFIG in the status bar" caption="Button layout" />
+
+<div style={{ height: "1rem" }} />
+
+Shows the button layout set in [Display Configuration](./07-display-configuration.mdx). The status bar shows `CONFIG`. Press your buttons to see them light up. If you save a new layout, the preview changes to match, which is useful for checking your changes on the real display while you edit the layout in Web Configuration.
+
+### Splash
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-splash.png").default} alt="The default GP2040-CE splash image" caption="Splash image" />
+<OledScreen src={require("../assets/images/oled/oled-webconfig-splash-text.png").default} alt="Splash text reading GP2040-CE and Arcade Stick" caption="Splash text" />
+
+<div style={{ height: "1rem" }} />
+
+Shows your splash screen. What you see depends on your [Splash Mode](./07-display-configuration.mdx#splash-mode):
+
+| Splash Mode | What you see |
+| :---------- | :----------- |
+| `Enabled (Splash Image Only)` | The [splash image](./07-display-configuration.mdx#custom-splash-screen). Press <Hotkey buttons={["B2"]} /> to go back. |
+| `Enabled (Splash Text Only)` | The [splash text](./07-display-configuration.mdx#splash-text). Press <Hotkey buttons={["B2"]} /> to go back. |
+| `Enabled (Splash Image -> Text)` | The splash image. Press <Hotkey buttons={["B2"]} /> to see the splash text, then press it again to go back. |
+| `Enabled (Splash Text -> Image)` | The splash text. Press <Hotkey buttons={["B2"]} /> to see the splash image, then press it again to go back. |
+| `Disabled` | `Splash NOT enabled.` Press <Hotkey buttons={["B2"]} /> to go back. |
+
+### GPIO Pin Viewer
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-pin-viewer.png").default} alt="GPIO Pin Viewer with no button pressed" caption="No button pressed" />
+<OledScreen src={require("../assets/images/oled/oled-webconfig-pin-viewer-pressed.png").default} alt="GPIO Pin Viewer showing GPIO pin 6 and button B1" caption="B1 held down" />
+
+<div style={{ height: "1rem" }} />
+
+Shows which pins are used and which pin each button is wired to.
+
+| Line | What it shows |
+| :--- | :------------ |
+| Undefined | Pins set to `None` in [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx). |
+| In&nbsp;Use | Pins used by something other than a button, such as an add-on, the display or a custom button combo. |
+| GPIO&nbsp;Pin | The pins of the buttons you are holding down. |
+| Button | The buttons on those pins. |
+
+Pins set to a button are only listed while you hold that button down. Long lists run off the edge of the screen. To find a pin in Web Configuration instead, see [GPIO Pin viewer](./02-gpio-pin-mapping.mdx#gpio-pin-viewer).
+
+### Stats
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-stats.png").default} alt="Stats screen with version, build, board, type and architecture" caption="Stats" />
+
+<div style={{ height: "1rem" }} />
+
+Shows the same details as the [Version](#version) section of this page: the firmware version, the build, the board configuration, the build type and the chip architecture.

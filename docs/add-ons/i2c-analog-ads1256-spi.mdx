@@ -1,33 +1,64 @@
 ---
-title: Analog ADS1256-SPI
+sidebar_position: 8
+title: Analog ADS1256 (SPI)
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to use ADS1256 SPI for compatible accessories (currently in early beta)"
+# pagination_next: null
+# pagination_prev: null
+description: "Add analog sticks and triggers to your GP2040-CE controller with an ADS1256 SPI analog converter."
 ---
 
 # Analog ADS1256 (SPI)
 
-Purpose: This add-on is intended to allow you to use ADS1256 SPI compatible accessories (currently in early beta).
+![Analog ADS1256 (SPI) add-on](../assets/images/gpc-add-ons-ads1256-spi.png)
 
-![GP2040-CE Configurator - Add-Ons ADS1219](../assets/images/gpc-add-ons-ads1256-spi.png)
+The Analog ADS1256 (SPI) add-on reads analog sticks, and if you want analog triggers, through an ADS1256. This is a 24-bit analog-to-digital converter on the SPI connection, mostly used in custom builds.
 
-## Web Configurator Options
+To turn it on:
 
-:::info GPIO Pin Assignment
+1. Turn on SPI and set its pins in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#spi).
+2. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Analog ADS1256 (SPI)` and turn on `Enabled`.
+3. Set the settings below and click `Save` at the bottom of the page.
 
-The `SPI Block`, `Chip Select Pin` and `Data Ready Pin` are now configured in [`Configuration > Peripheral Mapping - SPI`](../web-configurator/menu-pages/03-peripheral-mapping.mdx#spi).
+![SPI0 turned on in Peripheral Mapping with RX on GP16, CS on GP17, SCK on GP18 and TX on GP19](../assets/images/gpc-add-ons-ads1256-spi-peripheral.png)
+
+## Settings {#web-configurator-options}
+
+![ADS1256 on spi0 with CS on GP17, DRDY on GP21, 3.3v and triggers on](../assets/images/gpc-add-ons-ads1256-spi-settings.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `SPI Block` | The SPI block the ADS1256 is on, `spi0` or `spi1`. Use the one you set up in Peripheral Mapping. |
+| `Chip Select (CS) GPIO Pin` | The pin wired to the ADS1256's `CS` pin. |
+| `Data Ready (DRDY) GPIO Pin` | The pin wired to the ADS1256's `DRDY` pin. |
+| `Analog Max` | The voltage the ADS1256 runs its analog side on, `3.3v` or `5.0v`. A reading at this voltage counts as fully pushed. The default is `3.3v`. |
+| `Enable Triggers` | Also reads two analog triggers from `AIN4` and `AIN5`. |
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+An ADS1256 board and the sticks and triggers you want to use.
+
+| ADS1256 pin | Connect to |
+| :---------- | :--------- |
+| `SCLK`, `DIN`, `DOUT` | The SPI pins from Peripheral Mapping |
+| `CS` | `Chip Select (CS) GPIO Pin` |
+| `DRDY` | `Data Ready (DRDY) GPIO Pin` |
+| `AIN0` | Left stick X axis |
+| `AIN1` | Left stick Y axis |
+| `AIN2` | Right stick X axis |
+| `AIN3` | Right stick Y axis |
+| `AIN4` | Left trigger, with `Enable Triggers` on |
+| `AIN5` | Right trigger, with `Enable Triggers` on |
+
+:::caution
+
+The ADS1256 is often powered from 5V, but the pins on your board are not made for 5V. Check that your ADS1256 board talks to your controller at 3.3V.
 
 :::
 
-- `SPI Block` - The block of SPI to use (spi0 or spi1).
-- `Chip Select (CS) Pin` - The GPIO pin to use for Chip Select.
-- `Data Ready (DRDY) Pin` - The GPIO pin to use for Data Ready.
-- `Analog Max` - The maximum voltage that will be used, `3.3V` and `5V` are selectable here.
+## Notes {#miscellaneous-notes}
 
-## Hardware
-
-### Requirements
-
-Please note that this add-on is currently in early beta and no examples of use are offered.
+- While this add-on is on, it sets both analog sticks all the time. Do not use the [Analog](./analog.mdx) add-on or another analog add-on for the same sticks at the same time.

@@ -1,0 +1,292 @@
+---
+title: LED Layouts in Board Configs
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "For controller makers: how to write an RGB LED layout and LED profiles into a GP2040-CE board config."
+---
+
+# LED Layouts in Board Configs
+
+This page is for controller makers and builders who compile their own firmware. It shows how to write an LED layout and LED profiles into a board's `BoardConfig.h` so they are there from the first boot and show up in `Choose from predefined installed layouts` in [LED Configuration](./05-led-configuration.mdx#layouts).
+
+If you only want to set up your own controller, you don't need any of this. Use the [layout editor](./led-setup-from-scratch.mdx) instead.
+
+The examples come from these configs in the GP2040-CE repository:
+
+- `configs/Haute42COSMOXCAT`
+- `configs/OpenCore0`
+- `configs/FlatboxRev5RGB`
+
+## Basic LED settings
+
+```cpp
+#define BOARD_LEDS_PIN 28
+#define LED_FORMAT LED_FORMAT_GRB
+#define LED_BRIGHTNESS_MAXIMUM 200
+#define LEDS_BRIGHTNESS 5
+```
+
+| Define | What it does | Default |
+| :----- | :----------- | :------ |
+| `BOARD_LEDS_PIN` | The data pin for the RGB LED chain. `-1` turns RGB LEDs off. | `-1` |
+| `LED_FORMAT` | `LED_FORMAT_GRB`, `LED_FORMAT_RGB`, `LED_FORMAT_GRBW` or `LED_FORMAT_RGBW`. | `LED_FORMAT_GRB` |
+| `LED_BRIGHTNESS_MAXIMUM` | `Max Brightness`, from 0 to 255. Web Configuration shows it as a percentage. | `128` |
+| `LEDS_BRIGHTNESS` | The starting brightness step, from 0 to 10. `-1` keeps the firmware default. | `-1` |
+| `LEDS_AUTO_DISABLE_TIME` | `Disable Lights Timeout` in **milliseconds**. Web Configuration shows it in seconds. `0` leaves the LEDs on. | `0` |
+| `LEDS_TURN_OFF_WHEN_SUSPENDED` | `1` turns the LEDs off when the host sleeps. | `0` |
+| `PLED_TYPE` | `PLED_TYPE_NONE`, `PLED_TYPE_PWM` or `PLED_TYPE_RGB`. Use `PLED_TYPE_RGB` for player lights in the layout. | `PLED_TYPE_NONE` |
+| `TURBO_LED_TYPE` | Set to `PLED_TYPE_RGB` for a turbo light in the layout. | `PLED_TYPE_NONE` |
+
+## The layout
+
+A layout has a name, a size and a list of lights:
+
+```cpp
+#define LIGHT_DATA_NAME_DEFAULT "Haute42|COSMOX C-AT"
+#define LIGHT_DATA_SIZE_DEFAULT 50
+#define LIGHT_DATA_DEFAULT \
+/*  LED  Num    X    Y  GPIO  */ \
+      0,   1,   5,   4,    5, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Left  */ \
+      1,   1,   7,   4,    3, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Down  */ \
+      2,   1,   9,   5,    4, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Right */ \
+      ...
+     18,   1,  10,   0,    0, LightType::LightType_Case,         LightInputSource::LightInputSource_GPIO, /* Case  */ \
+     19,   1,   8,   0,    1, LightType::LightType_Case,         LightInputSource::LightInputSource_GPIO, /* Case  */ \
+      ...
+     49,   1,  12,   0,   31, LightType::LightType_Case,         LightInputSource::LightInputSource_GPIO  /* Case  */
+```
+
+| Define | What it is |
+| :----- | :--------- |
+| `LIGHT_DATA_NAME_DEFAULT` | The layout's name, shown in `Choose from predefined installed layouts`. The layout is only used if this is not empty. |
+| `LIGHT_DATA_SIZE_DEFAULT` | The number of lights, which is the number of rows. |
+| `LIGHT_DATA_DEFAULT` | One row of 7 values per light. |
+
+Each row is one light:
+
+| Column | Name | What it is |
+| :----- | :--- | :--------- |
+| 1 | `LED` | The index of the light's first LED in the chain, starting from 0. |
+| 2 | `Num` | How many LEDs the light has. They are the LEDs from `LED` onwards. |
+| 3 | `X` | The column on the layout grid. |
+| 4 | `Y` | The row on the layout grid. |
+| 5 | `GPIO` | For button and turbo lights, the GPIO pin. For case and player lights, the case color slot from 0 to 35. For Hall Effect buttons, the sensor from 0 to 31. |
+| 6 | Type | The [light type](#light-types). |
+| 7 | Input source | `LightInputSource::LightInputSource_GPIO` or `LightInputSource::LightInputSource_HallEffect`. Only used by button lights. Use `GPIO` for every other type. |
+
+### Light types {#light-types}
+
+| Type | What it is |
+| :--- | :--------- |
+| `LightType::LightType_ActionButton` | A button light. Lights up when its GPIO pin or Hall Effect sensor is pressed. |
+| `LightType::LightType_Case` | A case light. Its color comes from the case color slot in column 5. |
+| `LightType::LightType_Turbo` | A turbo light. Uses the idle color of the GPIO pin in column 5 and lights up while turbo is on. Needs `TURBO_LED_TYPE PLED_TYPE_RGB`. |
+| `LightType::LightType_Player1Light` to `LightType::LightType_Player4Light` | Player lights 1 to 4. Their color comes from the case color slot in column 5 and their brightness follows the player LED state. Needs `PLED_TYPE PLED_TYPE_RGB`. |
+
+:::note
+
+Web Configuration can only add `Player1Light`. Player lights 2 to 4 can only be set up in a board config.
+
+:::
+
+### Rules
+
+- **Every row needs all 7 values.** A `static_assert` checks that the number of values matches `LIGHT_DATA_SIZE_DEFAULT` × 7. If you add or remove a row, change the size too.
+- **No comma after the last row.** Every other row ends with a comma.
+- **Every value is 0 to 255.**
+- **Up to 100 LEDs.** LEDs are counted from 0, so they run from LED 0 to LED 99. A light that starts past LED 99 is dropped and one that runs past it is cut short.
+- **Only the positions between lights matter.** Empty rows and columns on the top and left are removed, so a layout that starts at `X` 3 is the same as one that starts at `X` 0.
+- **Keep lights 2 squares apart.** Lights 1 square apart are drawn smaller in the preview.
+- **LED indexes can be in any order**, but each LED should only be used by one light.
+
+### Formatting
+
+Line the columns up and put a header comment above the rows and a label after each row. It makes configs much easier to read and review:
+
+```cpp
+#define LIGHT_DATA_DEFAULT \
+/*  LED  Num    X    Y  GPIO  */ \
+      0,   1,   5,   4,    5, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Left  */ \
+```
+
+## Example: buttons with 2 LEDs, player, turbo and case lights
+
+Open_Core0 has 2 LEDs under each button, so each button row has `Num` 2 and the LED index goes up by 2 each row. After the buttons come 4 player lights, a turbo light tied to GPIO 27 and 20 case lights.
+
+```cpp
+#define PLED_TYPE PLED_TYPE_RGB
+#define TURBO_LED_TYPE PLED_TYPE_RGB
+
+#define LIGHT_DATA_NAME_DEFAULT "Open_Core0"
+#define LIGHT_DATA_SIZE_DEFAULT 37
+#define LIGHT_DATA_DEFAULT \
+ /*  LED  Num    X    Y  GPIO  */ \
+       0,   2,   2,   3,    9, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Left  */ \
+       2,   2,   4,   3,   10, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Down  */ \
+       4,   2,   6,   4,   11, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Right */ \
+       ...
+      22,   2,   7,   7,   12, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Up    */ \
+      24,   1,  10,   0,   31, LightType::LightType_Player1Light, LightInputSource::LightInputSource_GPIO, /* PLED1 */ \
+      25,   1,  11,   0,   31, LightType::LightType_Player2Light, LightInputSource::LightInputSource_GPIO, /* PLED2 */ \
+      26,   1,  12,   0,   31, LightType::LightType_Player3Light, LightInputSource::LightInputSource_GPIO, /* PLED3 */ \
+      27,   1,  13,   0,   31, LightType::LightType_Player4Light, LightInputSource::LightInputSource_GPIO, /* PLED4 */ \
+      28,   1,  14,   0,   27, LightType::LightType_Turbo,        LightInputSource::LightInputSource_GPIO, /* Turbo */ \
+      29,   1,  16,   0,    0, LightType::LightType_Case,         LightInputSource::LightInputSource_GPIO, /* Case  */ \
+       ...
+      48,   1,   0,   0,   19, LightType::LightType_Case,         LightInputSource::LightInputSource_GPIO  /* Case  */
+```
+
+![The Open_Core0 layout in the preview](../assets/images/gpc-led-opencore-preview.png)
+
+The player lights all use case color slot 31, so they share one color. The case lights use slots 0 to 19, so each can have its own color.
+
+## Example: Hall Effect buttons
+
+A button light on a Hall Effect sensor uses the sensor number in column 5 and `LightInputSource_HallEffect` in column 7:
+
+```cpp
+/*  LED  Num    X    Y  HE    */ \
+      0,   1,   0,   0,    0, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, /* Left  */ \
+      1,   1,   2,   0,    1, LightType::LightType_ActionButton, LightInputSource::LightInputSource_HallEffect, /* Down  */ \
+```
+
+## Extra layouts
+
+You can add up to 7 more layouts with `LIGHT_DATA_1` to `LIGHT_DATA_7`. They show up in `Choose from predefined installed layouts` so users can switch between them, for example with and without a case strip:
+
+```cpp
+#define LIGHT_DATA_NAME_1 "Buttons only"
+#define LIGHT_DATA_SIZE_1 2
+#define LIGHT_DATA_1 \
+/*  LED  Num    X    Y  GPIO  */ \
+      0,   1,   0,   0,    5, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO, /* Left  */ \
+      1,   1,   2,   0,    3, LightType::LightType_ActionButton, LightInputSource::LightInputSource_GPIO  /* Down  */
+```
+
+Each one needs its own `NAME`, `SIZE` and data. A layout with an empty name is not listed.
+
+## When the layout is used
+
+`LIGHT_DATA_DEFAULT` is only loaded the first time the firmware starts with no LED layout saved, such as on a new controller or after [Reset Settings](./11-reset-settings.mdx). After that, the saved layout is used, even if you change the board config. To test a new board config layout, reset the settings or pick it from `Choose from predefined installed layouts`.
+
+If `LIGHT_DATA_NAME_DEFAULT` is empty, the firmware falls back to the older setup using `LEDS_DPAD_*`, `LEDS_BUTTON_*`, `LEDS_PER_PIXEL` and `BUTTON_LAYOUT`, and builds an approximate grid from them. New configs should use `LIGHT_DATA_DEFAULT`.
+
+:::tip Build it in Web Configuration first
+
+The easiest way to write a layout is to build it in the [layout editor](./led-setup-from-scratch.mdx), check every light on real hardware, then copy each light's `Index of the first LED`, `Number of LEDs on Light`, `X Coord`, `Y Coord` and pin into a row. Remember that the editor shows case IDs from 1, but column 5 counts them from 0.
+
+:::
+
+## LED profiles
+
+There are 4 LED profiles, `LEDS_PROFILE0` to `LEDS_PROFILE3`. Every define has a default, so you only need the ones you want to change. Open_Core0 changes the first profile like this:
+
+```cpp
+// LED Profile 0
+#define LEDS_PROFILE0_ENABLED 1
+#define LEDS_PROFILE0_BASE_ANIMATION_INDEX AnimationNonPressedEffects::AnimationNonPressedEffects_EFFECT_RAINBOW_SYNCED
+#define LEDS_PROFILE0_PRESSED_ANIMATION_INDEX AnimationPressedEffects::AnimationPressedEffects_PRESSEDEFFECT_STATIC_COLOR
+#define LEDS_PROFILE0_CASE_ANIMATION_INDEX AnimationNonPressedEffects::AnimationNonPressedEffects_EFFECT_RAINBOW_SYNCED
+#define LEDS_PROFILE0_STATIC_COLOR_UNPRESSED ColorIndexRed
+#define LEDS_PROFILE0_STATIC_COLOR_PRESSED ColorIndexWhite
+#define LEDS_PROFILE0_USE_CASE_IN_PRESSED true
+```
+
+Replace `0` with `1`, `2` or `3` for the other profiles.
+
+| Define | Web Configuration setting | Profile 0 default |
+| :----- | :------------------------ | :---------------- |
+| `LEDS_PROFILE0_ENABLED` | `Enabled` | `1` |
+| `LEDS_PROFILE0_BASE_ANIMATION_INDEX` | `Idle animation` | Rainbow Synced |
+| `LEDS_PROFILE0_PRESSED_ANIMATION_INDEX` | `Pressed animation` | Static Color |
+| `LEDS_PROFILE0_CASE_ANIMATION_INDEX` | `Case animation` | Rainbow Synced |
+| `LEDS_PROFILE0_NONPRESSED_CYCLE_TIME` | `Idle Effect Speed` | `4` |
+| `LEDS_PROFILE0_PRESSED_CYCLE_TIME` | `Pressed Effect Speed` | `4` |
+| `LEDS_PROFILE0_CASE_CYCLE_TIME` | `Case Effect Speed` | `4` |
+| `LEDS_PROFILE0_STATIC_COLOR_UNPRESSED` | Idle color of every button | `ColorIndexBlack` |
+| `LEDS_PROFILE0_STATIC_COLOR_PRESSED` | Pressed color of every button | `ColorIndexWhite` |
+| `LEDS_PROFILE0_STATIC_COLOR_CASE` | Color of every case light | `ColorIndexBlack` |
+| `LEDS_PROFILE0_SPECIAL_COLOR_NONPRESSED` | `Idle special color` | `ColorWhite` |
+| `LEDS_PROFILE0_SPECIAL_COLOR_PRESSED` | `Pressed special color` | `ColorWhite` |
+| `LEDS_PROFILE0_SPECIAL_COLOR_CASE` | `Case special color` | `ColorWhite` |
+| `LEDS_PROFILE0_SPECIAL_COLOR_IS_RAINBOW_NONPRESSED` | `Idle special color is rainbow` | `false` |
+| `LEDS_PROFILE0_SPECIAL_COLOR_IS_RAINBOW_PRESSED` | `Pressed special color is rainbow` | `false` |
+| `LEDS_PROFILE0_SPECIAL_COLOR_IS_RAINBOW_CASE` | `Case special color is rainbow` | `false` |
+| `LEDS_PROFILE0_CONTEXT_PARAM_NONPRESSED` | Idle `Tail length` or `Intensity` | `4` |
+| `LEDS_PROFILE0_CONTEXT_PARAM_PRESSED` | Pressed `Tail length` | `4` |
+| `LEDS_PROFILE0_CONTEXT_PARAM_CASE` | Case `Tail length` or `Intensity` | `4` |
+| `LEDS_PROFILE0_USE_CASE_IN_PRESSED` | `Include case lights in pressed animations` | `true` |
+
+The other profiles have different defaults: profile 1 is static pink with magenta case lights, profile 2 is Rainbow Rotate and profile 3 is a ping pong chase with a burst.
+
+`STATIC_COLOR_*` sets one color for every button or case light. To give each button its own color, set them in Web Configuration and share a [backup](./10-data-backup-restoration.mdx).
+
+### Colors
+
+`STATIC_COLOR_*` defines take a palette index and `SPECIAL_COLOR_*` defines take a color. Use the column that matches the define:
+
+| Web Configuration color | `STATIC_COLOR_*` | `SPECIAL_COLOR_*` | Red, Green, Blue |
+| :---------------------- | :--------------- | :---------------- | :--------------- |
+| Black | `ColorIndexBlack` | `ColorBlack` | 0, 0, 0 |
+| White | `ColorIndexWhite` | `ColorWhite` | 255, 255, 255 |
+| Red | `ColorIndexRed` | `ColorRed` | 255, 0, 0 |
+| Orange | `ColorIndexOrange` | `ColorOrange` | 255, 128, 0 |
+| Yellow | `ColorIndexYellow` | `ColorYellow` | 255, 255, 0 |
+| Lime Green | `ColorIndexLimeGreen` | `ColorLimeGreen` | 128, 255, 0 |
+| Green | `ColorIndexGreen` | `ColorGreen` | 0, 255, 0 |
+| Seafoam | `ColorIndexSeafoam` | `ColorSeafoam` | 0, 255, 128 |
+| Aqua | `ColorIndexAqua` | `ColorAqua` | 0, 255, 255 |
+| Sky Blue | `ColorIndexSkyBlue` | `ColorSkyBlue` | 0, 128, 255 |
+| Blue | `ColorIndexBlue` | `ColorBlue` | 0, 0, 255 |
+| Purple | `ColorIndexPurple` | `ColorPurple` | 128, 0, 255 |
+| Pink | `ColorIndexPink` | `ColorPink` | 255, 0, 255 |
+| Magenta | `ColorIndexMagenta` | `ColorMagenta` | 255, 0, 128 |
+
+### Animations
+
+| Idle and case animation | Web Configuration name |
+| :---------------------- | :--------------------- |
+| `EFFECT_STATIC_COLOR` | Static Color |
+| `EFFECT_RAINBOW_SYNCED` | Rainbow Synced |
+| `EFFECT_RAINBOW_ROTATE` | Rainbow Rotate |
+| `EFFECT_CHASE_INDEX` | Chase |
+| `EFFECT_CHASE_SEQUENTIAL` | Chase Grid |
+| `EFFECT_CHASE_CIRCLE_CLOCKWISE` | Chase Circle Clockwise |
+| `EFFECT_CHASE_CIRCLE_ANTICLOCKWISE` | Chase Circle Anti Clockwise |
+| `EFFECT_CHASE_LEFT_TO_RIGHT` | Chase Left to Right |
+| `EFFECT_CHASE_RIGHT_TO_LEFT` | Chase Right to Left |
+| `EFFECT_CHASE_TOP_TO_BOTTOM` | Chase Top to Bottom |
+| `EFFECT_CHASE_BOTTOM_TO_TOP` | Chase Bottom to Top |
+| `EFFECT_CHASE_INDEX_PINGPONG` | Chase Ping Pong |
+| `EFFECT_CHASE_SEQUENTIAL_PINGPONG` | Chase Grid Ping Pong |
+| `EFFECT_CHASE_CIRCLE_PINGPONG` | Chase Circle Ping Pong |
+| `EFFECT_CHASE_HORIZONTAL_PINGPONG` | Chase Horizontal Ping Pong |
+| `EFFECT_CHASE_VERTICAL_PINGPONG` | Chase Vertical Ping Pong |
+| `EFFECT_CHASE_RANDOM` | Chase Random |
+| `EFFECT_JIGGLESTATIC` | Jiggle Static |
+| `EFFECT_JIGGLETWOSTATICS` | Jiggle Two Static |
+| `EFFECT_RAIN` | Rain/Matrix |
+
+Write them as `AnimationNonPressedEffects::AnimationNonPressedEffects_EFFECT_RAINBOW_SYNCED`.
+
+| Pressed animation | Web Configuration name |
+| :---------------- | :--------------------- |
+| `PRESSEDEFFECT_STATIC_COLOR` | Static Color |
+| `PRESSEDEFFECT_RANDOM` | Random |
+| `PRESSEDEFFECT_JIGGLESTATIC` | Jiggle Static |
+| `PRESSEDEFFECT_JIGGLETWOSTATICS` | Jiggle Two Static |
+| `PRESSEDEFFECT_BURST` | Burst |
+| `PRESSEDEFFECT_BURST_SMALL` | Small Burst |
+
+Write them as `AnimationPressedEffects::AnimationPressedEffects_PRESSEDEFFECT_BURST`.
+
+## Checklist
+
+1. Set `BOARD_LEDS_PIN`, `LED_FORMAT` and `LED_BRIGHTNESS_MAXIMUM`.
+2. Write `LIGHT_DATA_NAME_DEFAULT`, `LIGHT_DATA_SIZE_DEFAULT` and `LIGHT_DATA_DEFAULT`.
+3. Add `PLED_TYPE PLED_TYPE_RGB` or `TURBO_LED_TYPE PLED_TYPE_RGB` if you have player or turbo lights.
+4. Change the `LEDS_PROFILEn_*` defines you need.
+5. Build the firmware and flash it to your controller. To load the new layout, pick it from `Choose from predefined installed layouts`.
+6. Check every light in [LED Configuration](./05-led-configuration.mdx) and with every profile.

@@ -1,37 +1,55 @@
 ---
-title: Focus Mode Configuration
+sidebar_position: 16
+title: Focus Mode
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to disable functions and inputs while Focus Mode is enabled"
+# pagination_next: null
+# pagination_prev: null
+description: "Lock buttons and macros you do not want to press by accident with GP2040-CE Focus Mode."
 ---
 
-# Focus Mode Configuration
+import OledScreen from "@site/src/components/OledScreen";
 
-Purpose: This add-on is intended to allow you to disable a number of functions or inputs while Focus Mode is enabled, but otherwise still retain access to them.
+# Focus Mode
 
-![GP2040-CE Configurator - Focus Mode](../assets/images/gpc-add-ons-focus-mode.png)
+![Focus Mode Configuration add-on](../assets/images/gpc-add-ons-focus-mode.png)
 
-## Web Configurator Options
+Focus Mode locks the buttons you choose so they do nothing while it is on. Use it to stop accidental presses during a match, such as `S2` (Start) pausing the game or `A1` (Home) opening the console menu. It can also stop your [macros](../web-configurator/09-macros.mdx) from running.
 
-- `Lock Macro` - When enabled, macro triggers will not activate macro sequences during Focus Mode
-- `Lock Buttons` - When enabled, listed inputs will not be sent during Focus Mode. As inputs are added, new dropdowns will appear for additional inputs.
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Focus Mode Configuration` and turn on `Enabled`. Click `Save` at the bottom of the page.
 
-Please note that focus mode pin can be set on the main GPIO pin mapping page.
+## Settings {#web-configurator-options}
 
-## Hardware
+| Setting | What it does |
+| :------ | :----------- |
+| `Lock Macro` | Macros cannot run while Focus Mode is on. |
+| `Lock Buttons` | The buttons and directions in the list do nothing while Focus Mode is on. Pick a button from the box and a new empty box appears so you can add another. Set a box to `None` to take that button off the list. |
 
-### Requirements
+## Turning Focus Mode on and off
 
-The GPIO pin set in `Focus Mode Pin` needs to be brought and kept low to remain active. A toggle switch, slide toggle, or latching switch is necessary to take advantage of the `Focus Mode Pin`.
+Choosing settings here does not turn Focus Mode on by itself. There are three ways to do that:
 
-Focus mode can also be enabled and disabled via the hotkey action [Focus Mode Toggle](../hotkeys.mdx#focus-mode-toggle) (which can be configured in [Hotkeys Settings](../web-configurator/menu-pages/01-settings.mdx#hotkey-settings)). Pressing the hotkey will activate focus mode, and holding the hotkey for 3 seconds will deactivate Focus Mode.
+| Way | How it works |
+| :-- | :----------- |
+| A switch on a pin | Set a pin to `Focus Mode Enable` in [GPIO Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx#actions). Focus Mode is on while that pin is held, so use a switch that stays in place, such as a toggle or slide switch. |
+| A hotkey | Set a hotkey to [`Focus Mode Toggle`](../hotkeys.mdx#focus-mode). Press it to turn Focus Mode on and hold it for 2 seconds to turn it off. |
+| The Mini Menu | Turn Focus Mode on or off from the [Mini Menu](../mini-menu.mdx). |
 
-### Installation
+In the Mini Menu, `Focus Mode` is on the second page. It only shows up while the Focus Mode add-on is turned on. The `*` marks the current setting.
 
-Installation will depend on whether a toggle switch, slide toggle, or latching switch is used. In general, on one side of the switch, connect the pin to the GPIO pin set in `Focus Mode Pin`. On the other side of the switch or the center if there are 3 contacts, connect it to any GND pin.
+<OledScreen src={require("../assets/images/oled/oled-mini-menu-focus-row.png").default} alt="Mini Menu page 2 with Focus Mode selected" caption="Focus Mode in the Mini Menu" />
 
-## Miscellaneous Notes
+<OledScreen src={require("../assets/images/oled/oled-mini-menu-focus-mode.png").default} alt="Focus Mode menu with Off and On, Off marked as current" caption="Focus Mode menu" />
 
-None.
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+Nothing, if you use a hotkey or the Mini Menu.
+
+For a switch, use a toggle, slide or latching switch on a free GPIO pin. Wire the pin to one side of the switch and ground to the other side. On a switch with three legs, connect ground to the middle leg.
+
+## Notes {#miscellaneous-notes}
+
+`Lock Buttons` needs at least one button in its list for the button lock to work.

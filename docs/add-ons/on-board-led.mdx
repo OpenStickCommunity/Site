@@ -1,38 +1,43 @@
 ---
-title: On-board LED Configuration
+sidebar_position: 2
+title: On-Board LED
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to use the on-board LED as an mode, input, or PS4/5 authentication status indicator"
+# pagination_next: null
+# pagination_prev: null
+description: "Use the LED on your board to show the controller's mode, your button presses or PS4 and PS5 authentication."
 ---
 
-# On-board LED Configuration
+# On-Board LED
 
-Purpose: This add-on is intended to allow you to use the onboard LED of a board to act as either a Mode, Input Test or PS4/5 Authentication indicator.
+![On-Board LED Configuration add-on](../assets/images/gpc-add-ons-onboard-led.png)
 
-![GP2040-CE Configurator - Add-Ons On-Board LED Configuration](../assets/images/gpc-add-ons-onboard-led.png)
+The On-Board LED add-on uses the small LED on your board as a status light. It can show whether your controller is connected, light up when you press a button or show that PS4 or PS5 authentication is working.
 
-## Web Configurator Options
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `On-Board LED Configuration` and turn on `Enabled`. Click `Save` at the bottom of the page.
 
-- `Off` - LED is off
-- `Mode Indicator`
-  - LED is solid if device is powered with connected data
-  - LED blinks rapidly if powered with no data
-  - LED blinks slowly when in web-config mode
-- `Input Test` - LED is off but turns on when any input is pressed (LED turns off when button is released).
-- `PS4/5 Authentication` - LED is solid is when the authentication call has been triggered and is successful
+## Settings {#web-configurator-options}
 
-## Hardware
+| Setting | What it does |
+| :------ | :----------- |
+| `LED Mode` | What the LED shows. See the table below. |
 
-### Requirements
+| LED Mode | What the LED does |
+| :------- | :---------------- |
+| `Off` | Stays off. |
+| `Mode Indicator` | On and steady when your controller is connected and working.<br />Blinks quickly (5 times a second) when it has power but no USB connection, such as on a charger.<br />Blinks slowly (once a second) in [Web Config mode](../web-configurator/what-is-web-configuration.mdx). |
+| `Input Test` | Lights up while you press any button, direction, stick or trigger. Handy for checking your wiring. |
+| `PS4/5 Authentication` | Lights up once [authentication](../faq/faq-console-compatibility.mdx#playstation-4-and-playstation-5) has worked in `PS4` or `PS5` mode. |
 
-This add-on requires that the RP2040 board being used already has a LED onboard.
+## What you need {#hardware}
 
-### Installation
+<a id="requirements"></a>
+<a id="installation"></a>
 
-None.
+A board with an LED connected to a GPIO pin, such as the Raspberry Pi Pico or Pico 2. There is nothing to wire.
 
-## Miscellaneous Notes
+## Notes {#miscellaneous-notes}
 
-None.
+The LED on the Pico W and Pico 2 W is connected through the wireless chip instead of a GPIO pin, so this add-on may not light it.
+
+For a light on its own pin, see the `Turbo LED` in [Turbo](./turbo.mdx) or the [Reactive LEDs](./reactive-led.mdx) add-on.

@@ -1,0 +1,162 @@
+---
+id: home
+slug: /
+title: Home
+hide_title: true
+# pagination_next: null
+pagination_prev: null
+description: "GP2040-CE (Community Edition) is a gamepad firmware for the Raspberry Pi Pico, Pico 2 and other boards with an RP2040 or RP2350 chip that combines multi-platform compatibility, low latency and a rich feature set to provide endless customization possibilities without sacrificing performance."
+---
+
+<p align="center">
+  <img alt="GP2040-CE" src={require("./assets/images/gp2040-ce-logo.png").default} />
+</p>
+
+<p align="center">
+  <img alt="License: MIT" src="https://img.shields.io/github/license/OpenStickCommunity/GP2040-CE" />
+  <img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/OpenStickCommunity/GP2040-CE/cmake.yml" />
+  <br />
+  <img alt="inputlag.science: 0.86 ms" src="https://img.shields.io/badge/inputlag.science-0.86%20ms-blue" />
+  <img alt="MiSTer latency: 0.765 ms" src="https://img.shields.io/badge/MiSTer%20latency-0.765%20ms-blue" />
+</p>
+
+## What is GP2040-CE?
+
+GP2040-CE (Community Edition) is open source firmware for game controllers. It reads your buttons and sends them to your PC or console in the format it expects. It runs on boards with an RP2040 or RP2350 chip, such as the Raspberry Pi Pico and Pico 2.
+
+It works with PC, Nintendo Switch and Switch 2, PlayStation 3, 4 and 5, Xbox 360, Xbox One and Xbox Series, the original Xbox, Steam Deck, MiSTer, Android and many mini and classic consoles.
+
+All of the source code is public on [GitHub](https://github.com/OpenStickCommunity/GP2040-CE), so anyone can read it, build it themselves or change it however they like.
+
+Use it as is or make it your own via the built-in [Web Configurator](./web-configurator/web-configurator.mdx). It runs on the controller and opens in your browser over the USB cable, so there is nothing to install and no internet connection is needed. Your settings stay on the controller and we do not collect any information. If your computer is online, the Web Configurator only checks GitHub for a newer release.
+
+## Free and made by the community
+
+GP2040-CE is completely free. There is nothing to buy, no paid features and no Patreon or subscriptions. Backers do not get early access and nothing is locked away. Every feature and every release is out in the open for everyone at the same time.
+
+We work on GP2040-CE because we love it. Every firmware feature, fix and entry on this site comes from people giving their own time for free. We want everyone to have access to the best firmware possible, with the most features, at absolutely no cost. From the budget build made from scrap parts to the no-limits AFS build, we hope everyone can enjoy a little more with GP2040-CE.
+
+The project started as [GP2040](https://github.com/FeralAI/GP2040) by FeralAI and grew into a community project. The project, its GitHub repositories and this website are currently owned by Lucipher, TheTrain and Fortinbra but GP2040-CE is actively maintained and shaped by hundreds of contributors and members of the community from all over the world.
+
+Come and say hello on our [Discord server](https://discord.gg/k2pxhke7q8)!
+
+## Links
+
+Whether you have just picked up your first GP2040-CE controller or you are building your own from scratch, there is something here for you. Here is a quick look at the main sections covered on this site.
+
+| Section | What it covers |
+| :------ | :------------- |
+| [Downloads](./downloads.mdx) | Firmware for a wide variety of boards and devices. |
+| [Basic Use](./introduction.mdx) | Everything you need to get up and going with GP2040-CE, how to make basic changes and what the default hotkeys are. |
+| [Advanced Configuration](./web-configurator/web-configurator.mdx) | The Web Configurator, every settings page and all the add-ons. |
+| [Controller Building](./controller-build/wiring.mdx) | Wiring buttons, LEDs and other parts including adding a USB host port. |
+| [FAQ](./faq/faq-general.mdx) | Common questions, console compatibility, troubleshooting and where to get additional help. |
+| [Contributing to the Project](./development/contribution-guide.mdx) | How to contribute, building the firmware and working on this site. |
+| [GitHub](https://github.com/OpenStickCommunity/GP2040-CE) | Links to the source code, releases and the issues page. |
+
+## Works with your system
+
+<a id="features"></a>
+
+GP2040-CE has a large and growing list of input modes, so you can pick the one that suits your system and how you play. Set it in the [Web Configurator](./web-configurator/01-settings.mdx#input-mode-settings), or change it by [holding a button as you plug in](./usage.mdx#input-modes).
+
+| Input mode | Use it on | Authentication | Controller types |
+| :--------- | :-------- | :------------- | :--------------- |
+| `XInput` | PC, Xbox 360 | Built in. An authentication device on the USB host port is optional. | Gamepad, Steering Wheel, Guitar, Drums |
+| `Generic HID` | PC and other devices that accept a USB gamepad | Not needed | Gamepad |
+| `SInput` | PC, in games and tools that support it | Not needed | Gamepad |
+| `Keyboard` | PC | Not needed | Keyboard |
+| `Nintendo Switch` | Nintendo Switch | Not needed | Gamepad |
+| `Nintendo Switch Pro` | Nintendo Switch | Not needed | Gamepad |
+| `Nintendo Switch 2 Pro` | Nintendo Switch 2 | Not needed | Gamepad |
+| `PS3` | PlayStation 3 | Not needed | Gamepad, Gamepad (Alternate), Steering Wheel, Guitar, Drums |
+| `PS4` | PlayStation 4 | Needed on a console. See [PlayStation 4 and PlayStation 5](./faq/faq-console-compatibility.mdx#playstation-4-and-playstation-5) | Gamepad, Steering Wheel, Flight/HOTAS, Guitar, Drums |
+| `PS5` | PlayStation 5, PlayStation 4 | Needed on a console. See [PlayStation 4 and PlayStation 5](./faq/faq-console-compatibility.mdx#playstation-4-and-playstation-5) | Gamepad |
+| `Xbox One` | Xbox One, Xbox Series X/S | An authentication device on the USB host port | Gamepad |
+| `Original Xbox` | Original Xbox, with a USB adapter | Not needed | Gamepad |
+| `NEOGEO mini` | NEOGEO mini | Not needed | Gamepad |
+| `Sega Genesis/MegaDrive Mini` | Sega Genesis Mini, Mega Drive Mini | Not needed | Gamepad |
+| `PC Engine/Turbografx 16 Mini` | PC Engine Mini, TurboGrafx-16 Mini | Not needed | Gamepad |
+| `EGRET II mini` | EGRET II mini | Not needed | Gamepad |
+| `ASTROCITY Mini` | ASTROCITY Mini | Not needed | Gamepad |
+| `Playstation Classic` | PlayStation Classic | Not needed | Gamepad |
+
+In `XInput`, `Generic HID` and `SInput` modes, buttons can also send keyboard keys. See [Console Compatibility](./faq/faq-console-compatibility.mdx) for more on authentication.
+
+:::note USB host port
+
+Add a [USB host port](./controller-build/usb-host.mdx) to plug in a console authentication device, a [keyboard and mouse](./add-ons/keyboard-mouse-host.mdx) or [another controller](./add-ons/gamepad-usb-host.mdx).
+
+:::
+
+## Directions and buttons
+
+- [SOCD cleaning](./socd-cleaning.mdx) modes: Up Priority, Neutral, Last Win, First Win and Off, plus your own custom modes.
+- [D-pad modes](./direction-modes.mdx) that send the directions as the D-pad, left stick or right stick.
+- [Hotkeys](./hotkeys.mdx) to change settings or press buttons from the controller, and [input profiles](./hotkeys.mdx#profiles) to switch between button layouts.
+- [Macros](./web-configurator/09-macros.mdx), [turbo](./add-ons/turbo.mdx), [Focus Mode](./add-ons/focus-mode.mdx), [input reverse](./add-ons/input-reverse.mdx), [dual direction](./add-ons/dual-direction-input.mdx) and [tilt](./add-ons/tilt-input.mdx).
+
+## Extra hardware
+
+- [Analog sticks](./add-ons/analog.mdx), [Hall Effect buttons](./add-ons/hall-effect-trigger.mdx) with Rapid Trigger and [rotary encoders](./add-ons/rotary-encoders.mdx).
+- [Wii extension controllers](./add-ons/wii-extensions.mdx), [SNES controllers](./add-ons/snes-input.mdx) and [I/O expanders](./add-ons/pcf8575-io-expander.mdx).
+- [Rumble motors](./add-ons/drv8833-rumble.mdx) and a [buzzer speaker](./add-ons/buzzer-speaker.mdx).
+
+## Lights and display
+
+- [RGB LEDs](./rgb-leds.mdx) for buttons and case lights, with LED profiles, animations and player number lights.
+- [Reactive LEDs](./add-ons/reactive-led.mdx) that light up when you press a button.
+- [I2C displays](./web-configurator/07-display-configuration.mdx) (SSD1306, SH1106, SH1107 and compatible), with button layouts, a custom splash screen, [input history](./web-configurator/07-display-configuration.mdx#input-history-layout) and the [Mini Menu](./mini-menu.mdx).
+
+## Performance
+
+We measure input latency with the method described on [inputlag.science](https://inputlag.science/controller/methodology), at the firmware's default polling rate of 1000 Hz (1 ms). These are the results for v0.7.12:
+
+| Version | Mode    | Poll Rate | Min     | Max     | Avg     | Stdev   | % on time | %1f skip | %2f skip |
+| ------- | ------- | --------- | ------- | ------- | ------- | ------- | --------- | -------- | -------- |
+| v0.7.12 | Xinput  | 1 ms      | 0.45 ms | 1.28 ms | 0.76 ms | 0.24 ms | 98.48%    | 1.52%    | 0%       |
+| v0.7.12 | Switch  | 1 ms      | 0.41 ms | 1.22 ms | 0.72 ms | 0.24 ms | 98.53%    | 1.47%    | 0%       |
+| v0.7.12 | HID USB | 1 ms      | 0.42 ms | 1.25 ms | 0.73 ms | 0.24 ms | 98.52%    | 1.48%    | 0%       |
+| v0.7.12 | PS3     | 1 ms      | 0.52 ms | 1.46 ms | 0.83 ms | 0.24 ms | 98.37%    | 1.63%    | 0%       |
+| v0.7.12 | PS4     | 1 ms      | 0.55 ms | 2.33 ms | 0.90 ms | 0.32 ms | 98.19%    | 1.81%    | 0%       |
+| v0.7.12 | PS5     | 1 ms      | 0.55 ms | 2.38 ms | 0.91 ms | 0.32 ms | 98.18%    | 1.82%    | 0%       |
+
+The full v0.7.12 results are in [this spreadsheet](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.12.xlsx). See [Latency Testing](./faq/latency-testing.mdx) for how we test, how to run the same tests yourself and the results for earlier versions.
+
+## Getting help
+
+<a id="support"></a>
+
+If something is not working, start with [Troubleshooting](./faq/faq-troubleshooting.mdx) and the [General FAQ](./faq/faq-general.mdx). If you still need help, see [Getting Help](./getting-help-support.mdx) for how to ask on our [Discord server](https://discord.gg/k2pxhke7q8). If you think you have found a bug, you can also [open an issue](https://github.com/OpenStickCommunity/GP2040-CE/issues/new) on GitHub.
+
+## Get involved
+
+<a id="community-participation"></a>
+<a id="contributing"></a>
+<a id="pull-requests"></a>
+
+GP2040-CE is built and maintained by its community, and there are lots of ways to contribute.
+
+- **Join the conversation.** Discuss ideas for new features, share your build, talk through technical details or just come hang out and chat about video games and controllers on our [Discord server](https://discord.gg/k2pxhke7q8).
+- **Contribute code or docs.** Pull requests for new features, bug fixes and documentation are welcome. See [How to Contribute](./development/contribution-guide.mdx) before you start.
+
+## Acknowledgements
+
+GP2040-CE builds on the work of many people and projects. Thank you to:
+
+- [FeralAI](https://github.com/FeralAI), for building [GP2040](https://github.com/FeralAI/GP2040) and laying the foundation for this community project.
+- Ha Thach, for the [TinyUSB library](https://github.com/hathach/tinyusb) and its examples.
+- fluffymadness, for the [tinyusb-xinput](https://github.com/fluffymadness/tinyusb-xinput) sample.
+- Kevin Boone, for his [blog post on using RP2040 flash memory as emulated EEPROM](https://kevinboone.me/picoflash.html).
+- [bitbank2](https://github.com/bitbank2), for the [OneBitDisplay](https://github.com/bitbank2/OneBitDisplay) and [BitBang_I2C](https://github.com/bitbank2/BitBang_I2C) libraries, which were ported to the Pico SDK.
+- [arntsonl](https://github.com/arntsonl), for the cleanup and new features that brought us to v0.5.0.
+- [alirin222](https://github.com/alirin222), for the turbo code.
+- [deeebug](https://github.com/deeebug), for improvements to the web UI and the fix for the PS3 Home button.
+- [TheTrain](https://github.com/TheTrainGoes/GP2040-Projects) and [Fortinbra](https://github.com/Fortinbra), for helping keep the community running.
+- [PassingLink](https://github.com/passinglink/passinglink), for the technical details and code behind PS4 support.
+- [Youssef Habchi](https://youssef-habchi.com/), for letting us license the Road Rage font for the project.
+- [tamanegitaro](https://github.com/tamanegitaro/) and [alirin222](https://github.com/alirin222), for the basis of the mini and classic console support.
+- [Ryzee119](https://github.com/Ryzee119), for [ogx360_t4](https://github.com/Ryzee119/ogx360_t4/) and the xid_driver library behind original Xbox support.
+- [Santroller](https://github.com/Santroller/Santroller), for the code that lets the Xbox 360 work without an authentication device, and with [GIMX](https://github.com/matlo/GIMX), for examples of Xbox One authentication through a pass-through device.
+- [Dycool](https://github.com/Dycool), for [NS-PC-Control](https://github.com/Dycool/NS-PC-Control) and its technical details on wired Joy-Con, NES and Famicom controller identities.
+- [PVS-Studio](https://pvs-studio.com/en/pvs-studio/), for static code analysis.
