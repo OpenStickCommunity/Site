@@ -4,14 +4,25 @@ title: Web Configurator Home
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "The GP2040-CE Web Configurator home page: the menu bar, your firmware version and build and your memory stats."
+description: "The GP2040-CE Web Configurator home page: the menu bar, your firmware version and build, your memory stats and the controller's display in Web Config mode."
 ---
+
+import InputLabelSelector, {
+  Hotkey,
+} from "@site/src/components/LabelSelector.tsx";
+import OledScreen from "@site/src/components/OledScreen.tsx";
 
 # Web Configurator Home
 
 ![GP2040-CE Web Configurator Home page](../assets/images/gpc-home.png)
 
 This is the first page you see when you open Web Configuration. It shows the menu bar, which is on every page, and the system stats for your device.
+
+If your controller has a display, it shows that it is in Web Config mode, with your firmware version and the address to open. You can also use it to preview screens. See [The display in Web Config mode](#the-display-in-web-config-mode).
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-mode.png").default} alt="Screen reading Web Config Mode, the firmware version and http://192.168.7.1" caption="The display in Web Config mode" />
+
+<div style={{ height: "1.5rem" }} />
 
 ## Menu bar
 
@@ -79,3 +90,75 @@ There is no advantage to a flash chip larger than 2 MB. GP2040-CE does not use t
 If you are making your own device, use a flash chip of at least 2 MB.
 
 :::
+
+## The display in Web Config mode
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-mode.png").default} alt="Screen reading Web Config Mode, the firmware version and http://192.168.7.1" caption="The display in Web Config mode" />
+
+<div style={{ height: "1.5rem" }} />
+
+If your controller has a display, you can use your controller's buttons to preview screens on it while Web Configuration is open. Press a button on the Web Config mode screen to open a preview, then press the button shown to go back.
+
+Select the button labels to be displayed in this section:
+
+<InputLabelSelector />
+
+<div style={{ height: "1rem" }} />
+
+| Press | Preview | Go back with |
+| :---- | :------ | :----------- |
+| <Hotkey buttons={["B1"]} /> | [Button layout](#button-layout) | <Hotkey buttons={["B1"]} /> |
+| <Hotkey buttons={["B2"]} /> | [Splash](#splash) | <Hotkey buttons={["B2"]} /> |
+| <Hotkey buttons={["R2"]} /> | [GPIO Pin Viewer](#gpio-pin-viewer) | <Hotkey buttons={["A2"]} /> |
+| <Hotkey buttons={["L2"]} /> | [Stats](#stats) | <Hotkey buttons={["B2"]} /> |
+
+### Button layout
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-buttons.png").default} alt="Button layout preview with CONFIG in the status bar" caption="Button layout" />
+
+<div style={{ height: "1rem" }} />
+
+Shows the button layout set in [Display Configuration](./07-display-configuration.mdx). The status bar shows `CONFIG`. Press your buttons to see them light up. If you save a new layout, the preview changes to match, which is useful for checking your changes on the real display while you edit the layout in Web Configuration.
+
+### Splash
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-splash.png").default} alt="The default GP2040-CE splash image" caption="Splash image" />
+<OledScreen src={require("../assets/images/oled/oled-webconfig-splash-text.png").default} alt="Splash text reading GP2040-CE and Arcade Stick" caption="Splash text" />
+
+<div style={{ height: "1rem" }} />
+
+Shows your splash screen. What you see depends on your [Splash Mode](./07-display-configuration.mdx#splash-mode):
+
+| Splash Mode | What you see |
+| :---------- | :----------- |
+| `Enabled (Splash Image Only)` | The [splash image](./07-display-configuration.mdx#custom-splash-screen). Press <Hotkey buttons={["B2"]} /> to go back. |
+| `Enabled (Splash Text Only)` | The [splash text](./07-display-configuration.mdx#splash-text). Press <Hotkey buttons={["B2"]} /> to go back. |
+| `Enabled (Splash Image -> Text)` | The splash image. Press <Hotkey buttons={["B2"]} /> to see the splash text, then press it again to go back. |
+| `Enabled (Splash Text -> Image)` | The splash text. Press <Hotkey buttons={["B2"]} /> to see the splash image, then press it again to go back. |
+| `Disabled` | `Splash NOT enabled.` Press <Hotkey buttons={["B2"]} /> to go back. |
+
+### GPIO Pin Viewer
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-pin-viewer.png").default} alt="GPIO Pin Viewer with no button pressed" caption="No button pressed" />
+<OledScreen src={require("../assets/images/oled/oled-webconfig-pin-viewer-pressed.png").default} alt="GPIO Pin Viewer showing GPIO pin 6 and button B1" caption="B1 held down" />
+
+<div style={{ height: "1rem" }} />
+
+Shows which pins are used and which pin each button is wired to.
+
+| Line | What it shows |
+| :--- | :------------ |
+| Undefined | Pins set to `None` in [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx). |
+| In&nbsp;Use | Pins used by something other than a button, such as an add-on, the display or a custom button combo. |
+| GPIO&nbsp;Pin | The pins of the buttons you are holding down. |
+| Button | The buttons on those pins. |
+
+Pins set to a button are only listed while you hold that button down. Long lists run off the edge of the screen. To find a pin in Web Configuration instead, see [GPIO Pin viewer](./02-gpio-pin-mapping.mdx#gpio-pin-viewer).
+
+### Stats
+
+<OledScreen src={require("../assets/images/oled/oled-webconfig-stats.png").default} alt="Stats screen with version, build, board, type and architecture" caption="Stats" />
+
+<div style={{ height: "1rem" }} />
+
+Shows the same details as the [Version](#version) section of this page: the firmware version, the build, the board configuration, the build type and the chip architecture.
