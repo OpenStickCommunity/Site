@@ -5,16 +5,20 @@ title: Host Lighting
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Let apps on your PC control your GP2040-CE controller's RGB LEDs over USB."
+description: "Let apps on your PC control your GP2040-CE controller's RGB and reactive LEDs, change its profile, animation and input mode, and restart it over USB."
 ---
+
+import USBFunctionsNote from "../../snippets/_usb-functions-note.mdx";
 
 # Host Lighting
 
 ![Host Lighting Configuration add-on](../../assets/images/gpc-add-ons-host-lighting.png)
 
-The Host Lighting add-on lets apps on your PC control your controller's [RGB LEDs](../../rgb-leds.mdx) while you play. An app that supports Host Lighting can light each button to match what is happening in a game, show its own effects or light only some LEDs and leave your animation running on the rest. Supporting apps can also read your controller's LED layout and settings by themselves, so you do not need to set anything up for your board.
+The Host Lighting add-on lets apps on your PC control your controller's [RGB LEDs](../../rgb-leds.mdx) while you play. An app that supports Host Lighting can light each button to match what is happening in a game, show its own effects or light only some LEDs and leave your animation running on the rest. It can light your [reactive LEDs](../reactive-led.mdx) too. Supporting apps can also read your controller's LED layout and settings by themselves, including any remapping, so you do not need to set anything up for your board.
 
-When the app lets go or stops sending, your controller's own animations come back on their own after a short time.
+Apps can also change your input profile, LED animation, animation speed and brightness, as your hotkeys do. They can switch the input mode, which restarts your controller in the new mode. They can also restart it, into the web configurator or into its bootloader for a firmware update.
+
+When the app lets go or stops sending, your controller's own animations come back on their own after a short time. Your reactive LEDs also follow your buttons again.
 
 To turn it on, open [Add-Ons Configuration](../../web-configurator/08-add-ons-configuration.mdx), find `Host Lighting Configuration` and turn on `Enabled`. Click `Save` at the bottom of the page.
 
@@ -23,13 +27,15 @@ To turn it on, open [Add-Ons Configuration](../../web-configurator/08-add-ons-co
 | Setting | What it does |
 | :------ | :----------- |
 | `XInput Lighting` | When Host Lighting works in `XInput` mode. See the table below. |
-| `Allow Host Lighting apps to change the keyboard mapping` | Lets apps change the keys your controller sends in `Keyboard` mode and from its keyboard interface. Changes only apply to the profile you are using. Off to start with. |
+| `Allow Host Lighting apps to change the keyboard mapping` | Lets apps change the keys your controller sends in `Keyboard` mode and from its keyboard interface. Changes only apply to the profile you are using. Off to start with. Apps can read the keys either way. |
 
 | XInput Lighting | What it does |
 | :-------------- | :----------- |
-| `Auto (console detected at plug-in)` | Your controller starts as a normal XInput controller. If it finds it is plugged into a PC, it turns on Host Lighting after a few seconds. On a console it stays a normal controller. This is the default. |
+| `Auto (console detected at plug-in)` | Your controller starts as a normal XInput controller. If it finds it is plugged into a PC, it turns on Host Lighting after a few seconds, and the PC's own Xbox 360 driver still runs the controller. On a console it stays a normal controller. This is the default. |
 | `Always On (PC-only identity)` | Host Lighting is on as soon as you plug in. This only works on a PC, not on a console. |
-| `Off (stock identity, console-safe)` | Host Lighting is off in `XInput` mode. |
+| `Off (stock identity, console-safe)` | Host Lighting is off in `XInput` mode. Other USB functions can still be added, see the note below. |
+
+<USBFunctionsNote />
 
 ## Input modes {#supported-modes}
 
@@ -44,17 +50,25 @@ To turn it on, open [Add-Ons Configuration](../../web-configurator/08-add-ons-co
 <a id="requirements"></a>
 <a id="installation"></a>
 
-- RGB LEDs set up in [LED Configuration](../../web-configurator/05-led-configuration.mdx).
-- An app on your PC that supports Host Lighting.
+- RGB LEDs set up in [LED Configuration](../../web-configurator/05-led-configuration.mdx), [reactive LEDs](../reactive-led.mdx) or both.
+- An app on your PC that supports Host Lighting, such as one of the [apps below](#apps).
+
+## Apps {#apps}
+
+| App | What it does |
+| :-- | :----------- |
+| [gp2040ce-hostlighting](https://github.com/djGLiTCH/gp2040ce-hostlighting) | The reference host for the Host Lighting Protocol, built alongside the firmware to show how an app talks to your controller. App makers can use it as a Python library, installed with `pip install gp2040ce-hostlighting`, or read its code as a worked example. Its `hlp` app runs on Windows, macOS and Linux with no Python needed. It can light your controller, show and change its settings, switch the input mode, restart it and check it against the protocol. |
+| [MESH](https://github.com/djGLiTCH/MESH) | MESH (Modern Emulator State Hub) lights your controller to match each game's button colors. It reacts to game combos and in-game events with its own lighting effects. It can also switch your controller's input mode, restart it or put it into BOOTSEL mode for a firmware update. If you allow it in the Host Lighting settings, it can change the keys your controller sends too. |
+| [hlp-spice2x](https://github.com/djGLiTCH/hlp-spice2x) | Shows the cabinet lighting of games running under spice2x on your controller's buttons. |
 
 ## Notes {#miscellaneous-notes}
 
-- Host Lighting does not need the [Lighting Report](../lighting-report.mdx) add-on. Lighting Report is a simpler way to control the lights, for lighting software that uses standard HID values.
-- In `Auto`, Host Lighting turns off again when your PC sleeps or a USB switch moves your controller to another device. It turns back on once your controller finds the PC again.
-- If you set your own USB ID with [Advanced USB Override](../../web-configurator/01-settings.mdx#advanced-usb-override), Windows may not recognize the controller in `XInput` mode while Host Lighting is on. If this happens, pick a USB ID that PC has not seen before.
+- Host Lighting does not need the [Lighting Report](../lighting-report.mdx) add-on. Use Host Lighting when your app supports it, as it finds your controller's layout by itself and offers every feature on this page. Lighting Report only sets each light's color, for lighting software that cannot use Host Lighting.
+- In `Auto`, Host Lighting turns off again when a USB switch moves your controller to another device, or some PCs wake from sleep. It turns back on once your controller finds the PC again.
+- If you set your own VID and PID, see the note in [Advanced USB Override](../../web-configurator/01-settings.mdx#advanced-usb-override).
 
 :::info For app makers
 
-The Host Lighting Protocol is documented in full on the [Host Lighting Protocol](./protocol.mdx) page.
+The Host Lighting Protocol is documented in full on the [Host Lighting Protocol](./protocol.mdx) page. The [gp2040ce-hostlighting](https://github.com/djGLiTCH/gp2040ce-hostlighting) library is a reference host to build on or test against.
 
 :::
