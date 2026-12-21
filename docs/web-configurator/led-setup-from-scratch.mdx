@@ -1,0 +1,227 @@
+---
+title: Set Up RGB LEDs From Scratch
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "A step by step guide for builders: set up RGB button and case LEDs in GP2040-CE from an empty layout."
+---
+
+# Set Up RGB LEDs From Scratch
+
+![The finished C-AT layout with button and case lights](../assets/images/gpc-led-preview.png)
+
+This guide is for builders who have wired their own RGB LEDs and need to tell GP2040-CE about them. It goes from an empty layout to a fully lit controller with button lights, case lights and your own colors.
+
+As the example we use the layout of the Haute42 COSMOX C-AT: 18 lit buttons and a ring of 32 case lights, all on one chain. Your controller will have different pins and positions, but the steps are the same.
+
+For what each setting does, see [LED Configuration](./05-led-configuration.mdx).
+
+:::tip Your controller might already have a layout
+
+Many controllers come with their layout built into the firmware. Open `Choose from predefined installed layouts` on the [LED Configuration](./05-led-configuration.mdx#layouts) page first. If your controller is listed, pick it, click `Save` and skip to [Step 7](#step-7-pick-your-colors).
+
+:::
+
+## Before you start
+
+Have these ready:
+
+- **Your LEDs wired as one chain.** The data pin of your board goes to `DIN` on the first LED. Each LED's `DOUT` goes to the next LED's `DIN`. See [Wiring Your Controller](../controller-build/wiring.mdx#rgb-leds).
+- **The order of your chain.** Follow the chain from the board and number each LED, starting from 0. LED 0 is the one wired to your board. A button with 2 LEDs under it uses 2 numbers in a row.
+- **How many LEDs you have.** How many LEDs sit under each button, how many case LEDs you have and the total. The C-AT has 1 LED under each of its 18 buttons and 32 case LEDs, so 50 in total.
+- **The GPIO pin of each button.** You can find these in [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx).
+- **A rough sketch of your layout.** Where each button and case light sits, as a grid.
+
+Writing it all down first can save some people a lot of time. Others like to dive in and build as they go. If planning on paper is your thing, print our [LED layout worksheet](/assets/gp2040ce-led-layout-worksheet.pdf) (PDF). It has a 30 by 30 grid that matches the layout editor and a light list with space for up to 100 lights.
+
+This is the table for the C-AT buttons:
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "flex-start"}}>
+<div>
+
+| LED | GPIO | X | Y |
+| --: | ---: | -: | -: |
+| 0 | 5 | 5 | 4 |
+| 1 | 3 | 7 | 4 |
+| 2 | 4 | 9 | 5 |
+| 3 | 2 | 9 | 8 |
+| 4 | 10 | 11 | 4 |
+| 5 | 11 | 13 | 3 |
+| 6 | 12 | 15 | 3 |
+| 7 | 13 | 17 | 4 |
+| 8 | 6 | 11 | 6 |
+
+</div>
+<div>
+
+| LED | GPIO | X | Y |
+| --: | ---: | -: | -: |
+| 9 | 7 | 13 | 5 |
+| 10 | 8 | 15 | 5 |
+| 11 | 9 | 17 | 6 |
+| 12 | 27 | 11 | 8 |
+| 13 | 18 | 7 | 7 |
+| 14 | 19 | 13 | 7 |
+| 15 | 26 | 3 | 5 |
+| 16 | 29 | 8 | 2 |
+| 17 | 25 | 11 | 2 |
+
+</div>
+</div>
+
+:::tip Spacing
+
+Put buttons 2 grid squares apart, as in the table. Lights that are only 1 square apart are drawn smaller in the preview, and the animations look better with some space between buttons.
+
+:::
+
+## Step 1: Turn on RGB LEDs
+
+![RGB LED Configuration section](../assets/images/gpc-led-rgb-config.png)
+
+1. Open [LED Configuration](./05-led-configuration.mdx).
+2. Set `Data GPIO Pin` to the pin wired to your first LED. The C-AT uses `28`.
+3. Set `LED Format`. Most WS2812B LEDs use `GRB`.
+4. Set `Max Brightness`. Start low, around 30%, and turn it up once everything works. Lots of LEDs at full brightness can draw more power than your USB port gives.
+5. Click `Save`.
+
+## Step 2: Open the layout editor
+
+![An empty layout with Layout mode turned on](../assets/images/gpc-led-scratch-empty.png)
+
+With no layout yet, `Layout mode` is already on and the grid is empty. If you have a layout you want to replace, turn on `Layout mode` and delete the lights you don't want, or start again from [Reset Settings](./11-reset-settings.mdx).
+
+## Step 3: Add your first button light
+
+![A new button light](../assets/images/gpc-led-scratch-first-light.png)
+
+1. Click `Add button light`. A new light shows up in the top left corner of the grid and its settings open on the left.
+2. Set `Index of the first LED` to the LED's number in the chain. For the first C-AT button this is `0`.
+3. Set `Number of LEDs on Light` to how many LEDs sit under this button. The C-AT has 1 per button.
+4. Leave `Input Source` on `GPIO Pin` and set `GPIO Pin tied to Light` to the button's pin. Here it is `GPIO Pin 5`.
+5. Set `X Coord` and `Y Coord`. Here it is `5` and `4`. You can also drag the light on the grid.
+6. Pick an `Idle Color` and `Pressed Color` so you can see it light up.
+
+![The first button light set up](../assets/images/gpc-led-scratch-first-set.png)
+
+Click `Save` and press the button. If the wrong LED lights up, check the LED's number in the chain.
+
+:::tip Hall Effect buttons
+
+For a Hall Effect button, set `Input Source` to `Hall Effect Sensor` and pick the sensor in `Hall Effect Sensor tied to Light`. The light then follows the [Hall Effect](../add-ons/hall-effect-trigger.mdx) sensor instead of a GPIO pin.
+
+:::
+
+## Step 4: Add the rest of your buttons
+
+![All 18 C-AT button lights on the grid](../assets/images/gpc-led-scratch-buttons-layout.png)
+
+Repeat Step 3 for every lit button. Each new light gets the next LED number for you, so if your chain goes in the same order you add the lights, you only need to set the GPIO pin and the position.
+
+When you are done, the preview above the editor shows your buttons:
+
+![The preview with all the buttons](../assets/images/gpc-led-scratch-buttons-preview.png)
+
+Click `Save` and press every button to check it lights the right LED.
+
+## Step 5: Add case lights
+
+![Case lights being added along the top of the C-AT](../assets/images/gpc-led-scratch-case.png)
+
+Case lights are LEDs that are not under a button, such as a strip around the edge of the case.
+
+1. Click `Add case light`.
+2. Set `Index of the first LED`. On the C-AT the case ring starts right after the buttons, at LED `18`.
+3. Set `Case Id tied to Light`. Each case light needs its own ID so it can have its own color. Use `Case ID 1` for the first, `Case ID 2` for the next and so on.
+4. Set `X Coord` and `Y Coord` to where the light sits on the case.
+5. Repeat for every case light.
+
+Place case lights in the order they really sit around the case. Animations such as `Chase Circle Clockwise` and `Rainbow Rotate` use these positions, so a ring that matches the real case looks smooth.
+
+The C-AT ring runs from LED 18 to LED 49 with case IDs 1 to 32. It starts at the top middle, goes left along the top, down the left side, right along the bottom, up the right side and back along the top.
+
+![The finished C-AT layout](../assets/images/gpc-led-layout-editor.png)
+
+## Step 6: Turbo and player lights (optional)
+
+The C-AT has no turbo or player lights, but other controllers do. This is the Open_Core0 layout, with 4 player lights and a turbo light shown as hexagons at the top:
+
+![The Open_Core0 layout with player and turbo lights](../assets/images/gpc-led-opencore-preview.png)
+
+**Turbo light**
+
+1. Click `Add turbo light`.
+2. Set `Index of the first LED`.
+3. Set `GPIO Pin tied to Light` to the pin of your turbo button.
+4. Set `X Coord` and `Y Coord`.
+5. In the [Turbo add-on](../add-ons/turbo.mdx#turbo-led), set `Turbo LED Type` to `RGB`.
+
+The turbo light shows the idle color of the turbo button's pin while turbo is on.
+
+![A turbo light](../assets/images/gpc-led-light-turbo.png)
+
+**Player light**
+
+1. Set `Player LED Type` to `RGB` at the top of the page.
+2. Click `Add player light` and set `Index of the first LED`.
+3. Set `X Coord` and `Y Coord`.
+
+![A player light](../assets/images/gpc-led-light-player.png)
+
+Web Configuration can only add a light for player 1 at the moment. Lights for players 2 to 4 need a [board config](./led-board-config.mdx#light-types). A player light takes its color from a case color slot. See [Turbo and player lights](./05-led-configuration.mdx#turbo-and-player-lights).
+
+## Step 7: Pick your colors {#step-7-pick-your-colors}
+
+<img src={require('../assets/images/gpc-led-set-all.png').default} alt="Set all colors" width="234" />
+
+1. Click `Set all colors` under the preview and pick an idle, pressed and case color. This gives every light a starting color.
+2. Click a button in the preview to change its own colors.
+3. Click a case light to change its color.
+4. Hold the right mouse button on the preview to check the pressed colors.
+
+![Changing the colors of one button](../assets/images/gpc-led-color-popover.png)
+
+On the C-AT example the directions are sky blue, the top row of buttons is magenta, the bottom row is purple and the case ring mixes blue, purple, pink and magenta. Colors are saved per profile, so pick a profile tab first.
+
+:::tip Your own colors
+
+Add your own colors in `Custom colors` at the top of the section. They show up in every color list as `Custom 1`, `Custom 2` and so on.
+
+:::
+
+## Step 8: Set up your LED profiles
+
+![A profile with Rainbow Rotate, Burst and a case chase](../assets/images/gpc-led-profile.png)
+
+Each profile tab is a complete look. A good set to start with:
+
+| Profile | Idle | Pressed | Case |
+| :------ | :--- | :------ | :--- |
+| 1 | `Static Color` | `Static Color` | `Static Color` |
+| 2 | `Rainbow Rotate` | `Burst` | `Chase Circle Clockwise` |
+| 3 | `Rainbow Synced` | `Static Color` | `Rainbow Synced` |
+
+Profile 1 shows your own colors. Profile 2 shows off the layout, so it is a good check that your positions are right. Turn on `Include case lights in pressed animations` to let a burst spread over the case too.
+
+See [Animations](../rgb-leds.mdx#animations) for every animation.
+
+## Step 9: Save and back up
+
+1. Click `Save`.
+2. Try each profile with the [LED hotkeys](../rgb-leds.mdx#rgb-led-hotkeys).
+3. Go to [Data Backup and Restoration](./10-data-backup-restoration.mdx) and save a backup with `LED`, `LED Animations` and `LED Layout` ticked.
+
+If you make controllers for other people, you can build your layout into the firmware so it is there from the first boot. See [LED Layouts in Board Configs](./led-board-config.mdx).
+
+## Troubleshooting
+
+| Problem | What to check |
+| :------ | :------------ |
+| Nothing lights up | Check these things:<br />• `Data GPIO Pin` is set to the pin your LEDs are wired to.<br />• The data pin is wired to `DIN` on the first LED, not `DOUT`.<br />• `Max Brightness` and `Current Brightness` are not 0. |
+| Red and green are swapped | Change `LED Format`. |
+| The wrong LED lights up | `Index of the first LED`. Count again from 0 along the chain. |
+| A button lights the LED next to it | `Number of LEDs on Light`. A light with 2 LEDs uses its index and the next one. |
+| Animations look jumbled | `X Coord` and `Y Coord`. Lights need to sit where they really are on the controller. |
+| Two buttons always share a color | They are on the same GPIO pin. Colors are saved per pin. |
+| The LEDs flicker or the controller resets | Turn down `Max Brightness`. The LEDs may be drawing too much power. |

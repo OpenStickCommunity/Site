@@ -1,0 +1,236 @@
+---
+title: Macros Configuration
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Set up macros in GP2040-CE: button sequences your controller plays back with one press."
+---
+
+# Macros Configuration
+
+![GP2040-CE Web Configurator Macros Configuration page](../assets/images/gpc-macros.png)
+
+A macro is a list of button presses that your controller plays back for you with one press. You can have up to 6 macros and each one can have up to 30 lines of inputs.
+
+To open it, click `Configuration` in the menu bar, then `Macros Configuration`.
+
+The list on the left has `Macros Overview` at the top, then one tab for each macro. A macro's tab shows its name once you give it one.
+
+## Macros Overview
+
+The `Macros Overview` tab shows all 6 macros in a table.
+
+| Column | What it shows |
+| :----- | :------------ |
+| `Label` | The name of the macro or `None` if it has no name. |
+| `Type` | The [activation type](#activation-type): `Press`, `Hold Repeat` or `Toggle`. |
+| `Assigned To` | `Pin` if the macro has its own pin or `Button` if it uses the `Macro Button`. |
+| `Button` | The button used with the `Macro Button` or `---` for a pin. |
+| `Actions` | How many lines of inputs the macro has. |
+| `Status` | `Enabled` or `Disabled`. |
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Use Board LED to Display Macro Status` | Lights the LED on your board while a macro is pressing buttons. The LED goes out while the macro waits between lines. This only works on boards that have their own LED, such as the Raspberry Pi Pico. |
+
+## Setting up a macro
+
+![An empty macro with nothing set up yet](../assets/images/gpc-macros-setup.png)
+
+1. Click one of the macros in the list on the left.
+2. Turn on `Enabled`.
+3. Type a name in `Macro Name`, such as `XP Farm`. The name shows in the list on the left and in the [Mini Menu](../mini-menu.mdx#macros). You can leave it blank, but a name makes your macros easier to tell apart.
+4. Choose a `Macro Activation Type`. `Press` plays the macro once, `Hold Repeat` plays it over and over while you hold the button and `Toggle` starts it with one press and stops it with the next.<br />See [Activation type](#activation-type).
+5. Add your inputs in the [Editor](#editor).
+6. Choose what starts the macro. Either set a pin to `Macro 1` to `Macro 6` in GPIO Pin Mapping or turn on `Use Macro Button + Gamepad Button to Trigger` and pick a button.<br />See [Starting a macro](#starting-a-macro).
+7. Click `Save`.
+
+:::note A macro needs a pin
+
+Macros only work when at least one pin is set to a macro action in [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx#actions). A macro that uses the `Macro Button` still needs a pin set to `Macro Button`.
+
+:::
+
+## Macro settings {#macro-options}
+
+![A macro set to Toggle that uses the Macro Button and R1](../assets/images/gpc-macros-macro.png)
+
+<a id="label"></a>
+<a id="activate"></a>
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Enabled` | Turns the macro on or off. You can also turn macros on and off from the [Mini Menu](../mini-menu.mdx#macros). |
+| `Macro Name` | A name for the macro. It is shown in the list on the left and in the Mini Menu. A macro with no name is called `Macro 1`, `Macro 2` and so on. Short names work best. |
+| `Macro Activation Type` | How the macro starts, repeats and stops.<br />See [Activation type](#activation-type). |
+| `Interruptible (User Input Cancels the Macro)` | Pressing any button stops the macro.<br />See [Interruptible and Exclusive](#interruptible-and-exclusive). |
+| `Exclusive (Cannot Be Switched to Another Macro)` | Your own presses are ignored while the macro runs. This can only be changed when `Interruptible` is off.<br />See [Interruptible and Exclusive](#interruptible-and-exclusive). |
+| `Use Macro Button + Gamepad Button to Trigger` | Starts the macro with the `Macro Button` and a gamepad button instead of its own pin.<br />See [Starting a macro](#starting-a-macro). |
+| `Button Assignment` | The gamepad button to press with the `Macro Button`. Only shown when `Use Macro Button + Gamepad Button to Trigger` is on. |
+
+:::note One macro at a time
+
+Only one macro runs at a time. If the running macro is `Interruptible`, starting another macro stops it and the new macro runs instead.
+
+:::
+
+### Activation type
+
+<a id="uses-button"></a>
+
+<a id="trigger-mode"></a>
+
+| Type | What it does |
+| :--- | :----------- |
+| `Press` | Plays the macro once. Pressing again while it plays does nothing. |
+| `Hold Repeat` | Plays the macro while you hold the button and starts it again from the top when it ends. It stops as soon as you let go. |
+| `Toggle` | Press once to start the macro. It plays over and over until you press again. |
+
+:::note
+
+A macro that stops for any reason starts from its first line the next time.
+
+:::
+
+### Interruptible and Exclusive
+
+<a id="interruptible"></a>
+<a id="exclusive"></a>
+
+These two settings choose what happens when you press buttons while a macro is running.
+
+| Interruptible | Exclusive | While the macro runs |
+| :------------ | :-------- | :------------------- |
+| On | Can't be changed | Pressing any button stops the macro. |
+| Off | On | Your presses are ignored until the macro ends. |
+| Off | Off | Your presses are added to the macro's presses. |
+
+For a macro that uses the `Macro Button`, the button you press with it does not count, so holding it does not stop the macro.
+
+## Editor
+
+<a id="macro-input-line-editor"></a>
+
+The `Editor` tab is where you build the macro. Each line is one step and the macro plays the lines from top to bottom.
+
+| Part of the line | What it does |
+| :--------------- | :----------- |
+| Duration | How long the buttons on this line are held. |
+| Buttons | The buttons and directions pressed on this line. Pick one from the box and a new empty box appears so you can add another. Set a box to `None` to take that button off. |
+| `release and wait` | How long nothing is pressed after the buttons let go, before the next line starts. |
+| `✕` | Deletes the line. |
+
+Click `Add Input +` to add a line. A new line holds nothing for 1 frame. A line with no buttons is a pause.
+
+The buttons you can pick are `B1` to `B4`, `L1`, `R1`, `L2`, `R2`, `S1`, `S2`, `L3`, `R3`, `A1` to `A4`, `Up`, `Down`, `Left`, `Right` and `E1` to `E12`. They use the names from the button label menu in the [menu bar](./00-home.mdx#menu-bar).
+
+:::note What macros can't do
+
+Macros can only press buttons and directions. Analog values, such as the analog sticks and analog triggers, are not part of macros at the moment. Neither are add-ons or hotkeys, so a macro cannot turn on an add-on or use a hotkey.
+
+:::
+
+### Show Frames {#show-frames}
+
+![A macro with Show Frames turned on](../assets/images/gpc-macros-show-frames.png)
+
+Turn on `Show Frames (1 Frame = 16.666 ms)` to enter times in frames instead of milliseconds. A frame is 1/60 of a second. This only changes how the times are shown, not how the macro plays.
+
+## Advanced
+
+<a id="advanced-macro-input-line-editor"></a>
+
+![The Advanced tab showing a macro as text](../assets/images/gpc-macros-advanced.png)
+
+The `Advanced` tab shows the macro's lines as text, so you can copy a macro to share it or paste in one someone has shared with you. Pasting replaces all the lines in the macro. The green tick shows the text is valid.
+
+:::tip
+
+Paste a whole macro in at once, then check it in the `Editor` tab.
+
+Making changes is easier in the `Editor` tab than typing in this box.
+
+If you are writing a macro from scratch as text, write it in another program, such as a text editor, then paste it in. Typing straight into this box does not work well.
+
+:::
+
+Each line is written as `{"buttonMask":1,"duration":50000,"waitDuration":500000}`.
+
+- `duration` and `waitDuration` are in microseconds. 1000 is 1 ms and 1000000 is 1 second.
+- `buttonMask` is the buttons on the line, added together from the values below. For example, `B1` and `Down` is 1 + 131072 = 131073.
+
+<details>
+<summary>Show the value of every button</summary>
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "flex-start"}}>
+<div>
+
+| Direction | Value |
+| :----- | ----: |
+| `Up` | 65536 |
+| `Down` | 131072 |
+| `Left` | 262144 |
+| `Right` | 524288 |
+
+</div>
+<div>
+
+| Button | Value |
+| :----- | ----: |
+| `B1` | 1 |
+| `B2` | 2 |
+| `B3` | 4 |
+| `B4` | 8 |
+| `L1` | 16 |
+| `R1` | 32 |
+| `L2` | 64 |
+| `R2` | 128 |
+| `S1` | 256 |
+| `S2` | 512 |
+| `L3` | 1024 |
+| `R3` | 2048 |
+| `A1` | 4096 |
+| `A2` | 8192 |
+| `A3` | 16384 |
+| `A4` | 32768 |
+
+</div>
+<div>
+
+| Extra button | Value |
+| :----- | ----: |
+| `E1` | 1048576 |
+| `E2` | 2097152 |
+| `E3` | 4194304 |
+| `E4` | 8388608 |
+| `E5` | 16777216 |
+| `E6` | 33554432 |
+| `E7` | 67108864 |
+| `E8` | 134217728 |
+| `E9` | 268435456 |
+| `E10` | 536870912 |
+| `E11` | 1073741824 |
+| `E12` | 2147483648 |
+
+</div>
+</div>
+
+</details>
+
+## Starting a macro
+
+There are two ways to start a macro. You can mix them, so some macros have their own pin and others use the `Macro Button`.
+
+| Way | How to set it up |
+| :-- | :--------------- |
+| Its own pin | In [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx#actions), set a pin to `Macro 1` to `Macro 6`. Pressing the button on that pin starts the macro. |
+| `Macro Button` and a gamepad button | Set a pin to `Macro Button` in GPIO Pin Mapping. Then turn on `Use Macro Button + Gamepad Button to Trigger` for the macro and pick a `Button Assignment`. Hold the `Macro Button` and press that button to start the macro. Each button can only start one macro, so buttons used by other macros are not listed. |
+
+Pin actions are part of your [profile](./02-gpio-pin-mapping.mdx#profiles), so a macro pin only works in the profiles where it is set.
+
+## Related settings
+
+- [Focus Mode](../add-ons/focus-mode.mdx) can stop macros from starting while it is on, with its `Lock Macro` setting.
+- The status bar on your [display](./07-display-configuration.mdx#status-bar-layout) shows `M` when a pin is set to a macro action.
+- The [Mini Menu](../mini-menu.mdx#macros) can turn each macro on or off without Web Configuration.

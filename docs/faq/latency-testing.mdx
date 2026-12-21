@@ -1,0 +1,63 @@
+---
+title: Latency Testing
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "How the GP2040-CE input latency numbers are measured, and how to run the same tests yourself."
+---
+
+# Latency Testing
+
+This page explains how we measure input latency for each GP2040-CE release, so you can see exactly where the numbers come from and run the same tests yourself. Small differences may occur from run to run. If you get remarkably different results, please let us know on [Discord](https://discord.gg/k2pxhke7q8).
+
+The latest results are on the [Home](/#performance) page.
+
+## Method
+
+We follow the method described on [inputlag.science](https://inputlag.science/controller/methodology). A test board presses a button on the controller through a wire, and measures how long it takes for that press to arrive over USB. All tests use the firmware's default polling rate of 1000 Hz (1 ms).
+
+## Test setup
+
+| Part | What it does |
+| :--- | :----------- |
+| Arduino MEGA 2560 | Runs the test sketch and records the results. |
+| USB Host Shield for Arduino | Fitted on top of the Arduino. The controller plugs into its USB port. |
+| [RP2040 Advanced Breakout Board v5.4E Passthrough Edition](https://github.com/OpenStickCommunity/Hardware/tree/main/Boards/GP2040-CE%20Official%20Boards/RP2040%20Advanced%20Breakout%20Board/RP2040%20Advanced%20Breakout%20Board%20-%20Passthrough) | The controller being tested, running GP2040-CE. |
+| USB-C to USB-A cable, about 1 m (3.3 ft) | Connects the controller to the USB Host Shield. |
+| USB-C to USB-B cable, about 1 m (3 ft) | Connects the Arduino to a computer, to read the results. |
+| Female to female DuPont wire | Connects pin 7 on the USB Host Shield to pin 19 on the breakout board's 20-pin header, which is `Up` by default. |
+
+No other wires or cables are needed. To read the results, use any serial monitor program on the computer. We use CoolTerm, because it makes it easy to copy the results.
+
+## Test sketch
+
+We use an optimized version of the USB Lag sketch. You can [download our copy](https://raw.githubusercontent.com/OpenStickCommunity/Site/main/latency_testing/usblag_optimized.ino), or get it from [FeralAI's original repository](https://github.com/FeralAI/usblag_optimized).
+
+Compared with the original sketch, this version:
+
+- Has a tighter input loop with less overhead. Its results are about 0.1 ms faster than the original sketch and very close to the [MiSTer Input Latency Tester](https://github.com/misteraddons/inputlatency).
+- Shows the results straight after a test, when you press `=`.
+
+## How the results are worked out
+
+Each run of the sketch sends 1,000 inputs and measures the latency of each one. Results can vary slightly from one run to the next, so for each release we:
+
+1. Run the sketch 10 times in a row, for 10,000 inputs in total.
+2. Take the average of each run, then average those 10 averages to get the overall average.
+3. Use the single fastest input from all 10 runs as the minimum, and the single slowest input as the maximum.
+
+The 10 runs are always done back to back, and every run is counted. We never leave out a run, because that would make the average look better than it really is.
+
+## Full results
+
+The full results for each release are in spreadsheets in the [latency testing folder](https://github.com/OpenStickCommunity/Site/tree/main/latency_testing) on GitHub:
+
+- [v0.7.12](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.12.xlsx)
+- [v0.7.11](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.11.xlsx)
+- [v0.7.10](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.10.xlsx)
+- [v0.7.9](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.9.xlsx)
+- [v0.7.8](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.8.xlsx)
+- [v0.7.7](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.7.xlsx)
+- [v0.7.6](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.6.xlsx)
+- [v0.7.5 and earlier](https://github.com/OpenStickCommunity/Site/raw/main/latency_testing/GP2040-CE_Firmware_Latency_Test_Results_v0.7.5_and_before.xlsx)

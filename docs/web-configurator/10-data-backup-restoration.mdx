@@ -1,0 +1,68 @@
+---
+title: Data Backup and Restoration
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Back up your GP2040-CE settings to a file and restore them later."
+---
+
+# Data Backup and Restoration
+
+![GP2040-CE Web Configurator Data Backup and Restoration page](../assets/images/gpc-backup-and-restore.png)
+
+The Data Backup and Restoration page saves your controller's settings to a file on your computer and loads them back in later. It is a good idea to make a backup before you update the firmware, reset your settings or try something new.
+
+To open it, click `Configuration` in the menu bar, then `Data Backup and Restoration`.
+
+:::note Backups and firmware versions
+
+Backups are made to be restored on the same version of GP2040-CE they were made on. A backup may work on a different version but this is not guaranteed. Some settings may not restore or may not work as expected.
+
+For example, pin mappings from backups made before GP2040-CE v0.7.6 have no effect when you restore them. Set up your pins again in [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx) instead.
+
+:::
+
+## What is in a backup
+
+You choose what to back up and restore by ticking the boxes. All of them are ticked to start with. You do not have to back up everything, but most people do.
+
+| Option | What it covers |
+| :----- | :------------- |
+| `Display` | Your [display settings](./07-display-configuration.mdx), apart from the splash image. |
+| `Splash Image` | Your [splash image](./07-display-configuration.mdx#custom-splash-screen). |
+| `Gamepad` | Your [gamepad settings](./01-settings.mdx#gamepad-settings), such as input mode, SOCD and D-pad mode and your [hotkeys](./01-settings.mdx#hotkey-settings). |
+| `Keyboard Mappings` | Your [keyboard mapping](./01-settings.mdx#keyboard-mapping) for the first profile. |
+| `LED` | Your [LED settings](./05-led-configuration.mdx). |
+| `LED Animations` | Your [LED profiles](./05-led-configuration.mdx#led-profiles), animations and [colors](./05-led-configuration.mdx#colors). |
+| `LED Layout` | Your [LED layout](./05-led-configuration.mdx#layout-editor): where each RGB LED sits on your controller. |
+| `Macro Mappings` | Your [macros](./09-macros.mdx). |
+| `Pin Mappings` | Your [pin mapping](./02-gpio-pin-mapping.mdx) for the first profile. |
+| `Profile Mappings` | Your other [profiles](./02-gpio-pin-mapping.mdx#profiles), with their names and pin mappings. |
+| `Profile Keyboard Mappings` | The [keyboard mapping](./01-settings.mdx#keyboard-mapping) for your other profiles. |
+| `Hall Effect Trigger` | Your [Hall Effect trigger](../add-ons/hall-effect-trigger.mdx) calibration. |
+| `Add-Ons` | Your [add-on settings](./08-add-ons-configuration.mdx). |
+
+## Backup To File
+
+![Backup To File section](../assets/images/gpc-backup.png)
+
+1. Tick the settings you want to back up.
+2. Click `Save`.
+
+Your browser downloads a file called `gp2040ce_backup_` followed by the date and time, such as `gp2040ce_backup_20261209153000000.gp2040`. Keep it somewhere safe.
+
+## Restore From File
+
+![Restore From File section](../assets/images/gpc-restore.png)
+
+1. Tick the settings you want to restore.
+2. Click `Load` and choose your `.gp2040` backup file.
+
+The settings you ticked are saved to your controller straight away, so there is no separate `Save` button. Only the settings that are both ticked and in the file are changed. Everything else stays as it is.
+
+:::caution Restore backups on the same kind of controller
+
+A backup holds the pin mapping for the controller it came from. Restoring `Pin Mappings` or `Profile Mappings` onto a different board can leave your buttons on the wrong pins. To move settings to a different controller, untick those two.
+
+:::

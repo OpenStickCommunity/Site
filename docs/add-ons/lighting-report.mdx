@@ -1,0 +1,53 @@
+---
+sidebar_position: 18
+title: Lighting Report
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Let lighting software set the color of each RGB LED on your GP2040-CE controller through standard HID values."
+---
+
+# Lighting Report
+
+![Lighting Report Configuration add-on](../assets/images/gpc-add-ons-lighting-report.png)
+
+The Lighting Report add-on lets lighting software on your PC set the color of each of your controller's [RGB LEDs](../rgb-leds.mdx). It uses standard HID values, with a red, green and blue value for each light, so it works with software that can drive lights this way.
+
+Each value is named after its light and color, such as `B1 R` for the red of the light on `B1`. Lights that are not on a button are named `Turbo`, `Player 1`, `Case 1` and so on.
+
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Lighting Report Configuration` and turn on `Enabled`. Click `Save` at the bottom of the page.
+
+## Settings {#web-configurator-options}
+
+| Setting | What it does |
+| :------ | :----------- |
+| `XInput Lighting` | When Lighting Report works in `XInput` mode. See the table below. |
+
+| XInput Lighting | What it does |
+| :-------------- | :----------- |
+| `Auto (console detected at plug-in)` | Your controller starts as a normal XInput controller. If it finds it is plugged into a PC, it turns on Lighting Report after a few seconds. On a console it stays a normal controller. This is the default. |
+| `Always On (PC-only identity)` | Lighting Report is on as soon as you plug in. This only works on a PC, not on a console. |
+| `Off (stock identity, console-safe)` | Lighting Report is off in `XInput` mode. |
+
+`Keyboard`, `Generic HID` and `SInput` modes always have Lighting Report while the add-on is on. Console modes never do.
+
+## How the lights behave
+
+- Your animation shows until the software sends its first colors. From then on your controller shows the software's colors until USB sleeps, is unplugged or resets.
+- Lights the software does not set are off.
+- Your controller's brightness setting still applies.
+- If a [Host Lighting](./host-lighting/host-lighting.mdx) app takes over, its lighting shows on top.
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+- RGB LEDs set up in [LED Configuration](../web-configurator/05-led-configuration.mdx).
+- Lighting software that drives lights through HID output values.
+
+## Notes {#miscellaneous-notes}
+
+- Lighting Report does not need the [Host Lighting](./host-lighting/host-lighting.mdx) add-on. Host Lighting is for apps that want more control, such as reading your board's layout and settings.
+- Only the first 79 lights have names. Lights after that still work.

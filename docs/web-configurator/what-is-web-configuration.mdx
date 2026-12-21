@@ -1,0 +1,62 @@
+---
+title: What is Web Configuration?
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "What the GP2040-CE Web Configurator is, how it works and what you can change with it."
+---
+
+# What is Web Configuration?
+
+Web Configuration is a local website that runs directly on your GP2040-CE device. You open it in a web browser on a [compatible](./web-configurator.mdx#which-devices-work) computer, phone or tablet that your controller is plugged into. Web Configuration lets you change the settings on your device, from which button is on which pin to how the LEDs, display and add-ons behave and much more.
+
+## How it works
+
+The Web Configurator is built into the firmware, so there is nothing to download or install.
+
+When you start your controller in Web Config mode, it connects to your computer over the USB cable as a small network device. The Web Configurator runs on the controller itself, and you open it in your web browser like a website. See [Accessing Web Configuration](./web-configurator.mdx) for more information on how to open it.
+
+- **No internet connection is needed.** Everything happens between your computer and the controller.
+- **Your settings are stored on the controller.** They are not sent anywhere, and they go with the controller to any system you plug it into.
+- **We do not collect any information.** If your computer has an internet connection, the Web Configurator only checks GitHub to see if a newer release is available.
+
+:::tip
+
+While it is in Web Config mode, your controller does not work as a controller.
+
+:::
+
+## Summary of what you can change in Web Configuration
+
+Web Configuration is split into pages, each covering one part of your controller. Here is what each page is for:
+
+| Page | What it is for |
+| :--- | :------------- |
+| [Home](./00-home.mdx) | Your firmware version, information about the build, your board, memory stats and whether a newer release is available. |
+| [Settings](./01-settings.mdx) | Input modes, D-pad and SOCD modes, hotkeys and other general settings. |
+| [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx) | Which button or action is on each pin, and your input profiles. |
+| [Boot Mode Configuration](./boot-mode-configuration.mdx) | Which pins to hold while plugging in to start an input mode, Web Config mode or BOOTSEL mode, and which profile each input mode starts with. |
+| [Peripheral Mapping](./03-peripheral-mapping.mdx) | The GPIO pins used for I2C and SPI peripherals (such as a display) and for a USB host port. |
+| [LED Configuration](./05-led-configuration.mdx) | Your RGB LEDs, LED profiles, RGB player LEDs and RGB turbo LED. |
+| [Display Configuration](./07-display-configuration.mdx) | Your display settings, button layouts, the status bar, input history, splash image and splash text, display screen saver and display sleep. |
+| [Add-Ons Configuration](./08-add-ons-configuration.mdx) | Turning on and setting up add-ons, such as turbo and analog sticks. |
+| [Macros Configuration](./09-macros.mdx) | Button sequences you can play back with one press. |
+| [Data Backup and Restoration](./10-data-backup-restoration.mdx) | Backing up all of your settings to a file and restoring settings from a file. |
+| [Reset Settings](./11-reset-settings.mdx) | Restoring every setting to its default value based on the board configuration. |
+
+:::note Languages
+
+Thanks to translations from members of the community, we are happy to offer partial or full Web Configuration translations in Japanese, Simplified Chinese, Korean, German, Spanish, French, Brazilian Portuguese and Turkish.
+
+:::
+
+## Saving your changes
+
+Each page has a `Save` button. Your changes are only kept once you click it, and they take effect after you restart the controller.
+
+:::tip
+
+Before making big changes, use [Data Backup and Restoration](./10-data-backup-restoration.mdx) to save a copy of your settings. If something goes wrong, you can load it back.
+
+:::

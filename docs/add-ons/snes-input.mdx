@@ -1,10 +1,11 @@
 ---
+sidebar_position: 14
 title: SNES Input
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to use various NES and SNES controllers/peripherals in conjunction with GP2040-CE to send inputs to supported systems"
+# pagination_next: null
+# pagination_prev: null
+description: "Use an NES controller, SNES controller or Super NES Mouse with your GP2040-CE controller."
 ---
 
 import InputLabelSelector, {
@@ -13,72 +14,72 @@ import InputLabelSelector, {
 
 # SNES Input
 
-Select the button labels to be displayed in the usage guide:
+![SNES Extension Configuration add-on](../assets/images/gpc-add-ons-snespad-input.png)
+
+The SNES Input add-on lets you plug an NES controller, SNES controller or Super NES Mouse into your controller. GP2040-CE reads it and sends its presses in whichever [input mode](../web-configurator/01-settings.mdx#input-mode-settings) you use, so you can play with an original pad on a modern system. Your controller finds out which of the three is plugged in by itself.
+
+To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `SNES Extension Configuration`, turn on `Enabled` and set the three pins. Click `Save` at the bottom of the page.
+
+## Settings {#web-configurator-options}
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Clock GPIO Pin` | The pin wired to the controller's `CLOCK` line. |
+| `Latch GPIO Pin` | The pin wired to the controller's `LATCH` line. |
+| `Data GPIO Pin` | The pin wired to the controller's `DATA` line. |
+
+The add-on only starts once all three pins are set.
+
+## Button mapping
+
+Select the button labels to show in this table:
 
 <InputLabelSelector />
 <br />
 
-Purpose: This add-on is intended to allow you to use a GP2040-CE as an adapter to connect an NES controller, SNES controller, or a Super NES Mouse to supported systems.
+| GP2040-CE | NES | SNES | Super NES Mouse |
+| :-------- | :-- | :--- | :-------------- |
+| <Hotkey buttons={["Up"]}/> | Up | Up | |
+| <Hotkey buttons={["Down"]}/> | Down | Down | |
+| <Hotkey buttons={["Left"]}/> | Left | Left | |
+| <Hotkey buttons={["Right"]}/> | Right | Right | |
+| <Hotkey buttons={["B1"]}/> | B | B | Left click |
+| <Hotkey buttons={["B2"]}/> | A | A | Right click |
+| <Hotkey buttons={["B3"]}/> | | Y | |
+| <Hotkey buttons={["B4"]}/> | | X | |
+| <Hotkey buttons={["L1"]}/> | | L | |
+| <Hotkey buttons={["R1"]}/> | | R | |
+| <Hotkey buttons={["S1"]}/> | Select | Select | |
+| <Hotkey buttons={["S2"]}/> | Start | Start | |
+| Left analog stick | | | Mouse movement |
 
-![GP2040-CE Configurator - SNES Input](../assets/images/gpc-add-ons-snespad-input.png)
+The pad's buttons are added to your controller's own buttons, so you can use both at once.
 
-## Web Configurator Options
+## What you need {#hardware}
 
-- `CLOCK Pin` - The GPIO pin used for SNES CLOCK.
-- `LATCH Pin` - The GPIO pin used for SNES LATCH.
-- `DATA Pin` - The GPIO pin used for SNES DATA.
+<a id="miscellaneous-notes"></a>
 
-Supported controller types and their mapping is as follows:
+<a id="requirements"></a>
+<a id="installation"></a>
 
-| GP2040                        | NES    | SNES   | Super NES Mouse |
-| ----------------------------- | ------ | ------ | --------------- |
-| <Hotkey buttons={["Up"]}/>    | Up     | Up     |                 |
-| <Hotkey buttons={["Down"]}/>  | Down   | Down   |                 |
-| <Hotkey buttons={["Left"]}/>  | Left   | Left   |                 |
-| <Hotkey buttons={["Right"]}/> | Right  | Right  |                 |
-| <Hotkey buttons={["B1"]}/>    | B      | B      | Left Click      |
-| <Hotkey buttons={["B2"]}/>    | A      | A      | Right Click     |
-| <Hotkey buttons={["B3"]}/>    |        | Y      |                 |
-| <Hotkey buttons={["B4"]}/>    |        | X      |                 |
-| <Hotkey buttons={["L1"]}/>    |        | L      |                 |
-| <Hotkey buttons={["R1"]}/>    |        | R      |                 |
-| <Hotkey buttons={["L2"]}/>    |        |        |                 |
-| <Hotkey buttons={["R2"]}/>    |        |        |                 |
-| <Hotkey buttons={["S1"]}/>    | Select | Select |                 |
-| <Hotkey buttons={["S2"]}/>    | Start  | Start  |                 |
-| <Hotkey buttons={["A1"]}/>    |        |        |                 |
-| `Analog`                      |        |        | Mouse Movement  |
+An SNES extension cable with its wires cut and stripped, or a controller wired straight to your board. NES controllers need an NES extension cable instead.
 
-## Hardware
+![SNES controller cable connector pinout](../assets/images/gpc-add-ons-snespad-input-pinout.svg)
 
-### Requirements
+The pinout above shows the plug on the controller's cable, looking into it. For more detail see [Super Nintendo Entertainment System: pinouts & protocol](https://www.repairfaq.org/REPAIR/F_SNES.html).
 
-SNES extension cable with individual wires, or just directly wire from the controller.
-
-### Installation
-
-![GP2040-CE Configurator - SNES Controller Cable Connector Pinout](../assets/images/gpc-add-ons-snespad-input-pinout.svg)
-
-Please refer to the SNES Controller cable connector pinout found on [Super Nintendo Entertainment System: pinouts & protocol](https://www.repairfaq.org/REPAIR/F_SNES.html). The orientation of this pinout is looking back "into" the connector on the CABLE.
+| SNES pin | Your controller |
+| :------: | :-------------- |
+| 1 | VBUS (5V) |
+| 2 | `Clock GPIO Pin` |
+| 3 | `Latch GPIO Pin` |
+| 4 | `Data GPIO Pin` |
+| 5 | Not connected |
+| 6 | Not connected |
+| 7 | Ground |
 
 :::caution
 
-Extension wire colors are inconsistent, so it's best to test continuity.
+Extension cable wire colors are not the same from one cable to the next. Check each wire with a multimeter before you solder it.
 
 :::
-
-Connect the SNES pins to the GPIO pins on the RP2040 board following this table.
-
-| SNES Pin | Pin on RP2040 Board          |
-| :------: | ---------------------------- |
-|    1     | VBUS                         |
-|    2     | `CLOCK Pin` in web interface |
-|    3     | `LATCH Pin` in web interface |
-|    4     | `DATA Pin` in web interface  |
-|    5     | No connection                |
-|    6     | No connection                |
-|    7     | Ground                       |
-
-## Miscellaneous Notes
-
-None.

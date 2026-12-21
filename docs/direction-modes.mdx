@@ -1,0 +1,106 @@
+---
+title: Direction Modes
+# pagination_next: null
+# pagination_prev: null
+description: "How GP2040-CE sends your directions: as a D-pad or an analog stick, with the axes swapped or limited to 4 directions."
+---
+
+import OledScreen from "@site/src/components/OledScreen";
+
+# Direction Modes
+
+These settings change how your direction buttons are sent: as a D-pad or an analog stick, with the axes swapped or limited to 4 directions.
+
+## D-Pad mode
+
+Your direction buttons can be sent as a D-pad or as an analog stick. Pick the one the game reads for what you want to do. GP2040-CE uses `D-Pad` by default.
+
+| Mode           | Sent as                | Status bar | Use it for                                                                   |
+| :------------- | :--------------------- | :--------- | :--------------------------------------------------------------------------- |
+| `D-Pad`        | The D-pad              | `D`        | Most games: menus, 2D games and fighting games.                              |
+| `Left Analog`  | The left analog stick  | `L`        | Games that only move with the left stick, like many 3D games.                |
+| `Right Analog` | The right analog stick | `R`        | Games that use the right stick for something you want, like the camera or aiming. |
+
+Good to know:
+
+- In `Left Analog` and `Right Analog`, the stick is always pushed all the way. There are no half pushes, so in a game where a small push means walk and a full push means run, you always run. A diagonal pushes the stick into the corner.
+- In `Left Analog` and `Right Analog`, your direction buttons do not send the D-pad at all. If the game uses the D-pad for something else, like menus or switching items, you can't reach it. A pin set to `Digital/D-Pad Up`, `Down`, `Left` or `Right` in Pin Mapping always sends the D-pad, whatever the D-pad mode is.
+
+### Changing the D-pad mode
+
+| Where                                                                                       | What it does                                                                                                            |
+| :------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------- |
+| [Settings > Gamepad Settings](./web-configurator/01-settings.mdx)                | `D-Pad Mode` sets the D-pad mode.                                                                                       |
+| [Mini Menu](./mini-menu.mdx)                                                                | `D-Pad Mode` switches the mode from the OLED display.                                                                   |
+| [Hotkeys](./hotkeys.mdx#d-pad-mode)                                                         | `Dpad Digital`, `Dpad Left Analog` and `Dpad Right Analog` switch the mode. Saved, so it stays after a restart.         |
+| [Pin Mapping (buttons and switches)](./web-configurator/02-gpio-pin-mapping.mdx) | A button or switch set to `D-Pad Mode: D-Pad`, `D-Pad Mode: Left Stick` or `D-Pad Mode: Right Stick` uses that mode while it is held. |
+
+![GP2040-CE Configurator - D-Pad Mode and 4-Way Joystick Mode](./assets/images/gpc-settings-dpad-mode.png)
+
+The OLED status bar shows the active D-pad mode:
+
+<OledScreen src={require("./assets/images/oled/oled-dpad-digital.png").default} alt="Button screen with D in the status bar" caption="D: D-Pad" />
+<OledScreen src={require("./assets/images/oled/oled-dpad-left-analog.png").default} alt="Button screen with L in the status bar" caption="L: Left Analog" />
+<OledScreen src={require("./assets/images/oled/oled-dpad-right-analog.png").default} alt="Button screen with R in the status bar" caption="R: Right Analog" />
+
+## Invert Axis
+
+`Invert X Axis` swaps Left and Right. `Invert Y Axis` swaps Up and Down. Each one can be on or off by itself.
+
+**In a game:** use these when a game or a setup needs a direction the other way round, without changing your button layout. For example, `Invert Y Axis` can give a game inverted up and down controls when the game itself has no setting for it.
+
+There is no Pin Mapping action for inverting X or Y. Turn it on or off with the [Mini Menu](./mini-menu.mdx#options-in-the-mini-menu), or with a hotkey set up in [Hotkey Settings](./hotkeys.mdx#setting-up-hotkeys):
+
+| Where                                    | What it does                                                                               |
+| :--------------------------------------- | :----------------------------------------------------------------------------------------- |
+| [Mini Menu](./mini-menu.mdx)             | `Invert Axis` turns invert on or off for the X axis, the Y axis or both.                  |
+| [Hotkeys](./hotkeys.mdx#direction-modes) | `Invert X Axis` and `Invert Y Axis` turn it on or off. Saved, so it stays after a restart. |
+
+:::tip
+
+If your directions are suddenly the wrong way round, invert is most likely on. Turn it off in the Mini Menu, or press the same hotkey again.
+
+:::
+
+## 4-Way Joystick Mode
+
+Only Up, Down, Left and Right are sent, never a diagonal. When you hold two directions, the one pressed last wins. Let go of it and the direction still held comes back.
+
+**In a game:** use it for any game that does not support diagonals. Most of these are older games, like arcade maze games made for 4-way sticks. In those games a diagonal can make your character stop at a corner or turn the wrong way. With 4-way mode, only one direction is sent at a time, so the game always gets a direction it understands.
+
+### Changing 4-way mode
+
+| Where                                                                                       | What it does                                                                                       |
+| :------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------- |
+| [Settings > Gamepad Settings](./web-configurator/01-settings.mdx)                | `4-Way Joystick Mode` turns it on or off.                                                          |
+| [Mini Menu](./mini-menu.mdx)                                                                | `4-Way Mode` turns it on or off.                                                                   |
+| [Hotkeys](./hotkeys.mdx#direction-modes)                                                    | `Toggle 4-Way Joystick Mode`, `Enable 4-Way Joystick Mode` and `Disable 4-Way Joystick Mode`. Saved, so it stays after a restart. |
+| [Pin Mapping (buttons and switches)](./web-configurator/02-gpio-pin-mapping.mdx) | A button or switch set to `Toggle 4-Way Mode` flips 4-way mode while it is held: on if it was off, off if it was on. |
+
+### Dual Directional Input
+
+The [Dual Directional Input](./add-ons/dual-direction-input.mdx) add-on has its own 4-way setting, `Dual Directional 4-Way Joystick Mode`, for its directions. It can also be changed with `DDI 4-Way Mode` in the Mini Menu and the `Toggle DDI 4-Way Joystick Mode` hotkey.
+
+## The order directions are handled in
+
+When you press a direction, GP2040-CE passes it through these steps, in this order. Each step works on what the step before it sent.
+
+| Step | Setting                                     | What it does                                                      |
+| :--- | :------------------------------------------ | :---------------------------------------------------------------- |
+| 1    | [Invert Axis](#invert-axis)                 | Swaps Left and Right, Up and Down or both.                       |
+| 2    | [4-Way Joystick Mode](#4-way-joystick-mode) | Keeps only one direction.                                         |
+| 3    | [SOCD cleaning](./socd-cleaning.mdx)        | Decides what happens when opposite directions are held.           |
+| 4    | [D-Pad mode](#d-pad-mode)                   | Sends the result as the D-pad, the left stick or the right stick. |
+
+**Examples:**
+
+- **Invert comes before SOCD cleaning.** With `Invert Y Axis` and `Up Priority` both on, your Down button sends Up. Hold Up and Down together and Up still wins, so it is your Down button that gets priority.
+- **4-way comes before SOCD cleaning.** With 4-way mode on, only one direction ever reaches SOCD cleaning, so the SOCD mode makes no difference. Hold Left, then press Right, and you get Right, the direction pressed last.
+- **SOCD cleaning comes before the D-pad mode.** In `Left Analog` or `Right Analog`, a stick can't point two opposite ways at once. With `Cleaning Off`, holding Left and Right puts the stick in the middle, the same as `Neutral`.
+- **Invert works in every D-pad mode.** With `Invert X Axis` on in `Left Analog`, your Left button pushes the stick right.
+
+:::note
+
+Pins set to `Digital/D-Pad Up`, `Down`, `Left` or `Right` in Pin Mapping skip invert and 4-way mode. In `Left Analog` and `Right Analog` they also skip SOCD cleaning, and are sent straight to the D-pad.
+
+:::

@@ -1,128 +1,121 @@
 ---
+sidebar_position: 13
 title: Wii Extensions
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to use various Wii controllers in conjunction with GP2040-CE to send inputs to supported systems"
+# pagination_next: null
+# pagination_prev: null
+description: "Use a Wii Nunchuk, Classic Controller, Guitar, Drums, Turntable or Taiko drum with your GP2040-CE controller."
 ---
 
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
-import InputTable from "../snippets/_input-table.mdx";
 
 # Wii Extensions
 
-Purpose: This add-on is intended to allow you to use various Wii controllers (e.g. Nunchuck, Classic Wii Controller, Guitar, Drums, Turntable, and Taiko) with GP2040-CE to be used with GP2040-CE supported systems.
+![Wii Extension add-on with the Nunchuk tab open](../assets/images/gpc-add-ons-wii-extensions.png)
+
+The Wii Extensions add-on lets you plug in the controllers that normally plug into the bottom of a Wii Remote, such as the Nunchuk, the Classic Controller and the Guitar Hero guitar. GP2040-CE reads it over I2C and sends its presses in whichever [input mode](../web-configurator/01-settings.mdx#input-mode-settings) you use. You choose what each of its buttons and sticks does.
 
 :::note
 
-The Wii Extensions add-on is not meant to work with Wii consoles.
+This add-on is for using Wii controllers with the systems GP2040-CE supports. It does not make your controller work on a Wii.
 
 :::
 
-![GP2040-CE Configurator - Wii Extensions](../assets/images/gpc-add-ons-wii-extensions.png)
+To turn it on:
 
-## Web Configurator Options
+1. Turn on I2C and set its pins in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#i2c).
+2. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `Wii Extension` and turn on `Enabled`.
+3. Click `Save` at the bottom of the page.
 
-:::info GPIO Pin Assignment
+Your controller finds out which Wii controller is plugged in by itself and uses the settings from its tab.
 
-The SDA and SCL pins for I2C and speed are now configured in [`Configuration > Peripheral Mapping - I2C`](../web-configurator/menu-pages/03-peripheral-mapping.mdx#i2c).
+## Settings {#web-configurator-options}
 
-:::
+There is one tab for each kind of Wii controller. Each tab has two parts.
 
-- `I2C Block` - The block of I2C to use (i2c0 or i2c1).
+| Part | What it does |
+| :--- | :----------- |
+| `Digital` | Pick the button each of the Wii controller's buttons presses. |
+| `Analog` | Pick what each stick, trigger, slider or dial moves. |
 
-### Controller Specific Options
+| Analog option | Used for | What it does |
+| :------------ | :------- | :----------- |
+| `Left Analog`, `Right Analog` | Sticks | Moves the left or right analog stick. |
+| `D-Pad` | Sticks | Presses the D-pad directions as you push the stick. |
+| `Left Trigger`, `Right Trigger` | Triggers, sliders and dials | Presses the left or right analog trigger. |
+| `Left Analog X+ Axis` and the rest | Triggers, sliders and dials | Moves one half of one stick axis, such as the left stick to the right. |
+| `None` | All | Does nothing. |
 
-<Tabs groupId="wii-extenstions" defaultValue="Nunchuck">
-<TabItem value="Nunchuck" label="Nunchuck" default>
+Click `Save Controllers` to save the tabs. The `Save` button at the bottom of the page saves `Enabled` and the other add-ons.
 
-![GP2040-CE Configurator - Wii Nunchuck Settings](../assets/images/gpc-add-ons-wii-extensions-nunchuck.png)
+<a id="controller-specific-options"></a>
 
-![GP2040-CE Configurator - Wii Nunchuck Controller](../assets/images/wii-extension-controllers/nunchuck.svg)
+<Tabs groupId="wii-extensions" defaultValue="Nunchuk">
+<TabItem value="Nunchuk" label="Nunchuk" default>
 
-</TabItem>
-<TabItem value="Classic" label="Classic" default>
+![Nunchuk tab](../assets/images/gpc-add-ons-wii-extensions-nunchuck.png)
 
-:::note
-
-- Classic Controller support includes Classic, Classic Pro, and NES/SNES Mini Controllers.
-- Original Classic Controller L & R triggers are analog sensitive, where Pro triggers are not.
-
-:::
-
-![GP2040-CE Configurator - Wii Classic Controller Settings](../assets/images/gpc-add-ons-wii-extensions-classic.png)
-
-![GP2040-CE Configurator - Wii Classic Controller](../assets/images/wii-extension-controllers/classic.svg)
-
-</TabItem>
-<TabItem value="Guitar" label="Guitar" default>
-
-![GP2040-CE Configurator - Wii Guitar Settings](../assets/images/gpc-add-ons-wii-extensions-guitar.png)
-
-![GP2040-CE Configurator - Wii Guitar](../assets/images/wii-extension-controllers/guitar.svg)
+![Wii Nunchuk with its buttons labeled](../assets/images/wii-extension-controllers/nunchuck.svg)
 
 </TabItem>
-<TabItem value="Drums" label="Drums" default>
+<TabItem value="Classic" label="Classic">
 
-:::note
+![Classic tab](../assets/images/gpc-add-ons-wii-extensions-classic.png)
 
-Due to an accessory hardware issue, Drum & DJ turntable controllers may require hot-swapping from a Nunchuk or Classic controller before being usable.
+![Wii Classic Controller with its buttons labeled](../assets/images/wii-extension-controllers/classic.svg)
 
-:::
-
-![GP2040-CE Configurator - Wii Drums Settings](../assets/images/gpc-add-ons-wii-extensions-drums.png)
-
-![GP2040-CE Configurator - Wii Drums](../assets/images/wii-extension-controllers/drums.svg)
+The Classic tab is also used for the Classic Controller Pro and the NES and SNES Classic Mini controllers. The `L` and `R` triggers on the original Classic Controller are analog. On the Classic Controller Pro they are only on or off.
 
 </TabItem>
-<TabItem value="Turntable" label="Turntable" default>
+<TabItem value="Guitar" label="Guitar">
 
-![GP2040-CE Configurator - Wii Turntable Settings](../assets/images/gpc-add-ons-wii-extensions-turntable.png)
+![Guitar tab](../assets/images/gpc-add-ons-wii-extensions-guitar.png)
 
-![GP2040-CE Configurator - Wii Turntable](../assets/images/wii-extension-controllers/turntable.svg)
+![Wii guitar with its buttons labeled](../assets/images/wii-extension-controllers/guitar.svg)
 
 </TabItem>
-<TabItem value="Taiko" label="Taiko" default>
+<TabItem value="Drums" label="Drums">
 
-![GP2040-CE Configurator - Wii Taiko Settings](../assets/images/gpc-add-ons-wii-extensions-taiko.png)
+![Drums tab](../assets/images/gpc-add-ons-wii-extensions-drums.png)
 
-![GP2040-CE Configurator - Wii Taiko](../assets/images/wii-extension-controllers/taiko.svg)
+![Wii drums with their pads labeled](../assets/images/wii-extension-controllers/drums.svg)
+
+</TabItem>
+<TabItem value="Turntable" label="Turntable">
+
+![Turntable tab](../assets/images/gpc-add-ons-wii-extensions-turntable.png)
+
+![Wii DJ turntable with its buttons labeled](../assets/images/wii-extension-controllers/turntable.svg)
+
+</TabItem>
+<TabItem value="Taiko" label="Taiko">
+
+![Taiko tab](../assets/images/gpc-add-ons-wii-extensions-taiko.png)
+
+![Wii Taiko drum with its zones labeled](../assets/images/wii-extension-controllers/taiko.svg)
 
 </TabItem>
 </Tabs>
 
-Each of the options above uses the following GP2040 input labels for input mapping from controller to GP2040-CE.
+## What you need {#hardware}
 
-<InputTable />
+<a id="requirements"></a>
+<a id="installation"></a>
 
-### Requirements
+A way to connect the Wii controller's plug to your board. The easiest is a small breakout board, sold as a "Wiichuck adapter", that the plug slides into. You can also cut an extension cable.
 
-This add-on requires some way to connect to the following pins as needed from the controller to the GP2040-CE device.
+| Wii controller | Your controller |
+| :------------- | :-------------- |
+| `PWR` (may be labeled `+` or `VIN`) | 3.3V |
+| `GND` (may be labeled `-`) | Ground |
+| `SDA` (may be labeled `D`) | The `SDA` pin from Peripheral Mapping |
+| `SCL` (may be labeled `C`) | The `SCL` pin from Peripheral Mapping |
 
-- `PWR` - 3.3V to power the device (May also be labeled `+` or `VIN`)
-- `GND` - Ground (May also be labeled `-`)
-- `SDA` - Serial Data Line (May also be labeled `C`)
-- `SCL` - Serial Clock Line (May also be labeled `D`)
+Some breakout boards also have a 3.3V output pin. You do not need it.
 
-:::note
+## Notes {#miscellaneous-notes}
 
-Breakout boards are commercially available and searching online for "Wiichuck Adapter" will produce a number of options.
-
-Some boards will include a 3.3V output that is not necessary for this add-on to function.
-
-:::
-
-### Installation
-
-Connect from Wii controller/adapter to the GP2040-CE board according to GPIO pins set in the Web Configurator.
-
-- `PWR` - 3.3V to power the device (May also be labeled `+` or `VIN`)
-- `GND` - Ground (May also be labeled `-`)
-- `SDA` - Serial Data Line (May also be labeled `C`)
-- `SCL` - Serial Clock Line (May also be labeled `D`)
-
-## Miscellaneous Notes
-
-None.
+- The Wii controller's buttons are added to your own controller's buttons, so you can use both at once.
+- The drums and the DJ turntable sometimes are not found when you plug them in. If this happens, plug in a Nunchuk or Classic Controller first, then swap to the drums or turntable without unplugging your controller.

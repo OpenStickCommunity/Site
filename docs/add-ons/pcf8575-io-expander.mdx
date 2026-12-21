@@ -1,22 +1,55 @@
 ---
+sidebar_position: 22
 title: PCF8575 IO Expander
 # tags:
 # -
-pagination_next: null
-pagination_prev: null
-description: "Add-on to use a PCF8575 based IO Expander"
+# pagination_next: null
+# pagination_prev: null
+description: "Add 16 more button pins to your GP2040-CE controller with a PCF8575 I2C IO expander."
 ---
 
 # PCF8575 IO Expander
 
-Purpose: This add-on is allows you to use a PCF8575 based IO Expander.
+![PCF8575 IO Expander add-on](../assets/images/gpc-add-ons-pcf8575-io-expander.png)
 
-![GP2040-CE Configurator - Add-Ons DRV8833 Rumble](../assets/images/gpc-add-ons-pcf8575-io-expander.png)
+The PCF8575 IO Expander add-on adds 16 more pins to your controller through a small PCF8575 board on the I2C connection. Each pin can read a button or light an LED when a button is pressed. It is handy when your board runs out of pins.
 
-## Web Configurator Options
+To turn it on:
 
-For each of the 16 available expander pins you have the ability to set them as input or output pins and choose which button will be tied to them.
+1. Turn on I2C and set its pins in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#i2c).
+2. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `PCF8575 IO Expander` and turn on `Enabled`.
+3. Set up the expander pins and click the `Save` button inside the `PCF8575 IO Expander` section.
 
-### Requirements
+## Settings {#web-configurator-options}
 
-This add-on requires an PCF8575 based IO expander.
+The expander's 16 pins are listed as `GP0` to `GP15`. Each one has two boxes.
+
+| Box | What it does |
+| :-- | :----------- |
+| Direction | `Input` reads a button on that pin. `Output` turns the pin on while the chosen button is pressed, for an LED. |
+| Button | The button for that pin. You can pick `Up`, `Down`, `Left`, `Right`, `B1` to `B4`, `L1`, `R1`, `L2`, `R2`, `S1`, `S2`, `L3`, `R3`, `A1`, `A2` or `Function`. |
+
+:::note Save in this section
+
+The pins in this section have their own `Save` button. The `Save` button at the bottom of the page saves the other add-on settings, including `Enabled`.
+
+:::
+
+Your controller finds the expander by itself, at any I2C address from `0x20` to `0x27`. The add-on only starts once at least one pin has a button.
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+A PCF8575 board, wired to your controller's I2C pins:
+
+| PCF8575 | Your controller |
+| :------ | :-------------- |
+| `SDA` | The `SDA` pin from Peripheral Mapping |
+| `SCL` | The `SCL` pin from Peripheral Mapping |
+| `VCC` | 3.3V |
+| `GND` | Ground |
+
+- For a button, wire one side to the expander pin and the other side to ground.
+- For an LED, wire it with a resistor between 3.3V and the expander pin. The pin goes low while its button is pressed, which lights the LED.

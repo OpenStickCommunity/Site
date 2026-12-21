@@ -1,0 +1,418 @@
+---
+title: Custom Display Layouts
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Make your own button layout for the GP2040-CE display, with examples."
+---
+
+import OledScreen from "@site/src/components/OledScreen";
+
+# Custom Display Layouts
+
+If none of the built-in button layouts look like your controller, you can draw your own. A custom layout is a list of elements, such as buttons, a joystick and shapes, written as JSON. Each element says what it is, where it goes on the display and which button it shows.
+
+To use one, go to [Display Configuration](./07-display-configuration.mdx#custom-layouts-advanced) and choose `Custom` as the left or right button layout. A code box appears for that side. Paste your layout in, click `Save` and check it on your display.
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1rem"}}>
+<OledScreen src={require("../assets/images/oled/oled-custom-six.png").default} alt="A custom layout with a joystick, 6 round buttons and 4 small square buttons below them" caption="Not pressed" />
+<OledScreen src={require("../assets/images/oled/oled-custom-six-pressed.png").default} alt="The same layout with every button pressed" caption="Pressed" />
+</div>
+
+This one is in the [examples](#joystick-6-buttons-and-4-small-buttons) below.
+
+## How it works
+
+- **The display is 128 pixels wide and 64 tall.** `x` counts from the left, starting at 0. `y` counts from the top, starting at 0. The bottom right corner is 127, 63.
+- **The status bar uses the top 8 rows.** Keep your elements below `y` 9 if the status bar is on. [Input history](./07-display-configuration.mdx#input-history-layout) uses the bottom rows when it is on.
+- **Left and right are two separate lists.** Each side can have up to 24 elements. Both sides use the whole display, so a left layout can draw on the right half too. Most people keep the left side for directions and the right side for buttons.
+- **Buttons light up when pressed.** A button is drawn as an outline and is filled in while you press it.
+
+While your controller is in Web Config mode, press `B1` on your controller to turn a live preview of the layout on and off on the display. Save first, then check the preview.
+
+## Your first element
+
+This is a layout with one button. It draws `B1` as a circle in the middle of the display:
+
+```json
+[
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 64, "y1": 32, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B1", "shape": "GP_SHAPE_ELLIPSE"}
+]
+```
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1rem"}}>
+<OledScreen src={require("../assets/images/oled/oled-custom-first.png").default} alt="One button drawn as an outline" caption="Not pressed" />
+<OledScreen src={require("../assets/images/oled/oled-custom-first-pressed.png").default} alt="The same button filled in while pressed" caption="Pressed" />
+</div>
+
+Every element is written between `{` and `}`, with a comma between elements. The whole list goes between `[` and `]`.
+
+## Element fields
+
+This is one button from the layout at the top of this page, with each field on its own line:
+
+```json
+{
+  "type": "GP_ELEMENT_BTN_BUTTON",
+  "x1": 66,
+  "y1": 22,
+  "x2": 7,
+  "y2": 7,
+  "stroke": 1,
+  "fill": 1,
+  "value": "GAMEPAD_MASK_B3",
+  "shape": "GP_SHAPE_ELLIPSE"
+}
+```
+
+<OledScreen src={require("../assets/images/oled/oled-custom-one-button.png").default} alt="One round button near the top middle of the display" caption="Just this button" />
+
+It is a button (`type`) with its center at 66, 22 (`x1`, `y1`) and a radius of 7 (`x2`), drawn with an outline (`stroke`). It shows `B3` (`value`) as a circle (`shape`).
+
+| Field | What it is |
+| :---- | :--------- |
+| `type` | What the element is. See [Element types](#element-types). |
+| `x1`, `y1` | Where the element goes. For most shapes this is the center. For `GP_SHAPE_SQUARE`, `GP_SHAPE_PILL` and `GP_SHAPE_LINE` it is the top left corner or the start. See [Shapes](#shapes). |
+| `x2`, `y2` | The size. What they mean depends on the shape. See [Shapes](#shapes). |
+| `stroke` | `1` draws the outline. `0` hides it. |
+| `fill` | For `GP_ELEMENT_SHAPE` only: `1` fills the shape in and `0` leaves it as an outline. Buttons ignore it, because they fill in when pressed. |
+| `value` | What the element shows. Depends on the type. See [Element types](#element-types). |
+| `shape` | The shape to draw. See [Shapes](#shapes). Not used by `GP_ELEMENT_LEVER`. |
+| `angleStart` | Optional. Rotates squares, pills and polygons, or sets where an arc starts. |
+| `angleEnd` | Optional. Where an arc ends. |
+| `closed` | Optional. `1` closes an arc with two lines to its center, like a slice of pie. |
+
+Every value is a whole number from 0 to 255, except `value`, `angleStart` and `angleEnd`. Fields not in this list are not allowed.
+
+### Element types {#element-types}
+
+The `type` tells GP2040-CE what an element is and what it listens to. Buttons fill in when you press them, a joystick moves its ball with your directions and a shape just sits there as decoration. Most layouts are made almost entirely of `GP_ELEMENT_BTN_BUTTON` and either a `GP_ELEMENT_LEVER` or a few `GP_ELEMENT_DIR_BUTTON` for the directions.
+
+This example has one element of each type, so you can see how they differ. The button types only change `value`: a button name, a direction, a GPIO pin number or a Hall Effect sensor number. The joystick uses `value` for its mode and has no `shape`. The shape uses `value` of `0`.
+
+```json
+[
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 66, "y1": 22, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B3", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_DIR_BUTTON", "x1": 8, "y1": 30, "x2": 6, "y2": 6, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_LEFT", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_PIN_BUTTON", "x1": 60, "y1": 52, "x2": 68, "y2": 60, "stroke": 1, "fill": 1, "value": 20, "shape": "GP_SHAPE_SQUARE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 84, "y1": 20, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_LEVER", "x1": 24, "y1": 36, "x2": 12, "y2": 12, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_DPAD"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 8, "y1": 62, "x2": 120, "y2": 62, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_LINE"}
+]
+```
+
+| `type` | What it is | `value` |
+| :----- | :--------- | :------ |
+| `GP_ELEMENT_BTN_BUTTON` | A button. | The button, such as `GAMEPAD_MASK_B1`. See [Button names](#button-names). |
+| `GP_ELEMENT_DIR_BUTTON` | A direction button, for leverless controllers. | The direction, such as `GAMEPAD_MASK_UP`. |
+| `GP_ELEMENT_PIN_BUTTON` | A button that shows a GPIO pin directly, whatever it is mapped to. Good for buttons that are not gamepad buttons, such as a turbo or macro button. | The GPIO pin number, such as `20`. |
+| `GP_ELEMENT_HE_BUTTON` | A button that shows a [Hall Effect](../add-ons/hall-effect-trigger.mdx) sensor. | The sensor number, from `0` to `31`. |
+| `GP_ELEMENT_LEVER` | A joystick. The ball moves with your directions or an analog stick. | The joystick mode. See [Joystick modes](#joystick-modes). |
+| `GP_ELEMENT_SHAPE` | A shape that does nothing, for decoration such as a line under your buttons or the outline of your case. | Not used. Use `0`. |
+
+`GP_ELEMENT_BTN_BUTTON` and `GP_ELEMENT_DIR_BUTTON` follow the button, not the pin. If you move `B1` to another pin in [GPIO Pin Mapping](./02-gpio-pin-mapping.mdx), the `B1` element lights up for the new pin, wherever it sits on your controller. Buttons with turbo on also get a small ring inside them, as on the built-in layouts.
+
+:::tip Use GP_ELEMENT_PIN_BUTTON
+
+We highly recommend using `GP_ELEMENT_PIN_BUTTON` for your buttons. It is tied to a GPIO pin, so the element always shows that physical button, whatever the pin is assigned to. If you remap your pins or change profile, each element still lights up for the button it sits on.
+
+:::
+
+### Shapes {#shapes}
+
+<OledScreen src={require("../assets/images/oled/oled-custom-shapes.png").default} alt="A circle, filled square, pill, filled triangle, hexagon, filled half circle and a line" caption="Every shape" />
+
+| `shape` | `x1`, `y1` | `x2`, `y2` | Angles |
+| :------ | :--------- | :--------- | :----- |
+| `GP_SHAPE_ELLIPSE` | The center. | `x2` is the radius. `y2` is not used, so it is always a circle. | Not used. |
+| `GP_SHAPE_SQUARE` | The top left corner. | The bottom right corner, not the width and height. | `angleStart` rotates it, in degrees. |
+| `GP_SHAPE_PILL` | The top left corner. | The bottom right corner, not the width and height. | `angleStart` rotates it, in degrees. |
+| `GP_SHAPE_LINE` | The start. | The end. | Not used. |
+| `GP_SHAPE_POLYGON` | The center. | `x2` is the radius. `y2` is the number of sides, from 1 to 32. | `angleStart` rotates it. See the note below. |
+| `GP_SHAPE_ARC` | The center. | `x2` is the radius. `y2` is not used. | Draws from `angleStart` to `angleEnd`, in degrees. |
+
+One of each shape, as plain shapes. The same shapes work for buttons.
+
+```json
+[
+  {"type": "GP_ELEMENT_SHAPE", "x1": 12, "y1": 26, "x2": 8, "y2": 8, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 26, "y1": 18, "x2": 42, "y2": 34, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_SQUARE"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 48, "y1": 22, "x2": 62, "y2": 30, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_PILL"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 8, "y1": 50, "x2": 120, "y2": 50, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_LINE"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 78, "y1": 27, "x2": 9, "y2": 3, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_POLYGON", "angleStart": 13},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 114, "y1": 34, "x2": 9, "y2": 9, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_ARC", "angleStart": 180, "angleEnd": 360, "closed": 1}
+]
+```
+
+- **Squares and pills use two corners.** A 16 by 8 pill with its top left corner at 48, 22 is `"x1": 48, "y1": 22, "x2": 64, "y2": 30`.
+- **Arcs:** `0` is to the right of the center and the angles go clockwise, so `90` is straight down, `180` is to the left and `270` is straight up. `angleEnd` must be bigger than `angleStart`. You can go past 360, up to 720. `180` to `360` draws the top half of a circle.
+- **Polygons and arcs must fit on the display.** `x1` and `y1` must be at least the radius in `x2`.
+
+:::note Polygon rotation
+
+A polygon's `angleStart` is in radians, not degrees, unlike squares and pills. For a triangle (`y2` of `3`) that points up, use `13`. For one that points down, use `10`. These are the values the built-in layouts use.
+
+:::
+
+### Button names {#button-names}
+
+For `GP_ELEMENT_BTN_BUTTON`, set `value` to the button's name from the first table. For `GP_ELEMENT_DIR_BUTTON`, use a direction from the second table. You can use the number instead of the name. They mean the same thing.
+
+
+These two elements are the same `B1` button, one with the name and one with the number:
+
+```json
+[
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 58, "y1": 46, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 58, "y1": 46, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": 1, "shape": "GP_SHAPE_ELLIPSE"}
+]
+```
+
+A direction works the same way:
+
+```json
+{"type": "GP_ELEMENT_DIR_BUTTON", "x1": 36, "y1": 51, "x2": 6, "y2": 6, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_UP", "shape": "GP_SHAPE_ELLIPSE"}
+```
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "flex-start"}}>
+<div>
+
+| Button | `value` | Number |
+| :----- | :------ | -----: |
+| `B1` | `GAMEPAD_MASK_B1` | 1 |
+| `B2` | `GAMEPAD_MASK_B2` | 2 |
+| `B3` | `GAMEPAD_MASK_B3` | 4 |
+| `B4` | `GAMEPAD_MASK_B4` | 8 |
+| `L1` | `GAMEPAD_MASK_L1` | 16 |
+| `R1` | `GAMEPAD_MASK_R1` | 32 |
+| `L2` | `GAMEPAD_MASK_L2` | 64 |
+| `R2` | `GAMEPAD_MASK_R2` | 128 |
+| `S1` | `GAMEPAD_MASK_S1` | 256 |
+| `S2` | `GAMEPAD_MASK_S2` | 512 |
+| `L3` | `GAMEPAD_MASK_L3` | 1024 |
+| `R3` | `GAMEPAD_MASK_R3` | 2048 |
+| `A1` | `GAMEPAD_MASK_A1` | 4096 |
+| `A2` | `GAMEPAD_MASK_A2` | 8192 |
+| `A3` | `GAMEPAD_MASK_A3` | 16384 |
+| `A4` | `GAMEPAD_MASK_A4` | 32768 |
+
+</div>
+<div>
+
+| Direction | `value` | Number |
+| :-------- | :------ | -----: |
+| Up | `GAMEPAD_MASK_UP` | 1 |
+| Down | `GAMEPAD_MASK_DOWN` | 2 |
+| Left | `GAMEPAD_MASK_LEFT` | 4 |
+| Right | `GAMEPAD_MASK_RIGHT` | 8 |
+
+</div>
+</div>
+
+The names follow GP2040-CE's own button names. To see what they are called on your console, use the button label menu in the [menu bar](./00-home.mdx#menu-bar) or see [Buttons](../usage.mdx#buttons).
+
+:::tip
+
+We recommend [`GP_ELEMENT_PIN_BUTTON`](#element-types) instead of button names. With a GPIO pin number in `value`, each element always shows the physical button it sits on, whatever that pin is assigned to.
+
+:::
+
+### Joystick modes {#joystick-modes}
+
+| `value` | What moves the ball |
+| :------ | :------------------ |
+| `GP_LEVER_MODE_DPAD` | Your directions, whatever your D-pad mode is. This is the one most people want. |
+| `GP_LEVER_MODE_DIGITAL` | Your directions as the controller sends them. |
+| `GP_LEVER_MODE_LEFT_ANALOG` | The left analog stick. |
+| `GP_LEVER_MODE_RIGHT_ANALOG` | The right analog stick. |
+
+Add `GP_LEVER_MODE_INVERT_X` or `GP_LEVER_MODE_INVERT_Y` with a `|` to flip the ball's movement, for example `"GP_LEVER_MODE_LEFT_ANALOG | GP_LEVER_MODE_INVERT_Y"`.
+
+For a joystick, `x1` and `y1` are the center and `x2` is the radius. The ball is a bit smaller than the outline.
+
+A joystick that follows your directions:
+
+```json
+{"type": "GP_ELEMENT_LEVER", "x1": 24, "y1": 36, "x2": 12, "y2": 12, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_DPAD"}
+```
+
+A joystick that follows the left analog stick:
+
+```json
+{"type": "GP_ELEMENT_LEVER", "x1": 24, "y1": 36, "x2": 12, "y2": 12, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_LEFT_ANALOG"}
+```
+
+The same, with up and down flipped:
+
+```json
+{"type": "GP_ELEMENT_LEVER", "x1": 24, "y1": 36, "x2": 12, "y2": 12, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_LEFT_ANALOG | GP_LEVER_MODE_INVERT_Y"}
+```
+
+Two joysticks, one for each analog stick:
+
+```json
+[
+  {"type": "GP_ELEMENT_LEVER", "x1": 24, "y1": 36, "x2": 12, "y2": 12, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_LEFT_ANALOG"},
+  {"type": "GP_ELEMENT_LEVER", "x1": 104, "y1": 36, "x2": 12, "y2": 12, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_RIGHT_ANALOG"}
+]
+```
+
+## Examples
+
+For every built-in layout and every board layout as code, see the [Display Layout Library](./display-layout-library.mdx).
+
+Copy an example into the code box, click `Format` and change it to match your controller. Every example has the same parts: what it is, how it looks on the display, then the code for the left and right side.
+
+### Joystick and 8 buttons
+
+The built-in `Stick` layout on the left and `Sega 2P` on the right.
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1rem"}}>
+<OledScreen src={require("../assets/images/oled/oled-custom-stick.png").default} alt="A joystick on the left and 8 buttons in two rows on the right" caption="Not pressed" />
+<OledScreen src={require("../assets/images/oled/oled-custom-stick-pressed.png").default} alt="The same layout with every button pressed" caption="Pressed" />
+</div>
+
+Left:
+
+```json
+[
+  {"type": "GP_ELEMENT_LEVER", "x1": 17, "y1": 37, "x2": 10, "y2": 10, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_DPAD"}
+]
+```
+
+Right:
+
+```json
+[
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 57, "y1": 34, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B3", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 75, "y1": 24, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B4", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 93, "y1": 24, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_R1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 111, "y1": 28, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_L1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 57, "y1": 52, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 75, "y1": 42, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B2", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 93, "y1": 42, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_R2", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 111, "y1": 46, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_L2", "shape": "GP_SHAPE_ELLIPSE"}
+]
+```
+
+### Leverless
+
+The built-in `Stickless` layouts on the left and right. 4 direction buttons take the place of the joystick, with Up lower down for your thumb.
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1rem"}}>
+<OledScreen src={require("../assets/images/oled/oled-custom-leverless.png").default} alt="4 direction buttons on the left and 8 buttons on the right" caption="Not pressed" />
+<OledScreen src={require("../assets/images/oled/oled-custom-leverless-pressed.png").default} alt="The same layout with every button pressed" caption="Pressed" />
+</div>
+
+Left:
+
+```json
+[
+  {"type": "GP_ELEMENT_DIR_BUTTON", "x1": 8, "y1": 20, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_LEFT", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_DIR_BUTTON", "x1": 26, "y1": 20, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_DOWN", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_DIR_BUTTON", "x1": 41, "y1": 29, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_RIGHT", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_DIR_BUTTON", "x1": 48, "y1": 53, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_UP", "shape": "GP_SHAPE_ELLIPSE"}
+]
+```
+
+Right:
+
+```json
+[
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 57, "y1": 20, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B3", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 75, "y1": 16, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B4", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 93, "y1": 16, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_R1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 111, "y1": 20, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_L1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 57, "y1": 38, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 75, "y1": 34, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B2", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 93, "y1": 34, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_R2", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 111, "y1": 38, "x2": 8, "y2": 8, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_L2", "shape": "GP_SHAPE_ELLIPSE"}
+]
+```
+
+### Joystick, 6 buttons and 4 small buttons
+
+The layout from the top of this page. The built-in `Stick` on the left, 6 round buttons on the right and 4 small square buttons under them for `S1`, `S2`, `A1` and `A2`.
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1rem"}}>
+<OledScreen src={require("../assets/images/oled/oled-custom-six.png").default} alt="A joystick, 6 round buttons and 4 small square buttons below them" caption="Not pressed" />
+<OledScreen src={require("../assets/images/oled/oled-custom-six-pressed.png").default} alt="The same layout with every button pressed" caption="Pressed" />
+</div>
+
+Left:
+
+```json
+[
+  {"type": "GP_ELEMENT_LEVER", "x1": 17, "y1": 37, "x2": 10, "y2": 10, "stroke": 1, "fill": 0, "value": "GP_LEVER_MODE_DPAD"}
+]
+```
+
+Right:
+
+```json
+[
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 66, "y1": 22, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B3", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 84, "y1": 20, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B4", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 102, "y1": 20, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_R1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 66, "y1": 40, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B1", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 84, "y1": 38, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_B2", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 102, "y1": 38, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_R2", "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 60, "y1": 52, "x2": 68, "y2": 60, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_S1", "shape": "GP_SHAPE_SQUARE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 74, "y1": 52, "x2": 82, "y2": 60, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_S2", "shape": "GP_SHAPE_SQUARE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 88, "y1": 52, "x2": 96, "y2": 60, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_A1", "shape": "GP_SHAPE_SQUARE"},
+  {"type": "GP_ELEMENT_BTN_BUTTON", "x1": 102, "y1": 52, "x2": 110, "y2": 60, "stroke": 1, "fill": 1, "value": "GAMEPAD_MASK_A2", "shape": "GP_SHAPE_SQUARE"}
+]
+```
+
+### Every shape
+
+One of each shape, for trying out sizes and angles. Shapes don't react to buttons, so they look the same when pressed.
+
+<div style={{display: "flex", flexWrap: "wrap", gap: "1rem"}}>
+<OledScreen src={require("../assets/images/oled/oled-custom-shapes.png").default} alt="A circle, filled square, pill, filled triangle, hexagon, filled half circle and a line" caption="Not pressed" />
+<OledScreen src={require("../assets/images/oled/oled-custom-shapes-pressed.png").default} alt="The same layout with every button pressed" caption="Pressed" />
+</div>
+
+Left:
+
+```json
+[
+  {"type": "GP_ELEMENT_SHAPE", "x1": 12, "y1": 26, "x2": 8, "y2": 8, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 26, "y1": 18, "x2": 42, "y2": 34, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_SQUARE"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 48, "y1": 22, "x2": 62, "y2": 30, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_PILL"}
+]
+```
+
+Right:
+
+```json
+[
+  {"type": "GP_ELEMENT_SHAPE", "x1": 78, "y1": 27, "x2": 9, "y2": 3, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_POLYGON", "angleStart": 13},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 96, "y1": 26, "x2": 9, "y2": 6, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_POLYGON"},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 114, "y1": 34, "x2": 9, "y2": 9, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_ARC", "angleStart": 180, "angleEnd": 360, "closed": 1},
+  {"type": "GP_ELEMENT_SHAPE", "x1": 8, "y1": 50, "x2": 120, "y2": 50, "stroke": 1, "fill": 0, "value": 0, "shape": "GP_SHAPE_LINE"}
+]
+```
+
+## Tips
+
+- **Start from a layout that is close.** Write down the buttons of a built-in layout you like, then move them one at a time.
+- **Keep buttons apart.** Leave at least 2 pixels between buttons so they don't run into each other when they fill in.
+- **Names turn into numbers.** After you save, Web Configuration shows button names as their numbers, such as `"value": 1` for `GAMEPAD_MASK_B1`. Both mean the same thing.
+- **Board config layouts use the same values.** A board config element `{GP_ELEMENT_BTN_BUTTON, {58, 28, 7, 7, 1, 1, GAMEPAD_MASK_B3, GP_SHAPE_ELLIPSE}}` lists `x1`, `y1`, `x2`, `y2`, `stroke`, `fill`, `value` and `shape` in that order, then `angleStart`, `angleEnd` and `closed` if it has them.
+
+## Errors
+
+Web Configuration checks your layout as you type and shows what is wrong under the code box. You can't save until it is fixed.
+
+| Message | What to do |
+| :------ | :--------- |
+| `Invalid JSON` | A bracket, comma or quote is missing or extra. Check the end of each element: every element but the last needs a comma after its `}`. |
+| `Element 3: ...` | Something is wrong with that element, counting from 1. The message says which field. |
+| `unknown field(s) ...` | A field name is misspelled or not allowed. |
+| `type must be one of ...` | The `type` is misspelled. |
+| `value must be a number or a known constant name` | The button name is misspelled. See [Button names](#button-names). |
+| `... runs off the left or top of the screen` | A polygon or arc is too close to the edge. Move it in or make it smaller. |
+| `polygon needs 1 to 32 sides` | Set `y2` to the number of sides. |
+| `Too many elements (maximum is 24)` | Remove some elements or move them to the other side. |

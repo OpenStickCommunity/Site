@@ -1,0 +1,83 @@
+---
+sidebar_position: 6
+title: I2C Analog ADS1115
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Add left and right analog sticks to your GP2040-CE controller with an ADS1115 I2C analog converter."
+---
+
+# I2C Analog ADS1115
+
+![I2C Analog ADS1115 add-on](../assets/images/gpc-add-ons-ads1115.png)
+
+The I2C Analog ADS1115 add-on reads two analog sticks through an ADS1115, a small analog-to-digital converter board on the I2C connection. It has four inputs, enough for the X and Y of a left and a right stick. It is handy when your board has too few analog pins of its own.
+
+To turn it on:
+
+1. Turn on I2C and set its pins in [Peripheral Mapping](../web-configurator/03-peripheral-mapping.mdx#i2c).
+2. Open [Add-Ons Configuration](../web-configurator/08-add-ons-configuration.mdx), find `I2C Analog ADS1115` and turn on `Enabled`.
+3. Click `Save` at the bottom of the page.
+
+![I2C0 turned on in Peripheral Mapping with SDA on GP0 and SCL on GP1](../assets/images/gpc-peripheral-mapping-i2c.png)
+
+:::caution Work in progress
+
+Parts of this add-on's settings are still being worked on and are marked `WIP` in Web Configuration. They may change in a later version.
+
+:::
+
+## Settings {#web-configurator-options}
+
+### Channels
+
+![Channel settings with the default A0 to A3](../assets/images/gpc-add-ons-ads1115-channels.png)
+
+| Setting | What it does | Default |
+| :------ | :----------- | :------ |
+| `Left Stick X-axis Channel` | The ADS1115 input for the left stick's X axis. | `Channel A0` |
+| `Left Stick Y-axis Channel` | The ADS1115 input for the left stick's Y axis. | `Channel A1` |
+| `Right Stick X-axis Channel` | The ADS1115 input for the right stick's X axis. | `Channel A2` |
+| `Right Stick Y-axis Channel` | The ADS1115 input for the right stick's Y axis. | `Channel A3` |
+
+### Stick deadzones
+
+![Stick deadzone settings for the left and right stick](../assets/images/gpc-add-ons-ads1115-stick-deadzones.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Left Stick Deadzone Enable`, `Right Stick Deadzone Enable` | Turns on a round deadzone for that stick. |
+| `Left Stick Deadzone`, `Right Stick Deadzone` | How far you can move the stick from the middle before it counts, from 0 to 100%. The default is 5%. |
+
+### Channel deadzones
+
+![Inner and outer deadzones for channels A0 to A3](../assets/images/gpc-add-ons-ads1115-channel-deadzones.png)
+
+| Setting | What it does |
+| :------ | :----------- |
+| `Channel A0 Inner Deadzone` to `A3` | How far that one axis can move from the middle before it counts, from 0 to 100%. The default is 5%. |
+| `Channel A0 Outer Deadzone` to `A3` | How far out that axis reads as fully pushed, from 0 to 100%. The default is 95%. |
+
+## What you need {#hardware}
+
+<a id="requirements"></a>
+<a id="installation"></a>
+
+An ADS1115 board and one or two analog sticks.
+
+| ADS1115 | Connect to |
+| :------ | :--------- |
+| `VDD` | 3.3V |
+| `GND` | Ground |
+| `SDA` | The `SDA` pin from Peripheral Mapping |
+| `SCL` | The `SCL` pin from Peripheral Mapping |
+| `A0` to `A3` | The stick outputs, as set in [Channels](#channels) |
+
+Power the sticks from the same 3.3V as the ADS1115.
+
+Your controller finds the ADS1115 by itself, whichever way its `ADDR` pin is wired.
+
+## Notes {#miscellaneous-notes}
+
+- While this add-on is on, it sets both analog sticks all the time. Do not use the [Analog](./analog.mdx) add-on or another analog add-on for the same sticks at the same time.

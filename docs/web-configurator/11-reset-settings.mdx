@@ -1,0 +1,48 @@
+---
+title: Reset Settings
+# tags:
+# -
+# pagination_next: null
+# pagination_prev: null
+description: "Reset all the settings on your GP2040-CE controller back to its defaults."
+---
+
+# Reset Settings
+
+![GP2040-CE Web Configurator Reset Settings page](../assets/images/gpc-reset-settings.png)
+
+The Reset Settings page puts your controller back to a clean start. It clears every setting you have saved and goes back to the board defined settings, the same as when GP2040-CE was first installed. It is useful when you want to start over or when you are trying to track down a strange problem.
+
+To open it, click `Configuration` in the menu bar, then `Reset Settings`.
+
+1. Click `Reset Settings`.
+2. Your browser asks `Are you sure you want to reset saved configuration?`. Click `OK` to go ahead.
+3. Your controller restarts with its board defined settings.
+
+:::caution
+
+Resetting deletes all of your settings, including your pin mapping, profiles, hotkeys, add-ons, macros, LED settings and splash image. It cannot be undone. [Back up your settings](./10-data-backup-restoration.mdx) first if you might want them again.
+
+:::
+
+:::note Controllers with their own firmware
+
+Some sellers build their own version of GP2040-CE or change the settings before they ship a controller. Resetting one of these controllers puts it back to the settings in its firmware, which may not match how it came from the seller. Some features may stop working.
+
+If your controller is not on our [Downloads](../downloads.mdx) page, check with the seller before you reset it. We cannot help with settings for controllers that are not on our Downloads page.
+
+:::
+
+## Other ways to reset
+
+You can also wipe the board completely with [flash nuke](../installation.mdx#flash-nuke-process) and then install the firmware again. This works even when your controller is not working well enough to use Reset Settings, for example:
+
+- Your controller hangs or will not start properly.
+- You have removed so many button mappings by accident that you cannot get into Web Configuration.
+- Something else is stopping your controller from working the way you expect.
+
+:::note Tell us about issues
+
+If your controller hangs or locks up, we would love to know about it. Please [open an issue](https://github.com/OpenStickCommunity/GP2040-CE/issues/new) on our official GitHub page so we can look into it.
+
+:::

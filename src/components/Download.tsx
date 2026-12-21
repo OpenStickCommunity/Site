@@ -80,3 +80,10 @@ export const ClosedSourceDevices = () => (
 			.map(RenderDownloadBox)}
 	</Container>
 );
+export const HauteDevices = () => (
+	<Container>
+		{boards['Community Devices']
+			.filter((config) => config.category === 'haute')
+			.map(RenderDownloadBox)}
+	</Container>
+);
