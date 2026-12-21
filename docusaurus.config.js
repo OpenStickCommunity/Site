@@ -65,8 +65,8 @@ const config = {
         respectPrefersColorScheme: true,
       },
       announcementBar: {
-        id: "new_release",
-        content: `New Version Available! To get the v${releaseVersion} update, go to <a href="https://github.com/OpenStickCommunity/GP2040-CE/releases/tag/v${releaseVersion}" target="_blank">GP2040-CE Releases<a/>`,
+        id: "v080_beta",
+        content: `These docs are for v${releaseVersion}, which is currently in <a href="https://github.com/OpenStickCommunity/GP2040-CE/releases/tag/v${releaseVersion}-Beta3" target="_blank">Beta 3</a>. v${releaseVersion} will be released soon.`,
         backgroundColor: "#ec008c",
         textColor: "#FFFFFF",
         isCloseable: true,
