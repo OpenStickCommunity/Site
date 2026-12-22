@@ -198,22 +198,28 @@ export const useLabelSelector = create<State & Actions>()(
 );
 
 const customStyles = {
-	option: (styles, { data, isDisabled, isSelected }) => {
-		const color = 0x000000;
-		return {
-			...styles,
-			color: isDisabled ? '#ccc' : isSelected ? 'white' : 'black',
-			':active': {
-				...styles[':active'],
-				backgroundColor: !isDisabled
-					? isSelected
-						? data.color
-						: color
-					: undefined,
-			},
-		};
-	},
+	option: (styles, { isSelected }) => ({
+		...styles,
+		color: isSelected ? 'white' : styles.color,
+	}),
 };
+
+// Use the site's colors, so the dropdown follows light and dark mode
+const customTheme = (theme) => ({
+	...theme,
+	colors: {
+		...theme.colors,
+		primary: 'var(--ifm-color-primary)',
+		primary50: 'var(--ifm-color-emphasis-300)',
+		primary25: 'var(--ifm-color-emphasis-200)',
+		neutral0: 'var(--ifm-background-surface-color)',
+		neutral20: 'var(--ifm-color-emphasis-300)',
+		neutral30: 'var(--ifm-color-emphasis-400)',
+		neutral40: 'var(--ifm-color-emphasis-600)',
+		neutral60: 'var(--ifm-color-emphasis-700)',
+		neutral80: 'var(--ifm-font-color-base)',
+	},
+});
 
 export default function InputLabelSelector() {
 	const { selected, select } = useLabelSelector();
@@ -224,6 +230,7 @@ export default function InputLabelSelector() {
 			options={inputLabels}
 			onChange={(option) => select(option as SelectedType)}
 			styles={customStyles}
+			theme={customTheme}
 		/>
 	);
 }

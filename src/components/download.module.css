@@ -18,7 +18,12 @@
 
 .boxInfo {
 	padding: 1em;
-	color: var(--ifm-color-gray-900);
+	color: var(--ifm-font-color-base);
+}
+
+[data-theme='dark'] .box {
+	background-color: var(--ifm-background-surface-color);
+	border-color: var(--ifm-color-emphasis-300);
 }
 
 .boxTitle {
@@ -41,7 +46,7 @@
 	margin-top: 0 !important;
 }
 
-/* .box raises specificity above the docs ".markdown a" rule, which made these links near-white on the gray card in dark mode */
+/* .box raises specificity above the docs ".markdown a" rule, so these links keep their own color */
 .box .downloadLinks li a {
 	color: var(--ifm-color-primary-darkest);
 	display: flex;
@@ -50,6 +55,10 @@
 	align-items: center;
 	text-decoration: none;
 	font-size: 0.85rem;
+}
+
+[data-theme='dark'] .box .downloadLinks li a {
+	color: var(--ifm-color-primary-lightest);
 }
 
 .box .downloadLinks li a:hover {
