@@ -164,12 +164,14 @@ The turbo light shows the idle color of the turbo button's pin while turbo is on
 **Player light**
 
 1. Set `Player LED Type` to `RGB` at the top of the page.
-2. Click `Add player light` and set `Index of the first LED`.
-3. Set `X Coord` and `Y Coord`.
+2. Click `Add player light`. The first one is `Player 1 Light`, and each click after that adds the next player, up to `Player 4 Light`.
+3. Set `Index of the first LED`.
+4. Set `Case Id tied to Light` and pick its `Case Color`.
+5. Set `X Coord` and `Y Coord`.
 
 ![A player light](../assets/images/gpc-led-light-player.png)
 
-Web Configuration can only add a light for player 1 at the moment. Lights for players 2 to 4 need a [board config](./led-board-config.mdx#light-types). A player light takes its color from a case color slot. See [Turbo and player lights](./05-led-configuration.mdx#turbo-and-player-lights).
+A player light takes its color from a case color slot, so player lights that share a case ID share a color. See [Turbo and player lights](./05-led-configuration.mdx#turbo-and-player-lights).
 
 ## Step 7: Pick your colors {#step-7-pick-your-colors}
 
