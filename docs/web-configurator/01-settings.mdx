@@ -9,6 +9,7 @@ description: "The GP2040-CE Settings page: input mode and its options, D-pad and
 
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
+import USBFunctionsNote from "../snippets/_usb-functions-note.mdx";
 
 # Settings
 
@@ -72,7 +73,7 @@ The rest of this tab changes with the input mode you choose. If a mode has no ex
 
 The keyboard interface lets your controller act as a controller and a keyboard at the same time. It is available in XInput, Generic HID and SInput modes.
 
-When you turn it on, a keyboard mapping table appears with a `Send Key` switch for each button. Turn on `Send Key` for each button that should send its keyboard key instead of its controller input. The other buttons stay on the controller. If `D-Pad Mode` is set to `Left Analog` or `Right Analog`, the directions stay on the controller and do not send keys.
+When you turn it on, a keyboard mapping table appears with a `Send Key` switch for each button. Turn on `Send Key` for each button that should send its keyboard key instead of its controller input. The other buttons stay on the controller. If `D-Pad Mode` is set to `Left Analog` or `Right Analog`, the directions stay on the controller and do not send keys. [Host Lighting](../add-ons/host-lighting/host-lighting.mdx) apps can see which buttons send keys.
 
 If you have more than one [profile](./02-gpio-pin-mapping.mdx#profiles), pick the profile at the top of the table first. Each profile has its own keys and `Send Key` switches.
 
@@ -80,9 +81,11 @@ In XInput mode, `XInput Keyboard` sets when the keyboard is added:
 
 | Option | What it does |
 | :----- | :----------- |
-| Off | The keyboard is never added. Use this on consoles, which need the normal controller. |
-| Always&nbsp;On | The keyboard is added from the moment you plug in. Use this on a PC only. |
-| Auto | The keyboard is added once the controller sees it is plugged into a PC. |
+| `Off (stock identity, console-safe)` | The keyboard is never added. Other USB functions can still be added, see the note below. |
+| `Always On (PC-only identity)` | The keyboard is added from the moment you plug in. Use this on a PC only. |
+| `Auto (console detected at plug-in)` | The keyboard is added once the controller sees it is plugged into a PC. When a USB switch moves your controller, or some PCs wake from sleep, the keyboard is removed and added again a few seconds later. |
+
+<USBFunctionsNote />
 
 Generic HID and SInput modes always add the keyboard when the keyboard interface is on.
 
@@ -116,6 +119,12 @@ Turn on `Override Physical IDs` to also change these:
 :::note
 
 Both the PID and VID must be 4 hexadecimal characters, such as `10C4` (0 to 9 and A to F).
+
+:::
+
+:::note
+
+In `XInput` mode with any USB function on, Windows may not recognize the controller under a VID and PID it has already seen on another device. Lighting still works. If this happens, pick a VID and PID that PC has not seen before.
 
 :::
 
