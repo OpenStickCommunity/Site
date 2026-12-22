@@ -323,7 +323,7 @@ The grid shows every light. Drag a light to move it. Click a light to see and ch
 | `Add button light` | A light for a button. It reacts when you press the button. |
 | `Add case light` | A light on the case, such as an underglow strip or a light around the edge. It is not tied to a button. |
 | `Add turbo light` | A light that comes on when turbo is on. |
-| `Add player light` | A light that shows your player number. |
+| `Add player light` | A light that shows your player number. Each click adds the next player, from `Player 1 Light` to `Player 4 Light`. |
 
 On the grid, a circle is a button light, a square is a case light and a hexagon is a turbo or player light.
 
@@ -335,15 +335,15 @@ A new light goes on the first free spot on the grid. Its LED index is set to the
 
 | Setting | What it does |
 | :------ | :----------- |
-| `Light Type` | `ActionButton`, `Case`, `Turbo` or `PlayerLight`. |
+| `Light Type` | `ActionButton`, `Case`, `Turbo` or `Player 1 Light` to `Player 4 Light`. |
 | `Number of LEDs on Light` | How many LEDs this light has, for example 2 for a button with 2 LEDs under it. |
 | `Index of the first LED` | Where this light's first LED sits in the chain, starting from 0. A light with more than one LED uses the LEDs right after it. |
 | `Input Source` | `GPIO Pin` or `Hall Effect Sensor`. Only for button lights. |
 | `GPIO Pin tied to Light` | The GPIO pin of the button this light belongs to. |
 | `Hall Effect Sensor tied to Light` | The [Hall Effect](../add-ons/hall-effect-trigger.mdx) sensor this light belongs to, when `Input Source` is `Hall Effect Sensor`. |
-| `Case Id tied to Light` | Which case color slot this case light uses, from `Case ID 1` to `Case ID 32`. |
+| `Case Id tied to Light` | Which case color slot this case or player light uses, from `Case ID 1` to `Case ID 32`. |
 | `Idle Color`, `Pressed Color` and `Case Color` | The light's colors in the selected profile. The same as clicking it in the preview. |
-| `X Coord` and `Y Coord` | The light's position on the grid. |
+| `X Coord` and `Y Coord` | The light's position on the grid, from 0 to 29. |
 | `Delete Light` | Removes the light. |
 
 ![A case light selected](../assets/images/gpc-led-light-case.png)
@@ -362,25 +362,13 @@ A turbo light is tied to the GPIO pin of your turbo button and shows that pin's 
 
 ![A player light selected](../assets/images/gpc-led-light-player.png)
 
-A player light needs `Player LED Type` set to `RGB`. It gets brighter or dimmer with your player LED state and uses the color of a case color slot.
-
-:::note Player light color
-
-Web Configuration can't set a player light's color directly yet. The number in `GPIO Pin tied to Light` is really the case color slot it uses, so `GPIO Pin 0` uses the color of `Case ID 1`. The `Idle Color` and `Active Color` shown for a player light don't change it. To change its color, set the color of that case ID or use `Set all colors` for the case color.
-
-:::
-
-:::note Player lights 2 to 4
-
-Web Configuration can only add a light for player 1 at the moment. Board configs can set up lights for all 4 players. See [LED Layouts in Board Configs](./led-board-config.mdx#light-types).
-
-:::
+A player light needs `Player LED Type` set to `RGB`. It gets brighter or dimmer with your player LED state. Like a case light, it takes its color from a case color slot: pick the slot in `Case Id tied to Light` and the color in `Case Color`. Lights that share a case ID share a color.
 
 ## Saving
 
 Click `Save` at the bottom of the page. It saves your RGB settings, all LED profiles and the layout together.
 
-While you change settings, your controller shows the selected profile straight away so you can see how it looks. Changes are only kept once you click `Save`.
+While you change settings, your controller shows them straight away so you can see how they look, including colors, the layout and the LED format. Nothing is saved until you click `Save`. If you leave the page without saving, your controller goes back to your saved settings.
 
 ## Related settings
 
