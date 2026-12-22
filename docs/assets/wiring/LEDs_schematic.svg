@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" font-family="Helvetica, Arial, sans-serif" font-size="16">
+<title>Four player LEDs, each with its own resistor</title><rect width="480" height="330" fill="#f5f4ef"/>
+<g fill="none" stroke="#1a1a1a" stroke-width="2">
+<path d="M420 40V275"/><path d="M412 48l8-12 8 12"/>
+<path d="M110 80H150M210 80H285M315 80H420"/><rect x="150" y="70" width="60" height="20" fill="#fff"/>
+<path d="M315 65V95L285 80Z" fill="#fff"/><path d="M285 65V95"/><path d="M296 100l-9 9m0-6v6h6M308 100l-9 9m0-6v6h6" stroke-width="1.5"/>
+<path d="M110 145H150M210 145H285M315 145H420"/><rect x="150" y="135" width="60" height="20" fill="#fff"/>
+<path d="M315 130V160L285 145Z" fill="#fff"/><path d="M285 130V160"/><path d="M296 165l-9 9m0-6v6h6M308 165l-9 9m0-6v6h6" stroke-width="1.5"/>
+<path d="M110 210H150M210 210H285M315 210H420"/><rect x="150" y="200" width="60" height="20" fill="#fff"/>
+<path d="M315 195V225L285 210Z" fill="#fff"/><path d="M285 195V225"/><path d="M296 230l-9 9m0-6v6h6M308 230l-9 9m0-6v6h6" stroke-width="1.5"/>
+<path d="M110 275H150M210 275H285M315 275H420"/><rect x="150" y="265" width="60" height="20" fill="#fff"/>
+<path d="M315 260V290L285 275Z" fill="#fff"/><path d="M285 260V290"/><path d="M296 295l-9 9m0-6v6h6M308 295l-9 9m0-6v6h6" stroke-width="1.5"/>
+</g><g fill="#1a1a1a">
+<circle cx="420" cy="80" r="4"/>
+<circle cx="420" cy="145" r="4"/>
+<circle cx="420" cy="210" r="4"/>
+<text x="420" y="26" text-anchor="middle">3V3</text>
+<text x="102" y="86" text-anchor="end">GPIO A</text><text x="180" y="86" text-anchor="middle" font-size="14">R1</text><text x="326" y="72">LED P1</text>
+<text x="102" y="151" text-anchor="end">GPIO B</text><text x="180" y="151" text-anchor="middle" font-size="14">R2</text><text x="326" y="137">LED P2</text>
+<text x="102" y="216" text-anchor="end">GPIO C</text><text x="180" y="216" text-anchor="middle" font-size="14">R3</text><text x="326" y="202">LED P3</text>
+<text x="102" y="281" text-anchor="end">GPIO D</text><text x="180" y="281" text-anchor="middle" font-size="14">R4</text><text x="326" y="267">LED P4</text>
+</g></svg>

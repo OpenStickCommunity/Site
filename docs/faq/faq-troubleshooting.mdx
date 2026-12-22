@@ -59,7 +59,7 @@ If you use optical or other active-high switches, turn on `Invert Pins` in Pin M
 
 <a id="updown-or-leftright-have-been-swapped-how-do-i-fix-this"></a>
 
-You have likely turned on [Invert Y-Axis or Invert X-Axis](../direction-modes.mdx#invert-axis) with a hotkey. Press the same hotkey again to turn it off.
+[Invert Y-Axis or Invert X-Axis](../direction-modes.mdx#invert-axis) is most likely turned on. Turn it off under `Invert Axis` in the [Mini Menu](../mini-menu.mdx), or press the hotkey you set up for it again.
 
 <HotkeyNote />
 
@@ -113,12 +113,13 @@ Your controller is not authenticating with the console. As a DualShock 4 or lice
 
 <a id="controller-is-not-booting-into-web-configurator-mode"></a>
 
-Check that your controller has started in Web Config mode. There are two ways to start it:
+Check that your controller has started in Web Config mode. There are three ways to start it:
 
 - Hold <Hotkey buttons={["S2"]} /> while plugging in.
 - Hold <Hotkey buttons={["S2", "B3", "B4"]} /> for 4 seconds while it is running.
+- Choose `Web Config` under `Reboot` in the [Mini Menu](../mini-menu.mdx#reboot), if you have set it up.
 
-If neither works, check that you are pressing the right buttons with a site like [Gamepad Tester](https://gamepad-tester.com/), or with the Steam Input overlay.
+If none of these work, check that you are pressing the right buttons with a site like [Gamepad Tester](https://gamepad-tester.com/), or with the Steam Input overlay.
 
 #### Another device on your network uses 192.168.7.1
 
@@ -163,7 +164,13 @@ The order depends on how the LEDs are chained together. Set each light's `Index 
 
 <a id="when-i-updated-my-device-why-did-my-controller-stop-working"></a>
 
-If your buttons are wrong, or your display or RGB LEDs stopped working after an update, you most likely installed the wrong firmware. Your old settings may also not work with the new version, see [Updating from an older version](../installation.mdx#updating-from-an-older-version). Your device may also not be on the [Downloads](/downloads) page.
+**Your LEDs changed or stopped working after updating to v0.8.0:** this is expected if you came from v0.7.12 or older. The LED system was rewritten, so your LEDs go back to the defaults for your board. Set them up again in [LED Configuration](../web-configurator/05-led-configuration.mdx).
+
+**Your buttons are wrong or your display stopped working:** there are three common causes:
+
+- You installed the wrong firmware. See [Incorrect firmware for a supported device](#incorrect-firmware-for-a-supported-device).
+- Your device is not on the [Downloads](/downloads) page. See [Unsupported devices](#unsupported-devices).
+- Your old settings do not work with the new version. This is most likely if you came from v0.7.5 or older, a beta or a custom build. Use [flash nuke](../installation.mdx#flash-nuke-process), then install the firmware again. See [Updating from an older version](../installation.mdx#updating-from-an-older-version).
 
 #### Incorrect firmware for a supported device
 
@@ -177,10 +184,10 @@ If the vendor will not help, we strongly recommend asking on a general community
 
 As a last resort, you can try to work out the pins yourself:
 
-1. Install the **Pico** firmware from the [Downloads](/downloads) page, using the [Firmware Installation](../installation.mdx) steps.
+1. Put your device into [BOOTSEL mode](../installation.mdx#getting-into-bootsel-mode) and look at the name of the drive. If it is `RPI-RP2`, install the **Pico** firmware from the [Downloads](/downloads) page. If it is `RP2350`, install the **Pico2** firmware.
 2. **Without nuking your device**, flash the [force Web Config firmware file](/assets/force_webconfig.uf2) the same way. Your controller restarts in Web Config mode.
 3. In the Web Configurator, open [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx).
 4. Click `GPIO Pin viewer`, press a button and note the GPIO pin it shows. Repeat for each button, then set each pin to its button.
-5. For extras such as RGB LEDs, a display or a USB host port, you need to find which GPIO pin each one uses. You can do this by following the tracks on the board from the part to the RP2040.
+5. For extras such as RGB LEDs, a display or a USB host port, you need to find which GPIO pin each one uses. You can do this by following the tracks on the board from the part to the main chip.
 
 We cannot help any further with unsupported devices, as this depends entirely on how the device was designed.

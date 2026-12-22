@@ -76,13 +76,13 @@ Find what your controller runs now:
 | [v0.7.5 or older](#updating-from-v075-or-older) | [Flash nuke](#flash-nuke-process), then set up your controller again. |
 | [A v0.8.0 beta](#updating-from-a-beta-or-a-custom-build) | [Flash nuke](#flash-nuke-process), then set up your controller again. |
 | [A custom branch, a fork or a test build](#updating-from-a-beta-or-a-custom-build) | [Flash nuke](#flash-nuke-process), then set up your controller again. |
-| [Firmware made for the P5General or sent out by Mayflash](#updating-from-p5general-or-mayflash-firmware) | [Flash nuke](#flash-nuke-process). You must do this or your controller may not work. |
+| [Firmware made for the P5General or sent out by Mayflash](#updating-from-p5general-or-mayflash-firmware) | [Flash nuke](#flash-nuke-process). You must do this before you install v0.8.0. |
 
 To check your version, open the [Web Configurator](./web-configurator/web-configurator.mdx) and look at `Current` on the Home page.
 
 :::caution Before you update
 
-- **Save your settings.** Make a [backup](./web-configurator/10-data-backup-restoration.mdx) and take screenshots of your settings pages. A backup from one version may not fully restore on another, so the screenshots are what you can rely on.
+- **Save your settings.** Make a [backup](./web-configurator/10-data-backup-restoration.mdx) and take screenshots of your settings pages. [Some settings are not in a backup](./web-configurator/10-data-backup-restoration.mdx#what-is-in-a-backup), such as Peripheral Mapping, and a backup from one version may not fully restore on another. The screenshots are what you can rely on.
 - **Bought a controller?** Ask your vendor if they have tested v0.8.0 on it and which file to use. Flash nuke also removes any settings your vendor added.
 - **Use a Guilkeys P5Boots?** Stay on v0.7.12 for now. See [Which devices work on PlayStation?](./faq/faq-console-compatibility.mdx#which-devices-work-on-playstation)
 
@@ -127,11 +127,16 @@ Follow the [flash nuke process](#flash-nuke-process), then install v0.8.0 and se
 
 ### From P5General or Mayflash firmware {#updating-from-p5general-or-mayflash-firmware}
 
-This is for you if you installed a separate version of GP2040-CE to use a P5General, or the version Mayflash sent out for the MagicBoots S5.
+Before v0.8.0, some people used unofficial forks and releases of GP2040-CE to play on PS5. These have known problems and we do not support them. This section is for you if you installed either of these:
 
-**You must follow the [flash nuke process](#flash-nuke-process) before you install v0.8.0.** Those versions were made from development builds, not from a full release of GP2040-CE. They used a separate P5General input mode that was only ever in development builds and the first v0.8.0 beta. The full v0.8.0 release does not have it, because `PS5` mode now covers it. If your controller is still set to it, it may not show up on your PC or console at all.
+- **A P5General version.** These were based on v0.7.11 or v0.7.12 and shared outside of the GP2040-CE project. The file name often has `p5general` in it.
+- **The Mayflash version for the MagicBoots S5.** This is an early test build for Haute42 controllers, based on v0.7.12, that was shared on the Mayflash website. It was made for testing and not for everyday use. The file is called `GP2040-CE_0.7.12_Haute42COSMOX_S5_TEST.uf2`. It adds an input mode called `Mayflash S5(PS5)`, which shows as `PS5M` on the display.
 
-You no longer need separate firmware. After you install v0.8.0:
+The Web Configurator may show v0.7.11 or v0.7.12 for these, so go by the file you installed and not only the version number.
+
+**You must follow the [flash nuke process](#flash-nuke-process) before you install v0.8.0.** These versions can save settings in a way v0.8.0 does not understand, which can cause problems that are hard to track down. Do not restore a backup made on one of them.
+
+You no longer need separate firmware, because the normal `PS5` mode now works with these devices. After you install v0.8.0:
 
 1. Set up the USB host port in [Peripheral Mapping](./web-configurator/03-peripheral-mapping.mdx#usb-host).
 2. Choose `PS5` mode and set its authentication to `Host USB`. See [As a PS5 controller](./faq/faq-console-compatibility.mdx#as-a-ps5-controller).

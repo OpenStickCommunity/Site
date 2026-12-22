@@ -11,35 +11,21 @@ description: "Documentation on the minimum requirements for a GP2040-CE add-on t
 
 ### CMAKE
 
-The first thing to do is to make sure that CMAKE is able to see and add your add-on source files, link any libraries that you create and include any subfolders for header files you added for add-on functionality.
+Add your add-on's source file to `CMakeLists.txt` in the root of the GP2040-CE project, so it is built with the rest of the firmware. Header files in `headers/addons` are found without any changes.
 
-```cpp
+```cmake
 add_executable(${PROJECT_NAME}
 ...
-src/addons/addon_name.h
-...
-)
-
-target_link_libraries(${PROJECT_NAME}
-...
-AdditionalLibraryName
-...
-)
-
-target_include_directories(${PROJECT_NAME} PUBLIC
-...
-headers/folder/subfolder
+src/addons/addon_name.cpp
 ...
 )
 ```
 
-#### Add-On
+If your add-on needs more than that:
 
-Include all necessary files to `/CMakeLists.txt`
-
-1. Add Add-on executable (i.e. `src/addons/addon_name.cpp`) under `add_executable(${PROJECT_NAME}`
-	- If any .cpp files in folders outside of `src/addons/` were created for operation of the add-on, they must be included under `add_executable(${PROJECT_NAME}` as well,
-2. Add any add-on header files and folders outside of `/headers/addons` (i.e. `/headers/folder/subfolder/addonHeader.h`) to `target_include_directories(${PROJECT_NAME} PUBLIC`
+- **More source files:** add every other `.cpp` file you created to `add_executable` too.
+- **Header files in a new folder:** add the folder to `target_include_directories(${PROJECT_NAME} PUBLIC`.
+- **A new library:** add it to `target_link_libraries(${PROJECT_NAME}` and follow the steps below.
 
 #### Additional Libraries
 
@@ -48,77 +34,81 @@ Include all necessary files to `/CMakeLists.txt`
 3. Create `lib/AdditionalLibrary/CMakeLists.txt`
 4. Add necessary source and header files to `lib/AdditionalLibrary/`
 
-### Main Program (gp2040.cpp)
+### Main Program
+
+An add-on is loaded in one of two files, depending on which core it runs on:
+
+| File | Core | Use it for |
+| :--- | :--- | :--------- |
+| `src/gp2040.cpp` | Core 0 | Add-ons that read or change inputs, such as buttons, sticks and triggers. |
+| `src/gp2040aux.cpp` | Core 1 | Add-ons that only output something, such as displays, LEDs, rumble and sound. |
 
 #### Add Add-on Include
 
 ```cpp
-#include "addons/addon_name.cpp"
+#include "addons/addon_name.h"
 ```
 
 #### Load Add-on
 
+Add this next to the other `LoadAddon` lines. Add-ons run in the order they are loaded, so an add-on can change what the ones before it did.
+
 ```cpp
-addons.LoadAddon(new AddonName(), CORE0_Input)
+addons.LoadAddon(new AddonNameAddon());
 ```
 
-:::info CORE0_Input vs CORE1_Input
+:::note USB host add-ons
 
-- `CORE0_Input` is typically input or input-related tasks
-- `CORE1_Input` tends to be auxiliary output processes (Display, RGB LEDs, etc) and input that include additional USB processing.
+An add-on that talks to a device on the USB host port needs a USB listener and is loaded with `LoadUSBAddon`. See `src/addons/keyboard_host.cpp` for an example.
 
 :::
 
 ### Header Files
 
-You will need to create a header file for add-on in `/headers/addons/ADDON_NAME.h`
+Create a header file for your add-on at `headers/addons/addon_name.h`.
 
 ```cpp
 #ifndef ADDON_NAME_H
 #define ADDON_NAME_H
 
 #include "gpaddon.h"
-#include "GamepadEnums.h"
-#include "BoardConfig.h"
-#include "enums.pb.h"
 
 #ifndef ADDON_NAME_ENABLED
 #define ADDON_NAME_ENABLED 0
 #endif
 
-#define ADDON_PIN -1
-
-// IO Module Name
-#define AddonName "Add-on Name"
+// Add-on module name
+#define AddonNameName "Add-on Name"
 
 class AddonNameAddon : public GPAddon
 {
 public:
-    virtual void bootProcess() {}
     virtual bool available();
     virtual void setup();
     virtual void preprocess();
     virtual void process();
-    virtual std::string name() { return AddonName; }
-
-private:
-    
+    virtual void postprocess(bool sent) {}
+    virtual void reinit() {}
+    virtual std::string name() { return AddonNameName; }
 };
 
+#endif
 ```
+
+All of these functions are required. If your add-on does not use one, leave it empty like `postprocess()` and `reinit()` above.
 
 ### Source File
 
-You will need to create a source file for add-on in `/src/addons/ADDON_NAME..cpp`. This will be the majority of your add-ons functionality.
+Create a source file for your add-on at `src/addons/addon_name.cpp`. Most of your add-on's code goes here.
 
 ```cpp
-#include "addons/ADDON_NAME.h"
+#include "addons/addon_name.h"
 #include "storagemanager.h"
 #include "config.pb.h"
 
 bool AddonNameAddon::available()
 {
-	return Storage::getInstance().getAddonOptions().addonNameOptions.enabled;
+    return Storage::getInstance().getAddonOptions().addonNameOptions.enabled;
 }
 
 void AddonNameAddon::setup()
@@ -150,6 +140,14 @@ This function is called on the `GP2040::run()` loop prior to processing the game
 
 This function is called on the `GP2040::run()` or `GP2040Aux::run()` loop after processing gamepad state. This is where you will want to change and modify the gamepad state according to the intended function of your add-on.
 
+#### `postprocess()`
+
+This function is called after the report is sent to the PC or console. `sent` is `true` if a new report was sent. It is only called for add-ons loaded in `src/gp2040.cpp`.
+
+#### `reinit()`
+
+This function is called when the profile changes while the controller is running. Use it if your add-on needs to look up its pins again. It is only called for add-ons loaded in `src/gp2040.cpp`.
+
 ### Protobuf
 
 :::warning
@@ -165,14 +163,14 @@ Once you have the add-on working using the directly hardcoded `#define` macros i
 In addition to options specific to the add-on you are developing, you will need to add an enum for the new add-on to the `AddonOptions`.
 
 ```cpp
-message AddOnNameOptions {
+message AddonNameOptions {
 	optional bool enabled = 1;
 	optional uint32 addonSetting = 2;
 }
 
 message AddonOptions {
 	...
-    optional AddonOptions addonNameOptions = XX;
+	optional AddonNameOptions addonNameOptions = XX;
 }
 ```
 
@@ -183,7 +181,7 @@ When a variable can take certain values, it is useful to use enumerations. It en
 ```cpp
 enum AddonEnum
 {
-	options (nanopb_enumopt).long_names = false;
+	option (nanopb_enumopt).long_names = false;
 
 	ENUM_OPTION_1 = 0;
 	ENUM_OPTION_2 = 1;
@@ -191,9 +189,9 @@ enum AddonEnum
 }
 ```
 
-#### `configs_utils.cpp`
+#### `config_utils.cpp`
 
-- Add set properties to `src/configs_utils.cpp`
+- Add set properties to `src/config_utils.cpp`
 	- Remember to add all properties to `config.proto`
 
 ```cpp

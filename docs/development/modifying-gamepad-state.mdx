@@ -4,7 +4,7 @@ title: Modifying Gamepad State
 # -
 # pagination_next: null
 # pagination_prev: null
-description: Documentation on how to modify gamepad state when developing firmware features and add-ons"
+description: "Documentation on how to modify gamepad state when developing firmware features and add-ons"
 ---
 
 # Modifying Gamepad State
@@ -57,7 +57,12 @@ gamepad->state.buttons |= GAMEPAD_MASK_L3;
 gamepad->state.buttons |= GAMEPAD_MASK_R3;
 gamepad->state.buttons |= GAMEPAD_MASK_A1;
 gamepad->state.buttons |= GAMEPAD_MASK_A2;
-gamepad->state.buttons |= AUX_MASK_FUNCTION;
+```
+
+The `Function` button is kept in `aux` instead of `buttons`:
+
+```cpp
+gamepad->state.aux |= AUX_MASK_FUNCTION;
 ```
 
 ## Joystick
@@ -83,8 +88,8 @@ GAMEPAD_JOYSTICK_MAX = 0xFFFF
 Gamepad *gamepad = Storage::getInstance().GetGamepad();
 gamepad->state.ly = value;
 gamepad->state.lx = value;
-gamepad->state.ry = value:
-gamepad->state.rx = value:
+gamepad->state.ry = value;
+gamepad->state.rx = value;
 ```
 
 :::note SOCD Cleaning for Analog Inputs

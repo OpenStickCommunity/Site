@@ -41,7 +41,21 @@ You choose what to back up and restore by ticking the boxes. All of them are tic
 | `Profile Mappings` | Your other [profiles](./02-gpio-pin-mapping.mdx#profiles), with their names and pin mappings. |
 | `Profile Keyboard Mappings` | The [keyboard mapping](./01-settings.mdx#keyboard-mapping) for your other profiles. |
 | `Hall Effect Trigger` | Your [Hall Effect trigger](../add-ons/hall-effect-trigger.mdx) calibration. |
-| `Add-Ons` | Your [add-on settings](./08-add-ons-configuration.mdx). |
+| `Add-Ons` | Your [add-on settings](./08-add-ons-configuration.mdx), apart from the ones listed below. |
+
+:::warning Some settings are not in a backup
+
+Take screenshots of these pages too, so you can set them up again by hand:
+
+- [Peripheral Mapping](./03-peripheral-mapping.mdx): your I2C, SPI and USB host pins. If your display or USB host port does not work after you restore a backup, check this page first.
+- [Boot Mode Configuration](./boot-mode-configuration.mdx)
+- [Wii Extensions](../add-ons/wii-extensions.mdx): your button and stick settings
+- [PCF8575 IO Expander](../add-ons/pcf8575-io-expander.mdx): your pin settings
+- [Reactive LEDs](../add-ons/reactive-led.mdx): your pin and mode settings
+
+For the three add-ons above, a backup only remembers if the add-on is turned on.
+
+:::
 
 :::warning PS4 key files are not in a backup
 

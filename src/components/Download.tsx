@@ -9,7 +9,7 @@ const createDownloadLink = ({ releaseVersion, configName }) =>
 		? `https://github.com/OpenStickCommunity/GP2040-CE/releases/download/${releaseVersion}/GP2040-CE_${releaseVersion.substring(
 				1
 		  )}_${configName}.uf2`
-		: '';
+		: 'https://github.com/OpenStickCommunity/GP2040-CE/releases/latest';
 
 const RenderDownloadBox = ({
 	name,
@@ -23,7 +23,7 @@ const RenderDownloadBox = ({
 	return (
 		<div key={`download-${name}`} className={styles.box}>
 			<a href={website}>
-				<img className={styles.boxImage} src={image} />
+				<img className={styles.boxImage} src={image} alt={`${name} website`} />
 			</a>
 			<div className={styles.boxInfo}>
 				<h3 className={styles.boxTitle}>{name}</h3>

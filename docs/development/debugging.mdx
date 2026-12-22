@@ -44,7 +44,7 @@ In the event that no messages appear in serial monitor, reverse the pin connecti
 
 In the firmware, you will need to
 
-1. Add `stdio_init_all();` to the `process()` function of your feature or add-on
+1. Add `stdio_init_all();` to the `setup()` function of your feature or add-on
 2. Include the `iostream` C++ library to the executable (i.e. file.cpp)
 3. Use `printf()` will output to whatever serial monitor you use to read the USB serial port.
 
@@ -63,6 +63,6 @@ There are a number of serial monitor applications that can be used to read print
 
 :::note Baud Rate
 
-By default, the baud rate is set to 115200Hz.
+By default, the baud rate is set to 115200.
 
 :::

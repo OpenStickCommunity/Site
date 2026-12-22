@@ -6,7 +6,7 @@ This is the documentation repository for the GP2040-CE Gamepad Firmware. It is p
 
 The site is built automatically with every push and merge, using the [Github Action](https://github.com/OpenStickCommunity/Site/blob/main/.github/workflows/deploy.yml).
 
-NOTE: You need to have Node.js (>= 16.14) installed on your system to build this site. Node.js can be found [here](https://nodejs.org/en/download/package-manager)
+NOTE: You need to have Node.js (>= 18) installed on your system to build this site. Node.js can be found [here](https://nodejs.org/en/download/package-manager)
 
 1. Clone the repository
 
