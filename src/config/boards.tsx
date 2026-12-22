@@ -47,7 +47,7 @@ const boards = {
 		},
 		{
 			name: 'Adafruit KB2040',
-			configName: 'KB2040',
+			configName: 'AdafruitKB2040',
 			pinout: null,
 			website: 'https://learn.adafruit.com/adafruit-kb2040',
 			image: '/img/boards/KB2040.jpg',
@@ -60,8 +60,22 @@ const boards = {
 			),
 		},
 		{
+			name: 'Adafruit QT Py RP2040',
+			configName: 'AdafruitQTPyRP2040',
+			pinout: null,
+			website:
+				'https://www.adafruit.com/product/4900',
+			image: '/img/boards/AdafruitQTPyRP2040.jpg',
+			supported: true,
+			desc: () => (
+				<p>
+					A tiny RP2040 board from Adafruit with a USB-C port and a STEMMA QT connector.
+				</p>
+			),
+		},
+		{
 			name: 'Liatris',
-			configName: 'SparkFunProMicro',
+			configName: 'Liatris',
 			pinout: null,
 			website:
 				'https://splitkb.com/products/liatris',
@@ -70,10 +84,24 @@ const boards = {
 			desc: () => (
 				<p>
 					Drop in RP2040 replacement for Pro Micro builds by {' '}
-					<a href="SplitKB.com">
+					<a href="https://splitkb.com/">
 						SplitKB.com
 					</a>
 					.
+				</p>
+			),
+		},
+		{
+			name: 'Pimoroni Pico Plus 2',
+			configName: 'PimoroniPicoPlus2',
+			pinout: null,
+			website:
+				'https://shop.pimoroni.com/products/pimoroni-pico-plus-2',
+			image: '/img/boards/PimoroniPicoPlus2.jpg',
+			supported: true,
+			desc: () => (
+				<p>
+					A Pico sized RP2350 board from Pimoroni with a USB-C port. Combine it with a GPIO breakout or screw terminal board for an easy DIY arcade stick.
 				</p>
 			),
 		},
@@ -111,6 +139,20 @@ const boards = {
 			),
 		},
 		{
+			name: 'SparkFun Pro Micro RP2350',
+			configName: 'SparkFunProMicroRP2350',
+			pinout: null,
+			website:
+				'https://www.sparkfun.com/sparkfun-pro-micro-rp2350.html',
+			image: '/img/boards/SparkFunProMicroRP2350.jpg',
+			supported: true,
+			desc: () => (
+				<p>
+					The RP2350 version of the SparkFun Pro Micro. This build uses the same Daemonbite Arcade Encoder pin layout as the RP2040 version.
+				</p>
+			),
+		},
+		{
 			name: 'Waveshare RP2040-Zero',
 			configName: 'WaveshareZero',
 			pinout: null,
@@ -129,8 +171,37 @@ const boards = {
 				</p>
 			),
 		},
+		{
+			name: 'Waveshare RP2350B-Plus-W',
+			configName: 'WaveshareRP2350BPlusW',
+			pinout: null,
+			website:
+				'https://www.waveshare.com/wiki/RP2350B-Plus-W',
+			image: '/img/boards/WaveshareRP2350BPlusW.jpg',
+			supported: true,
+			desc: () => (
+				<p>
+					A Pico sized RP2350B board from Waveshare with extra GPIO pins. Combine it with a GPIO breakout or screw terminal board for an easy DIY arcade stick.
+				</p>
+			),
+		},
 	],
 	'Community Devices': [
+		{
+			name: 'Alpenmeister M v2',
+			configName: 'AlpenmeisterMv2',
+			pinout: null,
+			website:
+				'https://alpenmeister.com/',
+			image: '/img/boards/AlpenmeisterMv2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the Alpenmeister M v2 leverless controller by{' '}
+					<a href="https://alpenmeister.com/">Alpenmeister</a>.
+				</p>
+			),
+		},
 		{
 			name: 'ARC Accessibility Controller',
 			configName: 'ARCController',
@@ -221,6 +292,21 @@ const boards = {
 					<a href="https://github.com/jfedor2">jfedor2</a> and{' '}
 					<a href="https://github.com/TheTrainGoes">TheTrain</a> using the
 					Waveshare RP2040-Zero.
+				</p>
+			),
+		},
+		{
+			name: 'Flatbox Rev 8',
+			configName: 'FlatboxRev8',
+			pinout: null,
+			website:
+				'https://github.com/jfedor2/flatbox/tree/master/hardware-rev8',
+			image: '/img/boards/FlatboxRev8.jpg',
+			category: 'open',
+			desc: () => (
+				<p>
+					An RP2350 revision of the Flatbox by{' '}
+					<a href="https://github.com/jfedor2">jfedor2</a>.
 				</p>
 			),
 		},
@@ -721,38 +807,242 @@ const boards = {
 			),
 		},
 		{
-			name: 'Mavercade Rev2',
-			configName: 'MavercadeRev2',
+			name: 'Mavercade KeebBrawler-02MX Rev2',
+			configName: 'MavercadeKeebBrawler02MXRev2',
 			pinout: null,
 			website:
-				'https://mavercade.com/',
-			image: '/img/boards/MavercadeRev2.jpg',
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebBrawler02MXRev2.jpg',
 			category: 'closed',
 			desc: () => (
 				<p>
 					Configuration for the{' '}
-					<a href="https://mavercade.com/">
-						Mavercade Rev2
-					</a>
-					. These revisions use a Waveshare RP2040-Zero board.
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebBrawler-02MX Rev2</a>.
 				</p>
 			),
 		},
 		{
-			name: 'Mavercade Rev3',
-			configName: 'MavercadeRev3',
+			name: 'Mavercade KeebBrawler-02MXR Rev2',
+			configName: 'MavercadeKeebBrawler02MXRRev2',
 			pinout: null,
 			website:
-				'https://mavercade.com/',
-			image: '/img/boards/MavercadeRev3.jpg',
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebBrawler02MXRRev2.jpg',
 			category: 'closed',
 			desc: () => (
 				<p>
 					Configuration for the{' '}
-					<a href="https://mavercade.com/">
-						Mavercade Rev3
-					</a>
-					. These revisions use a Waveshare RP2040-Zero board.
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebBrawler-02MXR Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebBrawler-03MX Rev2',
+			configName: 'MavercadeKeebBrawler03MXRev2',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebBrawler03MXRev2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebBrawler-03MX Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebBrawler-04MX Rev2',
+			configName: 'MavercadeKeebBrawler04MXRev2',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebBrawler04MXRev2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebBrawler-04MX Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebBrawler-04 Rev3',
+			configName: 'MavercadeKeebBrawler04Rev3',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebBrawler04Rev3.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebBrawler-04 Rev3</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebBrawler-05 Rev3',
+			configName: 'MavercadeKeebBrawler05Rev3',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebBrawler05Rev3.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebBrawler-05 Rev3</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighter-02 Rev2',
+			configName: 'MavercadeKeebFighter02Rev2',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighter02Rev2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighter-02 Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighter-03 Rev2',
+			configName: 'MavercadeKeebFighter03Rev2',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighter03Rev2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighter-03 Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighter-04 Rev2',
+			configName: 'MavercadeKeebFighter04Rev2',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighter04Rev2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighter-04 Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighter-04 Rev3',
+			configName: 'MavercadeKeebFighter04Rev3',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighter04Rev3.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighter-04 Rev3</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighter+S3 Rev2',
+			configName: 'MavercadeKeebFighterPlusS3Rev2',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighterPlusS3Rev2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighter+S3 Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighter+S4 Rev2',
+			configName: 'MavercadeKeebFighterPlusS4Rev2',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighterPlusS4Rev2.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighter+S4 Rev2</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighterS3 Rev3',
+			configName: 'MavercadeKeebFighterS3Rev3',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighterS3Rev3.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighterS3 Rev3</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighterS4 Rev3',
+			configName: 'MavercadeKeebFighterS4Rev3',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighterS4Rev3.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighterS4 Rev3</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade KeebFighterS5 Rev3',
+			configName: 'MavercadeKeebFighterS5Rev3',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeKeebFighterS5Rev3.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade KeebFighterS5 Rev3</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Mavercade NanoFighter',
+			configName: 'MavercadeNanoFighter',
+			pinout: null,
+			website:
+				'https://mavercade.com/collections/mavercade-fightsticks',
+			image: '/img/boards/MavercadeNanoFighter.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the{' '}
+					<a href="https://mavercade.com/collections/mavercade-fightsticks">Mavercade NanoFighter</a>.
 				</p>
 			),
 		},
@@ -771,6 +1061,21 @@ const boards = {
 						Mistercade V2
 					</a>
 					. MiSTercade is the original JAMMA extension for MiSTer FPGA.
+				</p>
+			),
+		},
+		{
+			name: 'OMNI Arcade FightCard',
+			configName: 'OMNIFightCardv1',
+			pinout: null,
+			website:
+				'https://www.etsy.com/shop/OmniArcade',
+			image: '/img/boards/OMNIFightCardv1.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					A 10 button card by{' '}
+					<a href="https://www.etsy.com/shop/OmniArcade">OMNI Arcade</a>. It uses the same pinout as the RP2040 Mini Breakout Board.
 				</p>
 			),
 		},
@@ -805,6 +1110,21 @@ const boards = {
 					<a href="https://github.com/TheTrainGoes"> 
 						TheTrain
 					</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Open Core0 MIXUP',
+			configName: 'OpenCore0MIXUP',
+			pinout: null,
+			website:
+				'https://github.com/OpenStickCommunity/Hardware/tree/main/Boards/GP2040-CE%20Official%20Controllers/Open_Core0%20MIXUP',
+			image: '/img/boards/OpenCore0MIXUP.jpg',
+			category: 'official',
+			desc: () => (
+				<p>
+					Open source stickless MIXUP controller designed by{' '}
+					<a href="https://github.com/TheTrainGoes">TheTrain</a>.
 				</p>
 			),
 		},
@@ -1012,6 +1332,21 @@ const boards = {
 			),
 		},
 		{
+			name: 'RP2040 Mini Breakout Board (USB Passthrough)',
+			configName: 'RP2040MiniBreakoutBoardUSBPassthrough',
+			pinout: null,
+			website:
+				'https://github.com/OpenStickCommunity/Hardware/tree/main/Boards/GP2040-CE%20Official%20Boards/RP2040%20Mini%20Breakout%20Board/RP2040%20Mini%20Breakout%20Board%20-%20Passthrough',
+			image: '/img/boards/RP2040MiniBreakoutBoardPT.jpg',
+			category: 'open',
+			desc: () => (
+				<p>
+					The USB passthrough version of the RP2040 Mini Breakout Board designed by{' '}
+					<a href="https://github.com/TheTrainGoes">TheTrain</a>.
+				</p>
+			),
+		},
+		{
 			name: 'ScrubTier BentoBox',
 			configName: 'BentoBox',
 			pinout: null,
@@ -1040,6 +1375,51 @@ const boards = {
 				<p>
 					The SGF stickless controllers are inspired by the open-source
 					flatbox rev4 design by jfedor.
+				</p>
+			),
+		},
+		{
+			name: 'Speedy Labs LightFox',
+			configName: 'SpeedyLabsLightFox',
+			pinout: null,
+			website:
+				'https://www.speedylabs.us/product/lightfox-light-fighting-box/',
+			image: '/img/boards/SpeedyLabsLightFox.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the LightFox by{' '}
+					<a href="https://www.speedylabs.us/">Speedy Labs</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Speedy Labs SplitFox Pro HE',
+			configName: 'SpeedyLabsSplitFoxHE',
+			pinout: null,
+			website:
+				'https://www.speedylabs.us/product/splitfox-pro-split-fighting-box-pro/',
+			image: '/img/boards/SpeedyLabsSplitFoxHE.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the SplitFox Pro HE by{' '}
+					<a href="https://www.speedylabs.us/">Speedy Labs</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Speedy Labs SplitFox Pro HE Mix',
+			configName: 'SpeedyLabsSplitFoxHEMix',
+			pinout: null,
+			website:
+				'https://www.speedylabs.us/product/splitfox-pro-split-fighting-box-pro/',
+			image: '/img/boards/SpeedyLabsSplitFoxHEMix.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the SplitFox Pro HE Mix by{' '}
+					<a href="https://www.speedylabs.us/">Speedy Labs</a>.
 				</p>
 			),
 		},
