@@ -163,7 +163,7 @@ The order depends on how the LEDs are chained together. Set each light's `Index 
 
 <a id="when-i-updated-my-device-why-did-my-controller-stop-working"></a>
 
-If your buttons are wrong, or your display or RGB LEDs stopped working after an update, you most likely installed the wrong firmware. Your device may also not be on the [Downloads](/downloads) page.
+If your buttons are wrong, or your display or RGB LEDs stopped working after an update, you most likely installed the wrong firmware. Your old settings may also not work with the new version, see [Updating from an older version](../installation.mdx#updating-from-an-older-version). Your device may also not be on the [Downloads](/downloads) page.
 
 #### Incorrect firmware for a supported device
 
@@ -171,9 +171,11 @@ If your device is on the Downloads page, follow the [Firmware Installation](../i
 
 #### Unsupported devices
 
-If your device is not on the Downloads page, ask the vendor you bought it from for the right firmware file. See [Getting Help](../getting-help-support.mdx).
+If your device is not on the Downloads page, you need to get the right firmware file from the vendor you bought it from. They know how your device is built, and supporting it is their responsibility. If they do not answer the first time, keep asking.
 
-If the vendor cannot help, you can work out the pins yourself:
+If the vendor will not help, we strongly recommend asking on a general community page, such as Reddit. Other people with the same device may have the right firmware file or know which pins it uses.
+
+As a last resort, you can try to work out the pins yourself:
 
 1. Install the **Pico** firmware from the [Downloads](/downloads) page, using the [Firmware Installation](../installation.mdx) steps.
 2. **Without nuking your device**, flash the [force Web Config firmware file](/assets/force_webconfig.uf2) the same way. Your controller restarts in Web Config mode.
