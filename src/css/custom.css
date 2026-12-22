@@ -51,7 +51,7 @@ img {
   }
 }
 
-#img-wrapper {
+.img-wrapper {
   text-align: center;
 }
 
@@ -60,7 +60,7 @@ nav.navbar {
 }
 
 @media only screen and (min-width: 600px) {
-  #img-wrapper {
+  .img-wrapper {
     text-align: center;
     display: flex;
     flex-wrap: wrap;
@@ -68,7 +68,7 @@ nav.navbar {
 }
 
 @media only screen and (min-width: 600px) {
-  #img-wrapper>div {
+  .img-wrapper>div {
     flex: 0 1 20%;
   }
 }

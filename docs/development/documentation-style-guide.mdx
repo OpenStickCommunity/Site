@@ -21,7 +21,7 @@ content for the site. along with guidelines and conventions.
 
 ## Markdown
 
-This site uses Docusaurus version 2. Docusaurus uses MDX as the parsing engine. which can parse standard Markdown syntax
+This site uses Docusaurus version 3. Docusaurus uses MDX as the parsing engine, which can parse standard Markdown syntax
 as well as render React Components inside the document.
 
 [Docusaurus Markdown](https://docusaurus.io/docs/markdown-features) supports
@@ -69,7 +69,7 @@ Describe the key benefits to the user, but do not include links.
 For accessibility and SEO reasons, never have an H4 header that isn't under an H3 header, or an H3 header that isn't
 under an H2 header.
 
-- H1 headers should never be used in a document since the title is automatically generated as an H1.
+- Use one H1 header at the top of the page, and make it match the title. Do not use H1 anywhere else on the page.
 - H2 headers are used for SEO, so make sure they succinctly represent what a user will find on the page in that section.
 - H3 headers are included in the page's table of contents on the right, so make sure the title describes something a
   user might want to directly navigate to.
@@ -569,10 +569,9 @@ Relevant information for you.
 
 ## Adding Images to the Repo
 
-All image files should be included in `docs/assets` directory, in a subdirectory that corresponds to the type of content.
+All image files should be included in `docs/assets` directory, in a subdirectory that corresponds to the type of content. Board pictures for the Downloads page are the exception and go in `static/img/boards`.
 
 | Subdirectory | Content                                                                                                                                                     |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `boards`     | Images of RP2040 boards (commercially available or community designed) that will be referenced in `src/config/boards.tsx` to be included in Downloads page  |
 | `images`     | General image category for documentation<br/> - Add-ons: Start the filename with `gpc-add-ons-`<br/> - Web Config Page: Start the filename with `gpc-`<br/> |
 | `wiring`     | Images of microcontroller board pinouts to be included in `docs/controller-build/wiring.mdx`                                                                |

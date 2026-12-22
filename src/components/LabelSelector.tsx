@@ -35,6 +35,8 @@ export const labelData = {
 		R3: 'R3',
 		A1: 'A1',
 		A2: 'A2',
+		A3: 'A3',
+		A4: 'A4',
 		Function: 'Function',
 	},
 	XInput: {
@@ -57,6 +59,8 @@ export const labelData = {
 		R3: 'RS',
 		A1: 'Guide',
 		A2: '(A2)',
+		A3: '(A3)',
+		A4: '(A4)',
 		Function: 'Function',
 	},
 	DirectInput: {
@@ -79,6 +83,8 @@ export const labelData = {
 		R3: '12',
 		A1: '13',
 		A2: '14',
+		A3: '15',
+		A4: '16',
 		Function: 'Function',
 	},
 	'Nintendo Switch': {
@@ -101,6 +107,8 @@ export const labelData = {
 		R3: 'RS',
 		A1: 'Home',
 		A2: 'Capture',
+		A3: '(A3)',
+		A4: '(A4)',
 		Function: 'Function',
 	},
 	PS4: {
@@ -123,6 +131,8 @@ export const labelData = {
 		R3: 'R3',
 		A1: 'PS',
 		A2: 'Touchpad',
+		A3: 'Touchpad Left',
+		A4: 'Touchpad Right',
 		Function: 'Function',
 	},
 	PS3: {
@@ -145,6 +155,8 @@ export const labelData = {
 		R3: 'R3',
 		A1: 'PS',
 		A2: '(A2)',
+		A3: '(A3)',
+		A4: '(A4)',
 		Function: 'Function',
 	},
 	Arcade: {
@@ -167,6 +179,8 @@ export const labelData = {
 		R3: 'RS',
 		A1: 'Home',
 		A2: '(A2)',
+		A3: '(A3)',
+		A4: '(A4)',
 		Function: 'Function',
 	},
 } as const;
@@ -227,6 +241,7 @@ export default function InputLabelSelector() {
 		<Select
 			value={selected}
 			className={styles.labelSelector}
+			aria-label="Button labels"
 			options={inputLabels}
 			onChange={(option) => select(option as SelectedType)}
 			styles={customStyles}
@@ -239,7 +254,7 @@ export function Hotkey({ buttons }) {
 	const selected = useLabelSelector((state) => state.selected);
 
 	const hotKeyCombo = buttons
-		.map((input) => labelData[selected.value][input])
+		.map((input) => labelData[selected.value]?.[input] ?? input)
 		.join(' + ');
 
 	return <code>{hotKeyCombo}</code>;

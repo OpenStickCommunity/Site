@@ -485,14 +485,20 @@ For example, pressing down to move to the next item also presses down in the gam
 | :----- | :----------- |
 | Off | Nothing is locked. This is the default. |
 | Disable&nbsp;Input&nbsp;Mode | Holding a button while plugging in no longer changes the input mode. |
-| Disable&nbsp;Web&nbsp;Config | Web Configuration can no longer be opened from the controller. |
+| Disable&nbsp;Web&nbsp;Config | Holding `S2` while plugging in no longer opens Web Configuration. The other ways still work, see below. |
 | Disable&nbsp;Both | Both of the above. |
 
 :::danger
 
-If you lock Web Configuration and restart as a controller, you can no longer open Web Configuration from the controller. Web Configuration asks you to type a confirmation before it saves this setting.
+`Disable Web Config` only blocks holding `S2` while plugging in. These still open Web Configuration:
 
-To get back into Web Configuration without losing your settings, put the controller into [BOOTSEL mode](../installation.mdx#getting-into-bootsel-mode), then copy [`force_webconfig.uf2`](/assets/force_webconfig.uf2) onto the drive. Your controller will restart into Web Config mode, where you can turn `Forced Setup Mode` off again.
+- Holding `S2`, `B3` and `B4` for 4 seconds while the controller is running. This combo cannot be turned off.
+- A hotkey set to [`Reboot GP2040-CE into web-config mode`](../hotkeys.mdx#restart-and-save).
+- `Reboot` > `Web Config` in the [Mini Menu](../mini-menu.mdx#reboot), if your controller has a display.
+
+Web Configuration asks you to type a confirmation before it saves this setting.
+
+If your controller does not have the buttons for any of these, put the controller into [BOOTSEL mode](../installation.mdx#getting-into-bootsel-mode), then copy [`force_webconfig.uf2`](/assets/force_webconfig.uf2) onto the drive. Your controller will restart into Web Config mode, where you can turn `Forced Setup Mode` off again.
 
 :::
 

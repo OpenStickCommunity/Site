@@ -85,12 +85,6 @@ Each row is one light:
 | `LightType::LightType_Turbo` | A turbo light. Uses the idle color of the GPIO pin in column 5 and lights up while turbo is on. Needs `TURBO_LED_TYPE PLED_TYPE_RGB`. |
 | `LightType::LightType_Player1Light` to `LightType::LightType_Player4Light` | Player lights 1 to 4. Their color comes from the case color slot in column 5 and their brightness follows the player LED state. Needs `PLED_TYPE PLED_TYPE_RGB`. |
 
-:::note
-
-Web Configuration can only add `Player1Light`. Player lights 2 to 4 can only be set up in a board config.
-
-:::
-
 ### Rules
 
 - **Every row needs all 7 values.** A `static_assert` checks that the number of values matches `LIGHT_DATA_SIZE_DEFAULT` × 7. If you add or remove a row, change the size too.

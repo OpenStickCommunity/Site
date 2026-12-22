@@ -70,7 +70,7 @@ The pinout above shows the plug on the controller's cable, looking into it. For 
 
 | SNES pin | Your controller |
 | :------: | :-------------- |
-| 1 | VBUS (5V) |
+| 1 | 3V3 (3.3V) |
 | 2 | `Clock GPIO Pin` |
 | 3 | `Latch GPIO Pin` |
 | 4 | `Data GPIO Pin` |
@@ -80,6 +80,6 @@ The pinout above shows the plug on the controller's cable, looking into it. For 
 
 :::caution
 
-Extension cable wire colors are not the same from one cable to the next. Check each wire with a multimeter before you solder it.
+Power the controller from 3.3V, not 5V. It sends its data back at the voltage it is given and the GPIO pins on your board are not made for 5V. Extension cable wire colors also vary, so check each wire with a multimeter before you solder it.
 
 :::

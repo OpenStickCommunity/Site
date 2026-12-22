@@ -119,7 +119,13 @@ You can go even smaller, and use a `Function` button with [hotkeys](../hotkeys.m
 - <Hotkey buttons={["B1"]} /> on `GP6` and <Hotkey buttons={["B2"]} /> on `GP7`
 - A `Function` button on `GP22`
 
-Then set it up in the Web Configurator:
+This build has no <Hotkey buttons={["S2"]} /> button, so you cannot open the Web Configurator by holding it. To open it:
+
+1. Install the Pico firmware. See [Firmware Installation](../installation.mdx).
+2. Put the board back into [BOOTSEL mode](../installation.mdx#getting-into-bootsel-mode).
+3. Copy [`force_webconfig.uf2`](/assets/force_webconfig.uf2) onto the drive. The board restarts in Web Config mode and keeps your settings.
+
+You can do steps 2 and 3 again any time you want to change something. Then set up the buttons in the Web Configurator:
 
 1. In [Pin Mapping](../web-configurator/02-gpio-pin-mapping.mdx), set `GP22` to `Function`.
 2. In [Hotkey Settings](../hotkeys.mdx#setting-up-hotkeys), add a hotkey for each button you need. For example:
@@ -166,7 +172,7 @@ Some switches, such as optical switches, send a signal when pressed instead of c
 
 ## Adding extras
 
-Extras are optional, but they can add a lot to the overall experience of your controller. Wire your buttons first, test them, then add whichever of these you want. Each one is turned on and set up in the Web Configurator, so nothing happens until you do.
+Extras are optional, but they can add a lot to the overall experience of your controller. Wire your buttons first, test them, then add whichever of these you want. The Pico firmware already has the display, Turbo LED and RGB LED pins below set up. You can change the settings for each one in the Web Configurator.
 
 | Extra                     | Pico build pin  | Set up in                                                                                     |
 | :------------------------ | :-------------- | :-------------------------------------------------------------------------------------------- |
@@ -192,7 +198,7 @@ Check the pin order printed on your display before you wire it. Some displays pu
 
 :::
 
-Then turn it on in [Display Configuration](../web-configurator/07-display-configuration.mdx). If the picture is upside down, change `Flip Display` there.
+The Pico firmware already has the display turned on. If the picture is upside down, change `Flip Display` in [Display Configuration](../web-configurator/07-display-configuration.mdx).
 
 ### Turbo LED
 
@@ -234,7 +240,7 @@ Player LEDs are wired the other way round from what you might expect. GP2040-CE 
 
 Set `Player LED Type` to `PWM` and pick a pin for each LED in [LED Configuration](../web-configurator/05-led-configuration.mdx).
 
-![How to connect LEDs and buttons to the GPIO](../assets/wiring/LEDs_schematic.png)
+![Four player LEDs, each with its own resistor between the LED and its GPIO pin](../assets/wiring/LEDs_schematic.svg)
 
 :::caution Always use a resistor
 

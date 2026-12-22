@@ -2717,7 +2717,7 @@
        y="115.1235"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;text-anchor:middle;fill:#ffffff;fill-opacity:1;stroke:none">ADC_GND</tspan></text></g><g
    id="g214"
-   inkscape:label="3V3_3N"
+   inkscape:label="3V3_EN"
    transform="translate(-621.82867,132.55908)"><rect
      x="-819.38763"
      y="105.6235"
@@ -2755,7 +2755,7 @@
        x="721.172"
        y="115.1235"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:Sans;-inkscape-font-specification:'Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;text-anchor:middle;fill:#ffffff;fill-opacity:1;stroke:none"
-       id="tspan214">3V3_3N</tspan></text></g><g
+       id="tspan214">3V3_EN</tspan></text></g><g
    id="g217"
    inkscape:label="RUN"
    transform="translate(-621.82867,430.87069)"><rect

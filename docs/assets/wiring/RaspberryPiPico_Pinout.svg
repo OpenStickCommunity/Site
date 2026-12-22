@@ -532,14 +532,14 @@
             </g>
         </g>
     </g>
-    <g id="_3V3_3N" serif:id="3V3_3N" transform="matrix(1,0,0,1,-0.528674,128.958)">
+    <g id="_3V3_EN" serif:id="3V3_EN" transform="matrix(1,0,0,1,-0.528674,128.958)">
         <g id="LEFT_CONNECTOR14" serif:id="LEFT_CONNECTOR" transform="matrix(-1,0,0,1,0,0)">
             <rect x="-656.829" y="105.624" width="35" height="3" style="fill:rgb(219,221,218);"/>
         </g>
         <rect id="PIN_BOX34" serif:id="PIN_BOX" x="656.828" y="91.674" width="127.559" height="29.764" style="fill:rgb(246,173,173);"/>
         <g transform="matrix(1,0,0,1,721.172,115.124)">
             <g id="PIN_LABEL8" serif:id="PIN_LABEL">
-                <text x="-43.365px" y="0px" style="font-family:'Helvetica';font-size:24px;fill:white;">3V3_3N</text>
+                <text x="-43.365px" y="0px" style="font-family:'Helvetica';font-size:24px;fill:white;">3V3_EN</text>
             </g>
         </g>
     </g>

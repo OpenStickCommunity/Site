@@ -11,15 +11,24 @@ description: "How to preview documentation locally"
 
 While writing and developing the documentation, you will want to build locally so you can see changes without making updates to the main repository. However, when you are ready to test for a pull request, compile for production as this will build the files that would be used for a live site and will reveal issues that may not be present when building locally.
 
+## Get the site
+
+The documentation has its own repository, separate from the firmware. You need [Node.js](https://nodejs.org/en/download) 18 or newer.
+
+```shell
+git clone https://github.com/OpenStickCommunity/Site.git
+cd Site
+npm install
+```
+
 ## Clear Local Build
 
 This process will clear generated assets, caches, build artifacts from your docs folder. It's recommended to do so anytime there are issues with the Docusaurus site when building locally or compiling for production.
 
-1. Open a terminal in the root of the GP2040-CE project
+1. Open a terminal in your `Site` folder
 2. Run the following commands
 
 ```shell
-cd site/
 npm run docusaurus clear
 ```
 
@@ -33,11 +42,10 @@ Changes made to documents while the dev server is running will update the live s
 
 :::
 
-1. Open a terminal in the root of the GP2040-CE project
+1. Open a terminal in your `Site` folder
 2. Run the following commands
 
 ```shell
-cd site/
 npm install
 npm start
 ```
@@ -54,11 +62,10 @@ Changes made to documents while the dev server is running will **not** update th
 
 :::
 
-1. Open a terminal in the root of the GP2040-CE project
+1. Open a terminal in your `Site` folder
 2. Run the following commands
 
 ```shell
-cd site/
 npm install
 npm run build
 npm run serve
