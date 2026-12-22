@@ -8,6 +8,8 @@ title: Lighting Report
 description: "Let lighting software set the color of each RGB LED on your GP2040-CE controller through standard HID values."
 ---
 
+import USBFunctionsNote from "../snippets/_usb-functions-note.mdx";
+
 # Lighting Report
 
 ![Lighting Report Configuration add-on](../assets/images/gpc-add-ons-lighting-report.png)
@@ -28,7 +30,9 @@ To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-confi
 | :-------------- | :----------- |
 | `Auto (console detected at plug-in)` | Your controller starts as a normal XInput controller. If it finds it is plugged into a PC, it turns on Lighting Report after a few seconds. On a console it stays a normal controller. This is the default. |
 | `Always On (PC-only identity)` | Lighting Report is on as soon as you plug in. This only works on a PC, not on a console. |
-| `Off (stock identity, console-safe)` | Lighting Report is off in `XInput` mode. |
+| `Off (stock identity, console-safe)` | Lighting Report is off in `XInput` mode. Other USB functions can still be added, see the note below. |
+
+<USBFunctionsNote />
 
 `Keyboard`, `Generic HID` and `SInput` modes always have Lighting Report while the add-on is on. Console modes never do.
 
@@ -49,5 +53,7 @@ To turn it on, open [Add-Ons Configuration](../web-configurator/08-add-ons-confi
 
 ## Notes {#miscellaneous-notes}
 
-- Lighting Report does not need the [Host Lighting](./host-lighting/host-lighting.mdx) add-on. Host Lighting is for apps that want more control, such as reading your board's layout and settings.
+- Lighting Report does not need the [Host Lighting](./host-lighting/host-lighting.mdx) add-on. If your software supports Host Lighting, use that instead. It finds your controller's layout by itself, where with Lighting Report you bind each light yourself.
 - Only the first 79 lights have names. Lights after that still work.
+- In `Auto`, Lighting Report turns off again when a USB switch moves your controller to another device, or some PCs wake from sleep. It turns back on once your controller finds the PC again.
+- The report layout and the value names are on the [Host Lighting Protocol](./host-lighting/protocol.mdx#lighting-report) page, in its Lighting report section.
