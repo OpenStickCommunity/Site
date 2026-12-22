@@ -52,7 +52,7 @@ See [BOOTSEL Mode](./usage.mdx#bootsel-mode) for more.
 3. Drag the `.uf2` file onto the `RPI-RP2` or `RP2350` drive.
 4. Wait. The drive disappears on its own when the firmware is installed, and the board restarts as a controller.
 
-Your settings are kept when you update to a newer release.
+Your settings are usually kept when you update. If you are coming from v0.7.12 or older, a beta or a custom build, read [Updating from an older version](#updating-from-an-older-version) first.
 
 Test your controller in a game, with a site like [Gamepad Tester](https://gamepad-tester.com/), or with the Steam Input overlay.
 
@@ -64,16 +64,109 @@ Download `GP2040-CE_X.X.X_Pico.uf2`, where `X.X.X` is the version. Hold the `BOO
 
 :::
 
+## Updating from an older version {#updating-from-an-older-version}
+
+v0.8.0 is a very large update. Most settings carry over from v0.7.6 and newer, but older versions, betas and custom firmware need a clean start. If v0.8.0 is not for you, you can always [go back to v0.7.12](#going-back-to-v0712).
+
+Find what your controller runs now:
+
+| What you run now | What to do |
+| :--------------- | :--------- |
+| [v0.7.6 to v0.7.12](#updating-from-v076-to-v0712) | Back up, then update. Your LED settings go back to the defaults for your board, so you will need to set them up again. |
+| [v0.7.5 or older](#updating-from-v075-or-older) | [Flash nuke](#flash-nuke-process), then set up your controller again. |
+| [A v0.8.0 beta](#updating-from-a-beta-or-a-custom-build) | [Flash nuke](#flash-nuke-process), then set up your controller again. |
+| [A custom branch, a fork or a test build](#updating-from-a-beta-or-a-custom-build) | [Flash nuke](#flash-nuke-process), then set up your controller again. |
+| [Firmware made for the P5General or sent out by Mayflash](#updating-from-p5general-or-mayflash-firmware) | [Flash nuke](#flash-nuke-process). You must do this or your controller may not work. |
+
+To check your version, open the [Web Configurator](./web-configurator/web-configurator.mdx) and look at `Current` on the Home page.
+
+:::caution Before you update
+
+- **Save your settings.** Make a [backup](./web-configurator/10-data-backup-restoration.mdx) and take screenshots of your settings pages. A backup from one version may not fully restore on another, so the screenshots are what you can rely on.
+- **Bought a controller?** Ask your vendor if they have tested v0.8.0 on it and which file to use. Flash nuke also removes any settings your vendor added.
+- **Use a Guilkeys P5Boots?** Stay on v0.7.12 for now. See [Which devices work on PlayStation?](./faq/faq-console-compatibility.mdx#which-devices-work-on-playstation)
+
+:::
+
+### Some firmware files have changed {#some-firmware-files-have-changed}
+
+Check this list before you download, whichever version you have now:
+
+| Your old file | Use this instead |
+| :------------ | :--------------- |
+| `Haute42COSMOX` | The file for your exact Haute42 model. Each model now has its own. |
+| `MavercadeRev2` or `MavercadeRev3` | The file for your exact Mavercade model. Each model now has its own. |
+| `KB2040` | `AdafruitKB2040`. It is the same board with a new name. |
+
+If your board is not on the [Downloads](/downloads) page, see [Unsupported devices](./faq/faq-troubleshooting.mdx#unsupported-devices).
+
+### From v0.7.6 to v0.7.12 {#updating-from-v076-to-v0712}
+
+1. Save your settings, as described above.
+2. Follow [Installing or updating](#installing-or-updating). You do not need to flash nuke first.
+3. Open the Web Configurator and check your pins, profiles, hotkeys and add-ons.
+4. Set up your LEDs again in [LED Configuration](./web-configurator/05-led-configuration.mdx).
+
+The LED system was rewritten for v0.8.0. Your old colors, animations and LED layout do not carry over, so your LEDs start with the defaults for your board. If you set up the LEDs on your own build by hand, see [Set Up RGB LEDs From Scratch](./web-configurator/led-setup-from-scratch.mdx).
+
+If something does not work the way it should after the update, use [flash nuke](#flash-nuke-process), install v0.8.0 again and set up your controller from your screenshots.
+
+### From v0.7.5 or older {#updating-from-v075-or-older}
+
+v0.7.6 changed how pins are set up, and settings and backups from before it do not work properly on newer versions. Start clean:
+
+1. Take screenshots of your settings, most of all your pin mapping.
+2. Follow the [flash nuke process](#flash-nuke-process), then install v0.8.0.
+3. Set up your controller again in the Web Configurator. Do not restore your old backup.
+
+### From a beta or a custom build {#updating-from-a-beta-or-a-custom-build}
+
+This covers the v0.8.0 betas, nightly builds, test builds from a pull request, your own branch and any fork of GP2040-CE. These can save settings in a way the full release does not understand, which can cause strange problems that are hard to track down.
+
+Follow the [flash nuke process](#flash-nuke-process), then install v0.8.0 and set up your controller again. Do not restore a backup made on one of these builds.
+
+### From P5General or Mayflash firmware {#updating-from-p5general-or-mayflash-firmware}
+
+This is for you if you installed a separate version of GP2040-CE to use a P5General, or the version Mayflash sent out for the MagicBoots S5.
+
+**You must follow the [flash nuke process](#flash-nuke-process) before you install v0.8.0.** Those versions were made from development builds, not from a full release of GP2040-CE. They used a separate P5General input mode that was only ever in development builds and the first v0.8.0 beta. The full v0.8.0 release does not have it, because `PS5` mode now covers it. If your controller is still set to it, it may not show up on your PC or console at all.
+
+You no longer need separate firmware. After you install v0.8.0:
+
+1. Set up the USB host port in [Peripheral Mapping](./web-configurator/03-peripheral-mapping.mdx#usb-host).
+2. Choose `PS5` mode and set its authentication to `Host USB`. See [As a PS5 controller](./faq/faq-console-compatibility.mdx#as-a-ps5-controller).
+
+:::note
+
+This is about the firmware on your controller. The MagicBoots S5 has its own firmware too, which needs to be [V1.08 or newer](./faq/faq-console-compatibility.mdx#as-a-ps5-controller).
+
+:::
+
+## Going back to v0.7.12 {#going-back-to-v0712}
+
+You can always go back to v0.7.12. We never lock anyone to newer firmware.
+
+You must flash nuke when you go back, because v0.7.12 cannot use settings saved by v0.8.0.
+
+1. If you want to keep a copy of your v0.8.0 settings, make a [backup](./web-configurator/10-data-backup-restoration.mdx) first. It is only for v0.8.0, so do not restore it on v0.7.12.
+2. Download the file for your board from the [v0.7.12 release](https://github.com/OpenStickCommunity/GP2040-CE/releases/tag/v0.7.12) on GitHub. The [Downloads](/downloads) page only has the newest release.
+3. Follow the [flash nuke process](#flash-nuke-process), and install the v0.7.12 file at the end.
+4. Set up your controller again, or restore a backup you made on v0.7.12.
+
 ## Flash nuke process
 
 Flash nuke wipes the board completely, including all your settings. Use it:
 
 - Before installing GP2040-CE on a board that has run other firmware.
+- When you update from v0.7.5 or older, a beta or a custom build. See [Updating from an older version](#updating-from-an-older-version).
+- When you [go back to v0.7.12](#going-back-to-v0712).
 - When you are asked to by [Troubleshooting](./faq/faq-troubleshooting.mdx), a vendor or the [Getting Help](./getting-help-support.mdx) channels.
 
 :::caution
 
-Flash nuke deletes all your settings, including your pin mapping, hotkeys and add-ons. It cannot be undone.
+Flash nuke deletes all your settings, including your pin mapping, hotkeys, add-ons and any PS4 key files you uploaded. It cannot be undone.
+
+Backups do not include PS4 key files, so keep your original files.
 
 :::
 

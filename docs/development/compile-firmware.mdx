@@ -4,7 +4,7 @@ title: Compile Firmware
 # -
 # pagination_next: null
 # pagination_prev: null
-description: "Documentation on creating a board configuration for GP2040-CE Firmware"
+description: "How to choose a board and build the GP2040-CE firmware on Windows, Linux and macOS."
 ---
 
 import Tabs from "@theme/Tabs";
@@ -62,7 +62,7 @@ If you are not changing the Web Configurator, set `SKIP_WEBBUILD` to `TRUE` the 
 </TabItem>
 <TabItem value="Windows (Manual)" label="Windows (Manual)" default>
 
-Start in the GP2040-CE folder. **From a Developer Powershell or Developer Command Command Prompt**:
+Start in the GP2040-CE folder. **From a Developer Powershell or Developer Command Prompt**:
 
 :::note
 
@@ -95,6 +95,36 @@ Start in the GP2040-CE folder
 2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration.
    - Default value is `Pico`
 3. Create a build directory, configure the build and execute the build.
+
+   ```bash
+   mkdir build
+   cd build
+   cmake ..
+   make
+   ```
+
+4. Your UF2 file should be in the build directory.
+
+</TabItem>
+<TabItem value="macOS" label="macOS" default>
+
+Start in the GP2040-CE folder
+
+1. Ensure you have the `PICO_SDK_PATH` environment variable set to the path to your pico-sdk folder:
+
+   ```bash
+   export PICO_SDK_PATH=~/pico/pico-sdk
+   ```
+
+2. (optional) Set the `GP2040_BOARDCONFIG` environment variable to the folder name for your board configuration:
+
+   ```bash
+   export GP2040_BOARDCONFIG=Pico
+   ```
+
+   - Default value is `Pico`
+
+3. Create a build directory, configure the build and execute the build:
 
    ```bash
    mkdir build
