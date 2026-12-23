@@ -14,7 +14,7 @@ import OledScreen from "@site/src/components/OledScreen";
 This page has every built-in button layout and every layout that comes with a board config, written as [custom layout](./custom-display-layouts.mdx) code. Find one that is close to your controller, copy it into the code box and change it from there.
 
 - **[Built-in layouts](#built-in-layouts)** are the ones you can pick in [Display Configuration](./07-display-configuration.mdx#layout-options). They use button names, so they work on any controller.
-- **[Board layouts](#board-layouts)** come with the firmware for one board. They use [`GP_ELEMENT_PIN_BUTTON`](./custom-display-layouts.mdx#element-types), so each element is tied to a GPIO pin on that board. On another controller, change each `value` to the GPIO pin of the button it sits on.
+- **[Board layouts](#board-layouts)** come with the firmware for one board. Most use [`GP_ELEMENT_PIN_BUTTON`](./custom-display-layouts.mdx#element-types), so each element is tied to a GPIO pin on that board. Hall Effect boards use `GP_ELEMENT_HE_BUTTON`, which is tied to a sensor number instead. On another controller, change each `value` to the GPIO pin or sensor number of the button it sits on.
 
 Every picture was drawn by the GP2040-CE firmware from the code under it.
 
@@ -1422,6 +1422,47 @@ Right:
   {"type": "GP_ELEMENT_PIN_BUTTON", "x1": 105, "y1": 30, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 24, "shape": "GP_SHAPE_ELLIPSE"},
   {"type": "GP_ELEMENT_PIN_BUTTON", "x1": 120, "y1": 38, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": 26, "shape": "GP_SHAPE_ELLIPSE"},
   {"type": "GP_ELEMENT_PIN_BUTTON", "x1": 75, "y1": 56, "x2": 7, "y2": 6, "stroke": 1, "fill": 1, "value": 2, "shape": "GP_SHAPE_ELLIPSE"}
+]
+```
+
+</details>
+
+### AlpenmeisterTEv1
+
+[BoardConfig.h on GitHub](https://github.com/OpenStickCommunity/GP2040-CE/blob/main/configs/AlpenmeisterTEv1/BoardConfig.h)
+
+#### Butterfly {#alpenmeistertev1}
+
+<OledScreen src={require("../assets/images/oled/library/board-alpenmeistertev1.png").default} alt="The Butterfly layout" />
+
+<details>
+<summary>Code</summary>
+
+Left:
+
+```json
+[
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 7, "y1": 21, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": 12, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 22, "y1": 14, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 5, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 37, "y1": 14, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 9, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 50, "y1": 20, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 13, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 51, "y1": 56, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": 0, "shape": "GP_SHAPE_ELLIPSE"}
+]
+```
+
+Right:
+
+```json
+[
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 63, "y1": 28, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": 14, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 77, "y1": 20, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 1, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 90, "y1": 14, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 11, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 105, "y1": 14, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 6, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 120, "y1": 21, "x2": 7, "y2": 7, "stroke": 1, "fill": 1, "value": 4, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 77, "y1": 36, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 3, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 90, "y1": 30, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 2, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 105, "y1": 30, "x2": 5, "y2": 5, "stroke": 1, "fill": 1, "value": 10, "shape": "GP_SHAPE_ELLIPSE"},
+  {"type": "GP_ELEMENT_HE_BUTTON", "x1": 75, "y1": 56, "x2": 7, "y2": 6, "stroke": 1, "fill": 1, "value": 8, "shape": "GP_SHAPE_ELLIPSE"}
 ]
 ```
 

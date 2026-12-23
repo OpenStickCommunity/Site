@@ -188,16 +188,31 @@ const boards = {
 	],
 	'Community Devices': [
 		{
-			name: 'Alpenmeister M v2',
+			name: 'Alpenmeister Meisterbox M v2',
 			configName: 'AlpenmeisterMv2',
 			pinout: null,
 			website:
-				'https://alpenmeister.com/',
+				'https://alpenmeister.com/en/products/meisterbox-m',
 			image: '/img/boards/AlpenmeisterMv2.jpg',
 			category: 'closed',
 			desc: () => (
 				<p>
-					Configuration for the Alpenmeister M v2 leverless controller by{' '}
+					Configuration for the Meisterbox M v2 leverless controller by{' '}
+					<a href="https://alpenmeister.com/">Alpenmeister</a>.
+				</p>
+			),
+		},
+		{
+			name: 'Alpenmeister TE v1',
+			configName: 'AlpenmeisterTEv1',
+			pinout: null,
+			website:
+				'https://alpenmeister.com/en/products/alpenmeister-te-tournament-edition',
+			image: '/img/boards/AlpenmeisterTEv1.jpg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the Alpenmeister TE v1, a Hall Effect leverless controller by{' '}
 					<a href="https://alpenmeister.com/">Alpenmeister</a>.
 				</p>
 			),
@@ -1065,7 +1080,7 @@ const boards = {
 			),
 		},
 		{
-			name: 'OMNI Arcade FightCard',
+			name: 'OMNI Arcade FightCard v1',
 			configName: 'OMNIFightCardv1',
 			pinout: null,
 			website:
@@ -1076,6 +1091,20 @@ const boards = {
 				<p>
 					A 10 button card by{' '}
 					<a href="https://www.etsy.com/shop/OmniArcade">OMNI Arcade</a>. It uses the same pinout as the RP2040 Mini Breakout Board.
+				</p>
+			),
+		},
+		{
+			name: 'OMNI FightCard v2',
+			configName: 'OMNIFightCardv2',
+			pinout: null,
+			website:
+				'https://github.com/OpenStickCommunity/GP2040-CE/tree/main/configs/OMNIFightCardv2',
+			image: '/img/boards/OMNIFightCardv2.svg',
+			category: 'closed',
+			desc: () => (
+				<p>
+					Configuration for the FightCard v2 by Layershift. It has a Function button, with Home and Capture on hotkeys.
 				</p>
 			),
 		},
