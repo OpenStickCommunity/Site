@@ -188,7 +188,7 @@ const boards = {
 	],
 	'Community Devices': [
 		{
-			name: 'Alpenmeister Meisterbox M v2',
+			name: 'Alpenmeister M v2',
 			configName: 'AlpenmeisterMv2',
 			pinout: null,
 			website:
@@ -197,7 +197,7 @@ const boards = {
 			category: 'closed',
 			desc: () => (
 				<p>
-					Configuration for the Meisterbox M v2 leverless controller by{' '}
+					Configuration for the Alpenmeister M v2 leverless controller by{' '}
 					<a href="https://alpenmeister.com/">Alpenmeister</a>.
 				</p>
 			),
