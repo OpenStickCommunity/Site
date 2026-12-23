@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#ffffff"/>
+  <rect x="30" y="70" width="240" height="160" rx="12" fill="none" stroke="#555555" stroke-width="3"/>
+  <text x="150" y="145" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#333333">FightCard v2</text>
+  <text x="150" y="175" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#555555">Photo coming soon</text>
+</svg>
