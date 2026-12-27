@@ -209,11 +209,12 @@ const boards = {
 			website:
 				'https://alpenmeister.com/en/products/alpenmeister-te-tournament-edition',
 			image: '/img/boards/AlpenmeisterTEv1.jpg',
-			category: 'closed',
+			category: 'open',
 			desc: () => (
 				<p>
 					Configuration for the Alpenmeister TE v1, a Hall Effect leverless controller by{' '}
-					<a href="https://alpenmeister.com/">Alpenmeister</a>.
+					<a href="https://alpenmeister.com/">Alpenmeister</a>. PCB and design files can be found{' '}
+					<a href="https://github.com/ALPNMSTR/AlpenmeisterTE-v1">here</a>.
 				</p>
 			),
 		},
